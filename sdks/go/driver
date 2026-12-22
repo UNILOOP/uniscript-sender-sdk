@@ -1,0 +1,7 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")"
+if [ ! -x .bin/driver ] || [ -n "$(find . -name '*.go' -newer .bin/driver -print -quit)" ] || [ go.mod -nt .bin/driver ]; then
+    go build -buildvcs=false -o .bin/driver ./cmd/driver
+fi
+exec .bin/driver

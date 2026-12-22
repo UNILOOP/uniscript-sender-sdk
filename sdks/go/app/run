@@ -1,0 +1,6 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")/.."
+go build -buildvcs=false -o .bin/driver ./cmd/driver
+cd ../..
+exec python3 -m playground --sdk go --port "${PORT:-8734}"
