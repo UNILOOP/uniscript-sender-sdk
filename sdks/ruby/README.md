@@ -64,7 +64,7 @@ catalogs = selection.list_offering_catalogs(query: { include_dose_fulfillment: t
 entry = catalogs.data.first.fetch("entries").first
 preview = selection.quantity(entry.fetch("uuid"), quantity: 30, unit: "tablet",
                               offering_resolution_strategy: "lowest_price")
-price = preview.data.dig("selected_option", "pricing", "total_cents")
+price = preview.data.dig("selected_option", "pricing", "total")
 dose = selection.dose(drug_concept_uuid: entry.fetch("drug_concept_uuid"),
                       frequency: "once_daily", days_supply: 30,
                       dose_amount: "2.5", dose_unit: "mg")

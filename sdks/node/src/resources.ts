@@ -115,7 +115,7 @@ export type SenderEndpoint = {
 export type SenderError = {
   "code"?: string;
   "details"?: unknown;
-  "errors"?: Record<string, unknown>;
+  "errors"?: Record<string, unknown> | Array<unknown>;
   "message"?: string;
   "meta"?: SenderMeta;
   [key: string]: unknown;
@@ -176,8 +176,9 @@ export type SenderMessage = {
   "environment"?: string | null;
   "message_uuid"?: string | null;
   "processing_status"?: string | null;
-  "standard"?: string | null;
-  "status"?: string | null;
+  "references"?: Record<string, unknown> | null;
+  "standard"?: Record<string, unknown> | null;
+  "status"?: Record<string, unknown> | null;
   "transaction_type"?: string | null;
   "transaction_uuid"?: string | null;
   "uuid"?: string | null;
@@ -213,10 +214,13 @@ export type SenderOption = {
   "pharmacy_location_uuid"?: string;
   "plan"?: Record<string, unknown> | null;
   "pricing"?: {
+    "course_total"?: string | null;
     "currency"?: string;
-    "shipping_cents"?: number | null;
-    "total_cents"?: number | null;
-    "unit_price_cents"?: number | null;
+    "quantity"?: string | null;
+    "shipping_amount"?: string | null;
+    "shipping_included"?: boolean | null;
+    "total"?: string | null;
+    "unit_amount"?: string | null;
     [key: string]: unknown;
   } | null;
   [key: string]: unknown;
@@ -986,7 +990,11 @@ export type IntegrationsUniemrWebhookUpdateParams = {
 export type IntegrationsUniemrWebhookUpdateResponse = {
   "data": {
     "endpoint"?: Record<string, unknown> | null;
-    "one_time_secret"?: string | null;
+    "one_time_secret"?: {
+      "plaintext_once"?: string;
+      "saved_plaintext_recoverable"?: boolean;
+      [key: string]: unknown;
+    } | null;
     [key: string]: unknown;
   };
   "links"?: Record<string, unknown>;
@@ -1366,7 +1374,7 @@ export type OrdersAttachmentsRemoveResponse = {
   "data": {
     "document_references"?: Array<unknown> | null;
     "order_uuid"?: string | null;
-    "restricted"?: boolean | null;
+    "restricted"?: Record<string, unknown> | null;
     "uuid"?: string | null;
     [key: string]: unknown;
   };
@@ -1385,7 +1393,7 @@ export type OrdersAttachmentsExpireAccessResponse = {
   "data": {
     "document_references"?: Array<unknown> | null;
     "order_uuid"?: string | null;
-    "restricted"?: boolean | null;
+    "restricted"?: Record<string, unknown> | null;
     "uuid"?: string | null;
     [key: string]: unknown;
   };
@@ -1425,7 +1433,7 @@ export type OrdersAttachmentsReplaceResponse = {
   "data": {
     "document_references"?: Array<unknown> | null;
     "order_uuid"?: string | null;
-    "restricted"?: boolean | null;
+    "restricted"?: Record<string, unknown> | null;
     "uuid"?: string | null;
     [key: string]: unknown;
   };
@@ -1464,7 +1472,7 @@ export type OrdersAttachmentsCreateResponse = {
   "data": {
     "document_references"?: Array<unknown> | null;
     "order_uuid"?: string | null;
-    "restricted"?: boolean | null;
+    "restricted"?: Record<string, unknown> | null;
     "uuid"?: string | null;
     [key: string]: unknown;
   };

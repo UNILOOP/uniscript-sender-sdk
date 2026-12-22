@@ -106,7 +106,7 @@ function compare(Client $client, string $entry, string $concept): array
     // @uniscript offerings.resolve | Compare the selected price with dose candidates and retain unresolved blockers.
     $quantity = Terms::quantity(30, 'tablet');
     $offer = $client->orderSelection->resolveOffering($entry, $quantity)->data();
-    $price = $offer->selected_option->pricing->total_cents ?? null;
+    $price = $offer->selected_option->pricing->total ?? null;
     $terms = Terms::dose($concept, 'once_daily', 30, amount: '2.50', unit: 'mg');
     $dose = $client->orderSelection->resolveDose($terms)->data();
     $candidates = $dose->options;

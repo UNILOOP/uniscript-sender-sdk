@@ -19,7 +19,7 @@ module Workflows
     entry = catalogs.data.first.fetch("entries").first.fetch("uuid")
     preview = selection.quantity(entry, quantity: 30, unit: "tablet",
                                  offering_resolution_strategy: "lowest_price")
-    preview.data.dig("selected_option", "pricing", "total_cents")
+    preview.data.dig("selected_option", "pricing", "total")
     # @uniscript end
   end
 
@@ -101,7 +101,7 @@ module Workflows
                                                    pharmacy: { identifier_type: "ncpdp", identifier_value: "1234567" },
                                                    medication_lines: [{ line_number: 1, concept_present: true, quantity_present: true }]
                                                  } })
-    client.erx.retrieve_transaction(accepted.data.fetch("transaction_uuid"))
+    client.erx.retrieve_transaction(accepted.data.fetch("references").fetch("transaction_uuid"))
     # @uniscript end
   end
 
@@ -135,7 +135,8 @@ module Workflows
   def uniemr(client)
     # @uniscript flow.uniemr | Use an eligible UniEMR credential and store the one-time secret on the server.
     configured = client.integrations.update_uniemr_webhook(body: { url: "https://receiver.example.test/hooks" })
-    yield configured.data.fetch("one_time_secret")
+    secret = configured.data.dig("one_time_secret", "plaintext_once")
+    yield secret if secret
     # @uniscript end
   end
 end

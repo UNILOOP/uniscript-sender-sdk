@@ -34,11 +34,20 @@ type Resolution struct {
 }
 
 type Pricing struct {
-	TotalCents    *int64 `json:"total_cents"`
-	ShippingCents *int64 `json:"shipping_cents"`
-	Currency      string `json:"currency"`
+	Total            *string `json:"total"`
+	CourseTotal      *string `json:"course_total"`
+	UnitAmount       *string `json:"unit_amount"`
+	ShippingAmount   *string `json:"shipping_amount"`
+	ShippingIncluded *bool   `json:"shipping_included"`
+	Quantity         *string `json:"quantity"`
+	Currency         string  `json:"currency"`
 }
 type Option struct {
+	OfferingOptionID string `json:"offering_option_uuid"`
+	Location         struct {
+		UUID string `json:"uuid"`
+		Name string `json:"display_name"`
+	} `json:"location"`
 	UUID       string          `json:"option_uuid"`
 	LocationID string          `json:"pharmacy_location_uuid"`
 	Eligible   bool            `json:"eligible"`

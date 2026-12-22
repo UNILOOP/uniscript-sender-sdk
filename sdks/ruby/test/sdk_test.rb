@@ -181,8 +181,8 @@ class SDKTest < Minitest::Test
     pending = authorize
     assert_equal :duplicate_rejected, Workflows.reuse(@client.respond(GRANT), pending, pending.state, "code")
     @client.respond({ data: [{ entries: [{ uuid: "entry" }] }] })
-           .respond({ data: { selected_option: { pricing: { total_cents: 321 } } } })
-    assert_equal 321, Workflows.pricing(@client)
+           .respond({ data: { selected_option: { pricing: { total: "3.2100" } } } })
+    assert_equal "3.2100", Workflows.pricing(@client)
     @client.respond({}).respond({ data: { dose_variations: [{ uuid: "dose" }] } })
     Workflows.dose(@client, "concept")
     assert_equal "dose", JSON.parse(@client.calls.last.body)["dose_variation_uuid"]
@@ -199,12 +199,12 @@ class SDKTest < Minitest::Test
     assert_equal "/api/v1/fulfillment-requests/f/evidence/a", @client.calls.last.path
     @client.respond({}).respond({ data: { one_time_secret: "key", endpoint: { uuid: "e" } } })
     Workflows.webhooks(@client) { |secret| assert_equal "key", secret }
-    @client.respond({}).respond({}).respond({ data: { transaction_uuid: "t" } })
+    @client.respond({}).respond({}).respond({ data: { references: { transaction_uuid: "t" } } })
     Workflows.erx(@client, "pharmacy")
     assert_equal "/api/v1/erx/transactions/t", @client.calls.last.path
     Workflows.direct(@client, {})
     Workflows.discovery(@client, "test")
-    @client.respond({ data: { one_time_secret: "hook" } })
+    @client.respond({ data: { one_time_secret: { plaintext_once: "hook" } } })
     Workflows.uniemr(@client) { |secret| assert_equal "hook", secret }
   end
 end

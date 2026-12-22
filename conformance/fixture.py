@@ -103,7 +103,7 @@ class Fixture:
                 raise Failure(409, "duplicate_resource")
             result = copy.deepcopy(reply)
             result["meta"]["idempotency"] = {"replayed": True}
-            return 200, result
+            return (202 if k == "orders.store" else 200), result
         data = self.data(k, values, meta, headers)
         if isinstance(data, bytes):
             return status, data
@@ -232,6 +232,8 @@ class Fixture:
             row = dict(uuid=u, status="active")
             if k.endswith((".expire", ".expire-access", ".destroy")):
                 row["status"] = "removed" if k.endswith(".destroy") else "expired"
+            if group == "attachments":
+                row.update(order_uuid=v["order"], restricted={"attachment_private_content": True})
             if group == "amendments":
                 row.update(amendment_uuid=u, order_uuid=v["order"])
             if group == "reroute":
@@ -269,7 +271,8 @@ class Fixture:
             return self.webhook(k, v)
         if k.startswith("integrations."):
             return dict(
-                endpoint={"uuid": u, "url": v["url"]}, one_time_secret="fixture-hook"
+                endpoint={"uuid": u, "url": v["url"]},
+                one_time_secret=dict(plaintext_once="fixture-hook", saved_plaintext_recoverable=False),
             )
         if k.startswith("controlled-"):
             return dict(
@@ -279,7 +282,16 @@ class Fixture:
                 pdmp_metadata={},
             )
         if k.startswith(("erx.inbound", "erx.messages", "erx.transactions")):
-            return dict(message_uuid=u, transaction_uuid=u, status="accepted")
+            if k == "erx.inbound.store":
+                return dict(message_uuid=u, validation_status="accepted")
+            record = dict(
+                message_uuid=u, standard={"standard_key": "ncpdp_script"},
+                references={"transaction_uuid": u},
+                status={"validation": "accepted", "processing": "mapped_to_order"},
+            )
+            if k == "erx.transactions.show":
+                record.update(transaction_uuid=u, status={"current_state": "mapped_to_order"})
+            return record
         row = {
             "uuid": u,
             "name": "Fixture pharmacy" if "pharmac" in k else "Fixture item",
@@ -336,10 +348,15 @@ class Fixture:
                 eligible=True,
                 offering_option_uuid=uid(i),
                 location={"uuid": uid(i), "display_name": "Fixture pharmacy " + str(i)},
-                pricing={"total_cents": price, "currency": "USD", "shipping_cents": 0},
+                pricing={
+                    "course_total" if dose else "total": price,
+                    "currency": "USD",
+                    "shipping_amount": None,
+                    "shipping_included": False,
+                },
                 tier=i,
             )
-            for i, price in [(1, 2450), (2, 1990)]
+            for i, price in [(1, "24.5000"), (2, "19.9000")]
         ]
         if dose:
             custom = v.get("dose_amount") not in (None, "2.5")

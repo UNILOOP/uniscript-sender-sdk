@@ -51,7 +51,7 @@
     "path": "/api/v1/controlled-substance/attestation-gate",
     "scope": "",
     "statuses": [
-      200
+      202
     ]
   },
   "v1.drugs.alternatives.index": {

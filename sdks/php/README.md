@@ -35,7 +35,7 @@ foreach ($catalogs as $catalog) {
     foreach ($catalog->entries as $entry) {
         $terms = Terms::quantity(30, 'tablet');
         $quote = $client->orderSelection->resolveOffering($entry->uuid, $terms)->data();
-        $priceCents = $quote->selected_option->pricing->total_cents ?? null;
+        $price = $quote->selected_option->pricing->total ?? null;
         break 2;
     }
 }

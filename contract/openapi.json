@@ -471,7 +471,10 @@
           },
           "details": {},
           "errors": {
-            "type": "object"
+            "type": [
+              "object",
+              "array"
+            ]
           },
           "message": {
             "type": "string"
@@ -696,15 +699,21 @@
               "null"
             ]
           },
+          "references": {
+            "type": [
+              "object",
+              "null"
+            ]
+          },
           "standard": {
             "type": [
-              "string",
+              "object",
               "null"
             ]
           },
           "status": {
             "type": [
-              "string",
+              "object",
               "null"
             ]
           },
@@ -821,24 +830,42 @@
           },
           "pricing": {
             "properties": {
+              "course_total": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
               "currency": {
                 "type": "string"
               },
-              "shipping_cents": {
+              "quantity": {
                 "type": [
-                  "integer",
+                  "string",
                   "null"
                 ]
               },
-              "total_cents": {
+              "shipping_amount": {
                 "type": [
-                  "integer",
+                  "string",
                   "null"
                 ]
               },
-              "unit_price_cents": {
+              "shipping_included": {
                 "type": [
-                  "integer",
+                  "boolean",
+                  "null"
+                ]
+              },
+              "total": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "unit_amount": {
+                "type": [
+                  "string",
                   "null"
                 ]
               }
@@ -2014,7 +2041,7 @@
           "required": true
         },
         "responses": {
-          "200": {
+          "202": {
             "content": {
               "application/json": {
                 "schema": {
@@ -2088,7 +2115,7 @@
           "path": "/api/v1/controlled-substance/attestation-gate",
           "scope": "",
           "statuses": [
-            200
+            202
           ]
         }
       }
@@ -5953,8 +5980,16 @@
                           ]
                         },
                         "one_time_secret": {
+                          "properties": {
+                            "plaintext_once": {
+                              "type": "string"
+                            },
+                            "saved_plaintext_recoverable": {
+                              "type": "boolean"
+                            }
+                          },
                           "type": [
-                            "string",
+                            "object",
                             "null"
                           ]
                         }
@@ -5993,8 +6028,16 @@
                           ]
                         },
                         "one_time_secret": {
+                          "properties": {
+                            "plaintext_once": {
+                              "type": "string"
+                            },
+                            "saved_plaintext_recoverable": {
+                              "type": "boolean"
+                            }
+                          },
                           "type": [
-                            "string",
+                            "object",
                             "null"
                           ]
                         }
@@ -11441,7 +11484,7 @@
                         },
                         "restricted": {
                           "type": [
-                            "boolean",
+                            "object",
                             "null"
                           ]
                         },
@@ -11493,7 +11536,7 @@
                         },
                         "restricted": {
                           "type": [
-                            "boolean",
+                            "object",
                             "null"
                           ]
                         },
@@ -11643,7 +11686,7 @@
                         },
                         "restricted": {
                           "type": [
-                            "boolean",
+                            "object",
                             "null"
                           ]
                         },
@@ -11805,7 +11848,7 @@
                         },
                         "restricted": {
                           "type": [
-                            "boolean",
+                            "object",
                             "null"
                           ]
                         },
@@ -12168,7 +12211,7 @@
                         },
                         "restricted": {
                           "type": [
-                            "boolean",
+                            "object",
                             "null"
                           ]
                         },
@@ -12220,7 +12263,7 @@
                         },
                         "restricted": {
                           "type": [
-                            "boolean",
+                            "object",
                             "null"
                           ]
                         },

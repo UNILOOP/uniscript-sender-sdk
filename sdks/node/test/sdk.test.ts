@@ -93,6 +93,7 @@ test('JSON errors preserve details but avoid logging bodies and never retry', as
   await assert.rejects(sender.orders.create(guide.build(id).order), e => {
     assert.ok(e instanceof RateLimitError && e instanceof ApiError);
     assert.equal(e.retryAfter, '12');
+    assert.ok(!Array.isArray(e.errors));
     assert.equal(e.errors?.field, 'private');
     assert.ok(!JSON.stringify(e).includes('private'));
     return true;
@@ -152,7 +153,7 @@ test('workflow examples use the public package with synthetic results',async () 
     if (String(url).endsWith('/token')) return Response.json(grant);
     const choice = String(init?.body).includes('patient_selects');
     const data = choice ? {order_uuid:null,order_draft:{uuid:id}} :
-      {uuid:id,order_uuid:id,one_time_secret:'test',one_time:true,options:[],blockers:[],evidence:[]};
+      {uuid:id,order_uuid:id,one_time_secret:{plaintext_once:'test'},one_time:true,options:[],blockers:[],evidence:[]};
     return Response.json({data,meta:{}});
   }};
   const sender = new Uniscript(opts);
@@ -174,4 +175,14 @@ test('workflow examples use the public package with synthetic results',async () 
   let saved = '';
   await flow.uniemr(sender,origin,async secret => {saved = secret});
   assert.equal(saved,'test');
+});
+
+test('order validation returns a list of field issues', async () => {
+  const errors = [{field: 'medications[0].dose', code: 'invalid'}];
+  const sender = client(async () => Response.json({code: 'validation_failed', errors}, {status: 422}));
+  await assert.rejects(sender.orders.create(guide.build(id).order), error => {
+    assert.ok(error instanceof ApiError);
+    assert.deepEqual(error.errors, errors);
+    return true;
+  });
 });

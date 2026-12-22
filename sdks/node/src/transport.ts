@@ -29,7 +29,7 @@ export class ApiError extends Error {
   readonly status: number;
   readonly code?: string;
   readonly requestId?: string;
-  readonly errors?: Record<string, unknown>;
+  readonly errors?: SenderError["errors"];
   readonly retryAfter: string | null;
   readonly body: SenderError & Partial<OAuthError>;
 

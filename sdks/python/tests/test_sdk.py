@@ -186,8 +186,8 @@ class LocalTests(unittest.TestCase):
     def test_selection(self):
         client = guides.credentials()
         self.assertEqual(len(guides.pagination(client)), 2)
-        self.assertEqual(guides.resolve(client, uid(), uid()), ([], [2450, 1990]))
-        self.assertEqual(workflows.catalog(client, uid())[1]["total_cents"], 1990)
+        self.assertEqual(guides.resolve(client, uid(), uid()), ([], ["24.5000", "19.9000"]))
+        self.assertEqual(workflows.catalog(client, uid())[1]["total"], "19.9000")
         self.assertTrue(workflows.dose(client, uid())[1])
         result = client.order_selection.resolve_quantity(uid(), body=quantity_terms(Decimal("1.25"), "tablet"))
         self.assertEqual(result.data["requested_quantity"], "1.25")
@@ -205,3 +205,4 @@ class LocalTests(unittest.TestCase):
         self.assertIn(uid(), secrets)
         workflows.provision(Client(self.origin, key_identifier="uniemr", secret="fixture-uniemr"),
                             secrets.__setitem__)
+        self.assertEqual(secrets[uid()], "fixture-hook")

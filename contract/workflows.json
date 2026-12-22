@@ -79,7 +79,7 @@
         "id": "v1.order-selection.offering-entries.resolution.show.post",
         "expect": {
           "data.selected_option_uuid": "00000000-0000-4000-8000-000000000002",
-          "data.selected_option.pricing.total_cents": 1990
+          "data.selected_option.pricing.total": "19.9000"
         }
       },
       {
@@ -169,7 +169,7 @@
       },
       {
         "id": "v1.orders.store",
-        "status": 200,
+        "status": 202,
         "expect": {
           "meta.idempotency.replayed": true
         }
@@ -248,7 +248,7 @@
         "body": {
           "offering_resolution_strategy": "patient_selects"
         },
-        "status": 200,
+        "status": 202,
         "expect": {
           "meta.idempotency.replayed": true
         }

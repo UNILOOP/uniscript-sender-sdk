@@ -94,7 +94,7 @@ def resolve(client, concept, entry):
     terms = dose_terms(concept, "once_daily", 30, dose_amount="2.50", dose_unit="mg")
     dose = client.order_selection.resolve_dose(body=terms).data
     quantity = client.order_selection.resolve_quantity(entry, body=quantity_terms(30, "tablet"))
-    totals = [(row.get("pricing") or {}).get("total_cents") for row in quantity.data["candidates"]]
+    totals = [(row.get("pricing") or {}).get("total") for row in quantity.data["candidates"]]
     # @uniscript end
     return dose["blockers"], totals
 

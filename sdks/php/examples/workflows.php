@@ -30,7 +30,7 @@ return static function (string $workflow, Client $client, string $origin, array 
             $settings = $selection->retrieveOfferingResolutionSettings()->data();
             $terms = Terms::quantity(30, 'tablet') + ['offering_resolution_strategy' => 'lowest_price'];
             $resolved = $selection->resolveOffering($entry->uuid, $terms)->data();
-            $total = $resolved->selected_option->pricing->total_cents ?? null;
+            $total = $resolved->selected_option->pricing->total ?? null;
             // @uniscript end
             return $total;
         case 'flow.dose-and-pharmacy-options':
@@ -116,9 +116,9 @@ return static function (string $workflow, Client $client, string $origin, array 
             $client->erx->retrievePharmacyCapabilities($uuid);
             $client->erx->retrievePharmacyRoutingProfile($uuid);
             $message = $client->erx->createMessage($inputs['v1.erx.messages.store']['body'], $key)->data();
-            $transaction = $client->erx->retrieveTransaction($message->transaction_uuid)->data();
+            $transaction = $client->erx->retrieveTransaction($message->references->transaction_uuid)->data();
             // @uniscript end
-            return $transaction->status;
+            return $transaction->status->current_state;
         case 'flow.oauth-code-reuse':
             // @uniscript flow.oauth-code-reuse | Fixture-only negative test. A repeated exchange can invalidate the installation.
             $grant = $client->oauth->token($exchange)->body;
@@ -153,9 +153,9 @@ return static function (string $workflow, Client $client, string $origin, array 
             $receiver = $client->integrations->updateUniEmrWebhook([
                 'url' => 'https://receiver.example.test/hooks',
             ])->data();
-            $secret = $receiver->one_time_secret;
+            $secret = $receiver->one_time_secret->plaintext_once ?? null;
             // @uniscript end
-            return $secret !== '';
+            return is_string($secret) && $secret !== '';
     }
     throw new InvalidArgumentException('Unknown workflow.');
 };

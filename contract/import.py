@@ -99,7 +99,7 @@ schemas = {
         {
             "message": string,
             "code": string,
-            "errors": {"type": "object"},
+            "errors": {"type": ["object", "array"]},
             "meta": ref("SenderMeta"),
             "details": {},
         }
@@ -165,10 +165,10 @@ schemas = {
             "pricing": {
                 "type": ["object", "null"],
                 "properties": {
-                    k: {"type": ["integer", "null"]}
-                    for k in ["unit_price_cents", "total_cents", "shipping_cents"]
+                    k: {"type": ["string", "null"]}
+                    for k in ["unit_amount", "total", "course_total", "shipping_amount", "quantity"]
                 }
-                | {"currency": string},
+                | {"currency": string, "shipping_included": {"type": ["boolean", "null"]}},
             },
         }
     ),
@@ -226,7 +226,7 @@ models = {
     "SenderEndpoint": "uuid external_id name url environment status subscriptions:array health secret_version:integer updated_at",
     "SenderDelivery": "uuid event_id event_type status is_test:boolean attempt_count:integer http_status:integer created_at delivered_at",
     "SenderPharmacy": "location_uuid organization_uuid pharmacy_profile_uuid location_key display_name",
-    "SenderMessage": "message_uuid uuid transaction_uuid standard environment version transaction_type status validation_status processing_status current_state",
+    "SenderMessage": "message_uuid uuid transaction_uuid references:object standard:object environment version transaction_type status:object validation_status processing_status current_state",
     "SenderAmendment": "order_uuid amendment_uuid reason_code status request_id requested_at",
     "SenderDocument": "uuid order_uuid status mapped_document_type document_format source_system",
     "SenderCatalogItem": "uuid display_name type status is_otc:boolean requires_prescription:boolean pharmacy_drug_item_uuid",
@@ -252,7 +252,7 @@ def response_data(name):
     if k.startswith("fulfillment-requests.") and k != "fulfillment-requests.preview":
         return ref("SenderFulfillment")
     if k.startswith("orders.attachments."):
-        return resource("uuid order_uuid restricted:boolean document_references:array")
+        return resource("uuid order_uuid restricted:object document_references:array")
     if k.startswith(("erx.messages.", "erx.transactions.", "erx.inbound.")):
         return ref("SenderMessage")
     if k in [
@@ -317,7 +317,7 @@ def response_data(name):
         "webhook-deliveries.replay": ref("SenderDelivery"),
         "webhook-events.index": array(resource("event_type contract_version")),
         "integrations.uniemr.webhook.update": resource(
-            "endpoint:object one_time_secret"
+            "endpoint:object one_time_secret:object"
         ),
     }.get(k)
 
@@ -611,6 +611,10 @@ for route in routes:
                 }
             )
         assert data is not None or access == "app", name
+        if name == "v1.integrations.uniemr.webhook.update":
+            data["properties"]["one_time_secret"]["properties"] = {
+                "plaintext_once": string, "saved_plaintext_recoverable": {"type": "boolean"}
+            }
         success = envelope(data)
         if access == "app":
             success = (
@@ -635,6 +639,8 @@ for route in routes:
             statuses = ["201", "202"]
         if name in ("v1.erx.messages.store", "v1.erx.inbound.store"):
             statuses = ["202", "200"]
+        if name == "v1.controlled-substance.attestation-gate.store":
+            statuses = ["202"]
         if access == "public":
             statuses = ["201"]
         op["responses"] = {s: response(success) for s in statuses}

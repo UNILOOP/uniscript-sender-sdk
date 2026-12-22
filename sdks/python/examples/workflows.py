@@ -150,5 +150,7 @@ def provision(client, save_secret):
     configuration = client.integrations.update_uniemr_webhook(
         body={"url": "https://receiver.example.test/hooks"},
     ).data
-    save_secret(configuration["endpoint"]["uuid"], configuration["one_time_secret"])
+    secret = configuration.get("one_time_secret")
+    if secret:
+        save_secret(configuration["endpoint"]["uuid"], secret["plaintext_once"])
     # @uniscript end

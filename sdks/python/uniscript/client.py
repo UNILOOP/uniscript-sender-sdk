@@ -134,7 +134,7 @@ def pages(fetch, *args, query=None):
 
 def dose_terms(drug_concept_uuid, frequency, days_supply, *, dose_variation_uuid=None,
                dose_amount=None, dose_unit=None, **options):
-    """Preserve the sender's dose terms for resolution and order construction."""
+    """Build a resolution request. Order intake uses medications[].dose instead."""
     terms = dict(drug_concept_uuid=drug_concept_uuid, frequency=frequency,
                  days_supply=days_supply, **options)
     if dose_variation_uuid and dose_amount is None and dose_unit is None:

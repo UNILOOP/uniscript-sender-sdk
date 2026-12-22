@@ -120,7 +120,8 @@ export async function discovery(client: Uniscript, location: string) {
 export async function uniemr(client: Uniscript, url: string, save: (secret: string) => Promise<void>) {
   // @uniscript flow.uniemr | Use the authorized UniEMR signing key and store the returned secret immediately.
   const {body} = await client.integrations.uniemr.webhook.update({url});
-  if (body.data.one_time_secret) await save(body.data.one_time_secret);
+  const secret = body.data.one_time_secret?.plaintext_once;
+  if (secret) await save(secret);
   return body.data.endpoint;
   // @uniscript end
 }

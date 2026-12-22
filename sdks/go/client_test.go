@@ -154,7 +154,7 @@ func TestClient(t *testing.T) {
 		case "/api/v1/order-selection/offering-catalogs":
 			return reply(200, `{"data":[],"meta":{"pagination":{"current_page":1,"last_page":2}}}`)
 		case "/api/v1/order-selection/offering-entries/demo/resolution":
-			return reply(200, `{"data":{"selected_option":{"pricing":{"total_cents":1990}}}}`)
+			return reply(200, `{"data":{"selected_option":{"pricing":{"total":"19.9000"}}}}`)
 		}
 		return reply(422, `{"code":"bad_request","message":"private","meta":{"request_id":"xyz"}}`)
 	})
@@ -177,7 +177,7 @@ func TestClient(t *testing.T) {
 		t.Fatal(next)
 	}
 	preview, err := c.Preview(ctx, Resolution{EntryID: "demo", Quantity: "1.25"})
-	if err != nil || *preview.Selected.Pricing.TotalCents != 1990 {
+	if err != nil || *preview.Selected.Pricing.Total != "19.9000" {
 		t.Fatal(err)
 	}
 	_, err = c.Auth.Test(ctx, Params{})
