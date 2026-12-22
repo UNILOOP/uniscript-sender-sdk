@@ -478,6 +478,41 @@ for route in routes:
                 else ["source_order_uuid", "type", "items"]
             ):
                 schema["properties"].pop(field, None)
+        # Laravel prohibited fields are emitted as ordinary properties by Scramble.
+        if name.startswith("v1.orders."):
+            excluded = set(
+                "body cda_repository cda_repository_mode content direct_message direct_message_envelope epa_clearinghouse_payload epa_payload fhir_bundle file file_body public_url raw_content raw_fhir_bundle raw_payload source_document_reference storage_key storage_reference url".split()
+            )
+            params[:] = [p for p in params if p["name"] not in excluded]
+            if schema:
+                props = schema["properties"]
+                if name == "v1.orders.cancel":
+                    excluded.update(
+                        set(props)
+                        - {"reason_code", "reason_text", "reason", "correlation_id"}
+                    )
+                if name == "v1.orders.amendments.store":
+                    excluded.update(("patient", "prescriber", "payload"))
+                for field in excluded:
+                    props.pop(field, None)
+                if name == "v1.orders.store":
+                    for collection in ("attachments", "document_references"):
+                        for field in excluded:
+                            props[collection]["items"]["properties"].pop(field, None)
+                if name == "v1.orders.reroute":
+                    props["target_pharmacy"]["required"] = [
+                        "identifier",
+                        "identifier_type",
+                    ]
+                    schema["anyOf"] = [
+                        {"required": ["target_pharmacy"]},
+                        {
+                            "required": [
+                                "target_identifier_type",
+                                "target_identifier_value",
+                            ]
+                        },
+                    ]
         idem = name in [
             "v1.orders.store",
             "v1.fulfillment-requests.store",

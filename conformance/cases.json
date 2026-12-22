@@ -464,7 +464,11 @@
     "query": {},
     "headers": {},
     "body": {
-      "expected_route_version": 1
+      "expected_route_version": 1,
+      "target_pharmacy": {
+        "identifier_type": "uniscript_uuid",
+        "identifier": "00000000-0000-4000-8000-000000000002"
+      }
     }
   },
   "v1.orders.reroutes.index": {

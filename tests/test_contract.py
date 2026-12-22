@@ -65,6 +65,20 @@ class Contract(unittest.TestCase):
                 if "id" in step:
                     self.assertIn(step["id"], OPS)
 
+    def test_order_inputs(self):
+        from conformance.common import operation
+        from jsonschema import ValidationError
+
+        def body(key):
+            return operation(key)["requestBody"]["content"]["application/json"][
+                "schema"
+            ]
+
+        self.assertNotIn("cda_repository", body("v1.orders.store")["properties"])
+        self.assertNotIn("secret", body("v1.orders.cancel")["properties"])
+        with self.assertRaises(ValidationError):
+            validate(body("v1.orders.reroute"), {"expected_route_version": 1})
+
     def test_webhook_catalog(self):
         self.assertEqual(len(SPEC["webhooks"]), 97)
         for key, event in SPEC["webhooks"].items():

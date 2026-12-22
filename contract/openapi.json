@@ -8873,9 +8873,6 @@
                   "attachments": {
                     "items": {
                       "properties": {
-                        "body": {
-                          "type": "string"
-                        },
                         "byte_size": {
                           "maximum": 26214400,
                           "minimum": 0,
@@ -8898,9 +8895,6 @@
                             "string",
                             "null"
                           ]
-                        },
-                        "content": {
-                          "type": "string"
                         },
                         "content_base64": {
                           "maxLength": 1398120,
@@ -8950,12 +8944,6 @@
                             "null"
                           ]
                         },
-                        "file": {
-                          "type": "string"
-                        },
-                        "file_body": {
-                          "type": "string"
-                        },
                         "file_name": {
                           "maxLength": 180,
                           "type": [
@@ -9000,12 +8988,6 @@
                             "string",
                             "null"
                           ]
-                        },
-                        "public_url": {
-                          "type": "string"
-                        },
-                        "raw_content": {
-                          "type": "string"
                         },
                         "reference_label": {
                           "maxLength": 180,
@@ -9056,12 +9038,6 @@
                             "null"
                           ]
                         },
-                        "storage_key": {
-                          "type": "string"
-                        },
-                        "storage_reference": {
-                          "type": "string"
-                        },
                         "type": {
                           "enum": [
                             "prescription_image",
@@ -9079,9 +9055,6 @@
                             "other"
                           ],
                           "type": "string"
-                        },
-                        "url": {
-                          "type": "string"
                         }
                       },
                       "type": "object"
@@ -9091,12 +9064,6 @@
                       "array",
                       "null"
                     ]
-                  },
-                  "cda_repository": {
-                    "type": "string"
-                  },
-                  "cda_repository_mode": {
-                    "type": "string"
                   },
                   "clinical_context": {
                     "properties": {
@@ -9306,12 +9273,6 @@
                     },
                     "type": "object"
                   },
-                  "direct_message": {
-                    "type": "string"
-                  },
-                  "direct_message_envelope": {
-                    "type": "string"
-                  },
                   "document_references": {
                     "items": {
                       "properties": {
@@ -9330,12 +9291,6 @@
                             "null"
                           ]
                         },
-                        "cda_repository": {
-                          "type": "string"
-                        },
-                        "cda_repository_mode": {
-                          "type": "string"
-                        },
                         "content_hash": {
                           "pattern": "^[A-Fa-f0-9]{64}$",
                           "type": [
@@ -9345,12 +9300,6 @@
                         },
                         "content_hash_sha256": {
                           "pattern": "^[A-Fa-f0-9]{64}$",
-                          "type": "string"
-                        },
-                        "direct_message": {
-                          "type": "string"
-                        },
-                        "direct_message_envelope": {
                           "type": "string"
                         },
                         "document_date": {
@@ -9372,15 +9321,6 @@
                             "json_metadata",
                             "other"
                           ],
-                          "type": "string"
-                        },
-                        "epa_clearinghouse_payload": {
-                          "type": "string"
-                        },
-                        "epa_payload": {
-                          "type": "string"
-                        },
-                        "fhir_bundle": {
                           "type": "string"
                         },
                         "mapped_document_type": {
@@ -9425,12 +9365,6 @@
                             "string",
                             "null"
                           ]
-                        },
-                        "raw_fhir_bundle": {
-                          "type": "string"
-                        },
-                        "raw_payload": {
-                          "type": "string"
                         },
                         "retention_class": {
                           "enum": [
@@ -9489,12 +9423,6 @@
                       "array",
                       "null"
                     ]
-                  },
-                  "epa_clearinghouse_payload": {
-                    "type": "string"
-                  },
-                  "epa_payload": {
-                    "type": "string"
                   },
                   "epcs": {
                     "properties": {
@@ -9570,9 +9498,6 @@
                   "external_order_id": {
                     "maxLength": 120,
                     "pattern": "^[A-Za-z0-9._:-]+$",
-                    "type": "string"
-                  },
-                  "fhir_bundle": {
                     "type": "string"
                   },
                   "medications": {
@@ -11089,24 +11014,12 @@
                       "null"
                     ]
                   },
-                  "patient": {
-                    "type": "string"
-                  },
-                  "payload": {
-                    "type": "string"
-                  },
-                  "prescriber": {
-                    "type": "string"
-                  },
                   "private_reason": {
                     "maxLength": 2000,
                     "type": [
                       "string",
                       "null"
                     ]
-                  },
-                  "raw_payload": {
-                    "type": "string"
                   },
                   "reason_code": {
                     "maxLength": 80,
@@ -11247,9 +11160,6 @@
             "application/json": {
               "schema": {
                 "properties": {
-                  "body": {
-                    "type": "string"
-                  },
                   "byte_size": {
                     "maximum": 26214400,
                     "minimum": 0,
@@ -11257,12 +11167,6 @@
                       "integer",
                       "null"
                     ]
-                  },
-                  "cda_repository": {
-                    "type": "string"
-                  },
-                  "cda_repository_mode": {
-                    "type": "string"
                   },
                   "checksum_sha256": {
                     "pattern": "^[A-Fa-f0-9]{64}$",
@@ -11278,9 +11182,6 @@
                       "string",
                       "null"
                     ]
-                  },
-                  "content": {
-                    "type": "string"
                   },
                   "content_base64": {
                     "description": "The one document channel that carries actual bytes. Every other content-shaped key stays prohibited: this field is\nstandard base64, size-bounded, and goes straight to the encrypted\ncontent store, where adapters that must forward a real document read\nit. Senders that only hold a pointer keep using `private_reference`.",
@@ -11303,12 +11204,6 @@
                       "string",
                       "null"
                     ]
-                  },
-                  "direct_message": {
-                    "type": "string"
-                  },
-                  "direct_message_envelope": {
-                    "type": "string"
                   },
                   "document_date": {
                     "format": "date",
@@ -11344,21 +11239,6 @@
                       "string",
                       "null"
                     ]
-                  },
-                  "epa_clearinghouse_payload": {
-                    "type": "string"
-                  },
-                  "epa_payload": {
-                    "type": "string"
-                  },
-                  "fhir_bundle": {
-                    "type": "string"
-                  },
-                  "file": {
-                    "type": "string"
-                  },
-                  "file_body": {
-                    "type": "string"
                   },
                   "file_name": {
                     "maxLength": 180,
@@ -11413,18 +11293,6 @@
                       "string",
                       "null"
                     ]
-                  },
-                  "public_url": {
-                    "type": "string"
-                  },
-                  "raw_content": {
-                    "type": "string"
-                  },
-                  "raw_fhir_bundle": {
-                    "type": "string"
-                  },
-                  "raw_payload": {
-                    "type": "string"
                   },
                   "reason_code": {
                     "enum": [
@@ -11494,15 +11362,6 @@
                       "null"
                     ]
                   },
-                  "source_document_reference": {
-                    "type": "string"
-                  },
-                  "storage_key": {
-                    "type": "string"
-                  },
-                  "storage_reference": {
-                    "type": "string"
-                  },
                   "type": {
                     "enum": [
                       "prescription_image",
@@ -11519,9 +11378,6 @@
                       "pdmp_attestation",
                       "other"
                     ],
-                    "type": "string"
-                  },
-                  "url": {
                     "type": "string"
                   }
                 },
@@ -11735,139 +11591,6 @@
                 "null"
               ]
             }
-          },
-          {
-            "in": "query",
-            "name": "body",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "in": "query",
-            "name": "cda_repository",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "in": "query",
-            "name": "cda_repository_mode",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "in": "query",
-            "name": "content",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "in": "query",
-            "name": "direct_message",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "in": "query",
-            "name": "direct_message_envelope",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "in": "query",
-            "name": "epa_clearinghouse_payload",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "in": "query",
-            "name": "epa_payload",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "in": "query",
-            "name": "fhir_bundle",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "in": "query",
-            "name": "file",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "in": "query",
-            "name": "file_body",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "in": "query",
-            "name": "public_url",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "in": "query",
-            "name": "raw_content",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "in": "query",
-            "name": "raw_fhir_bundle",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "in": "query",
-            "name": "raw_payload",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "in": "query",
-            "name": "source_document_reference",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "in": "query",
-            "name": "storage_key",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "in": "query",
-            "name": "storage_reference",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "in": "query",
-            "name": "url",
-            "schema": {
-              "type": "string"
-            }
           }
         ],
         "responses": {
@@ -11996,39 +11719,6 @@
                       "null"
                     ]
                   },
-                  "body": {
-                    "type": "string"
-                  },
-                  "cda_repository": {
-                    "type": "string"
-                  },
-                  "cda_repository_mode": {
-                    "type": "string"
-                  },
-                  "content": {
-                    "type": "string"
-                  },
-                  "direct_message": {
-                    "type": "string"
-                  },
-                  "direct_message_envelope": {
-                    "type": "string"
-                  },
-                  "epa_clearinghouse_payload": {
-                    "type": "string"
-                  },
-                  "epa_payload": {
-                    "type": "string"
-                  },
-                  "fhir_bundle": {
-                    "type": "string"
-                  },
-                  "file": {
-                    "type": "string"
-                  },
-                  "file_body": {
-                    "type": "string"
-                  },
                   "metadata": {
                     "items": {
                       "type": "string"
@@ -12037,18 +11727,6 @@
                       "array",
                       "null"
                     ]
-                  },
-                  "public_url": {
-                    "type": "string"
-                  },
-                  "raw_content": {
-                    "type": "string"
-                  },
-                  "raw_fhir_bundle": {
-                    "type": "string"
-                  },
-                  "raw_payload": {
-                    "type": "string"
                   },
                   "reason_code": {
                     "enum": [
@@ -12068,18 +11746,6 @@
                       "string",
                       "null"
                     ]
-                  },
-                  "source_document_reference": {
-                    "type": "string"
-                  },
-                  "storage_key": {
-                    "type": "string"
-                  },
-                  "storage_reference": {
-                    "type": "string"
-                  },
-                  "url": {
-                    "type": "string"
                   }
                 },
                 "title": "ExpireOrderAttachmentAccessRequest",
@@ -12209,9 +11875,6 @@
             "application/json": {
               "schema": {
                 "properties": {
-                  "body": {
-                    "type": "string"
-                  },
                   "byte_size": {
                     "maximum": 26214400,
                     "minimum": 0,
@@ -12219,12 +11882,6 @@
                       "integer",
                       "null"
                     ]
-                  },
-                  "cda_repository": {
-                    "type": "string"
-                  },
-                  "cda_repository_mode": {
-                    "type": "string"
                   },
                   "checksum_sha256": {
                     "pattern": "^[A-Fa-f0-9]{64}$",
@@ -12240,9 +11897,6 @@
                       "string",
                       "null"
                     ]
-                  },
-                  "content": {
-                    "type": "string"
                   },
                   "content_base64": {
                     "description": "The one document channel that carries actual bytes. Every other content-shaped key stays prohibited: this field is\nstandard base64, size-bounded, and goes straight to the encrypted\ncontent store, where adapters that must forward a real document read\nit. Senders that only hold a pointer keep using `private_reference`.",
@@ -12265,12 +11919,6 @@
                       "string",
                       "null"
                     ]
-                  },
-                  "direct_message": {
-                    "type": "string"
-                  },
-                  "direct_message_envelope": {
-                    "type": "string"
                   },
                   "document_date": {
                     "format": "date",
@@ -12306,21 +11954,6 @@
                       "string",
                       "null"
                     ]
-                  },
-                  "epa_clearinghouse_payload": {
-                    "type": "string"
-                  },
-                  "epa_payload": {
-                    "type": "string"
-                  },
-                  "fhir_bundle": {
-                    "type": "string"
-                  },
-                  "file": {
-                    "type": "string"
-                  },
-                  "file_body": {
-                    "type": "string"
                   },
                   "file_name": {
                     "maxLength": 180,
@@ -12375,18 +12008,6 @@
                       "string",
                       "null"
                     ]
-                  },
-                  "public_url": {
-                    "type": "string"
-                  },
-                  "raw_content": {
-                    "type": "string"
-                  },
-                  "raw_fhir_bundle": {
-                    "type": "string"
-                  },
-                  "raw_payload": {
-                    "type": "string"
                   },
                   "reason_code": {
                     "enum": [
@@ -12468,15 +12089,6 @@
                       "null"
                     ]
                   },
-                  "source_document_reference": {
-                    "type": "string"
-                  },
-                  "storage_key": {
-                    "type": "string"
-                  },
-                  "storage_reference": {
-                    "type": "string"
-                  },
                   "type": {
                     "enum": [
                       "prescription_image",
@@ -12493,9 +12105,6 @@
                       "pdmp_attestation",
                       "other"
                     ],
-                    "type": "string"
-                  },
-                  "url": {
                     "type": "string"
                   }
                 },
@@ -12680,36 +12289,6 @@
             "application/json": {
               "schema": {
                 "properties": {
-                  "body": {
-                    "type": "string"
-                  },
-                  "canonical_signed_payload_hash": {
-                    "type": "string"
-                  },
-                  "cda_repository": {
-                    "type": "string"
-                  },
-                  "cda_repository_mode": {
-                    "type": "string"
-                  },
-                  "checksum": {
-                    "type": "string"
-                  },
-                  "checksum_sha256": {
-                    "type": "string"
-                  },
-                  "content": {
-                    "type": "string"
-                  },
-                  "content_fingerprint": {
-                    "type": "string"
-                  },
-                  "content_hash": {
-                    "type": "string"
-                  },
-                  "content_hash_sha256": {
-                    "type": "string"
-                  },
                   "correlation_id": {
                     "maxLength": 128,
                     "minLength": 8,
@@ -12718,84 +12297,6 @@
                       "string",
                       "null"
                     ]
-                  },
-                  "credential": {
-                    "type": "string"
-                  },
-                  "credential_reference": {
-                    "type": "string"
-                  },
-                  "credentials": {
-                    "type": "string"
-                  },
-                  "dea": {
-                    "type": "string"
-                  },
-                  "dea_number": {
-                    "type": "string"
-                  },
-                  "dir": {
-                    "type": "string"
-                  },
-                  "direct_message": {
-                    "type": "string"
-                  },
-                  "direct_message_envelope": {
-                    "type": "string"
-                  },
-                  "directions": {
-                    "type": "string"
-                  },
-                  "encrypted_signing_secret": {
-                    "type": "string"
-                  },
-                  "epa_clearinghouse_payload": {
-                    "type": "string"
-                  },
-                  "epa_payload": {
-                    "type": "string"
-                  },
-                  "fhir_bundle": {
-                    "type": "string"
-                  },
-                  "file": {
-                    "type": "string"
-                  },
-                  "file_body": {
-                    "type": "string"
-                  },
-                  "hash": {
-                    "type": "string"
-                  },
-                  "idempotency_key": {
-                    "type": "string"
-                  },
-                  "idempotency_key_hash": {
-                    "type": "string"
-                  },
-                  "instructions": {
-                    "type": "string"
-                  },
-                  "password": {
-                    "type": "string"
-                  },
-                  "payload": {
-                    "type": "string"
-                  },
-                  "prescriber_dea": {
-                    "type": "string"
-                  },
-                  "public_url": {
-                    "type": "string"
-                  },
-                  "raw_content": {
-                    "type": "string"
-                  },
-                  "raw_fhir_bundle": {
-                    "type": "string"
-                  },
-                  "raw_payload": {
-                    "type": "string"
                   },
                   "reason": {
                     "maxLength": 2000,
@@ -12818,45 +12319,6 @@
                       "string",
                       "null"
                     ]
-                  },
-                  "request_hash": {
-                    "type": "string"
-                  },
-                  "secret": {
-                    "type": "string"
-                  },
-                  "secret_hash": {
-                    "type": "string"
-                  },
-                  "secret_reference": {
-                    "type": "string"
-                  },
-                  "sig": {
-                    "type": "string"
-                  },
-                  "sig_text": {
-                    "type": "string"
-                  },
-                  "signature": {
-                    "type": "string"
-                  },
-                  "signature_algorithm": {
-                    "type": "string"
-                  },
-                  "source_document_reference": {
-                    "type": "string"
-                  },
-                  "storage_key": {
-                    "type": "string"
-                  },
-                  "storage_reference": {
-                    "type": "string"
-                  },
-                  "token": {
-                    "type": "string"
-                  },
-                  "url": {
-                    "type": "string"
                   }
                 },
                 "title": "CancelOrderRequest",
@@ -13135,18 +12597,6 @@
                       "null"
                     ]
                   },
-                  "body": {
-                    "type": "string"
-                  },
-                  "cda_repository": {
-                    "type": "string"
-                  },
-                  "cda_repository_mode": {
-                    "type": "string"
-                  },
-                  "content": {
-                    "type": "string"
-                  },
                   "content_fingerprint": {
                     "pattern": "^[A-Fa-f0-9]{64}$",
                     "type": "string"
@@ -13157,12 +12607,6 @@
                       "string",
                       "null"
                     ]
-                  },
-                  "direct_message": {
-                    "type": "string"
-                  },
-                  "direct_message_envelope": {
-                    "type": "string"
                   },
                   "document_date": {
                     "format": "date",
@@ -13183,21 +12627,6 @@
                       "json_metadata",
                       "other"
                     ],
-                    "type": "string"
-                  },
-                  "epa_clearinghouse_payload": {
-                    "type": "string"
-                  },
-                  "epa_payload": {
-                    "type": "string"
-                  },
-                  "fhir_bundle": {
-                    "type": "string"
-                  },
-                  "file": {
-                    "type": "string"
-                  },
-                  "file_body": {
                     "type": "string"
                   },
                   "mapped_document_type": {
@@ -13251,18 +12680,6 @@
                       "string",
                       "null"
                     ]
-                  },
-                  "public_url": {
-                    "type": "string"
-                  },
-                  "raw_content": {
-                    "type": "string"
-                  },
-                  "raw_fhir_bundle": {
-                    "type": "string"
-                  },
-                  "raw_payload": {
-                    "type": "string"
                   },
                   "reason_code": {
                     "enum": [
@@ -13318,9 +12735,6 @@
                       "null"
                     ]
                   },
-                  "source_document_reference": {
-                    "type": "string"
-                  },
                   "source_reference": {
                     "maxLength": 240,
                     "type": [
@@ -13334,15 +12748,6 @@
                       "sender_mapped",
                       "pharmacy"
                     ],
-                    "type": "string"
-                  },
-                  "storage_key": {
-                    "type": "string"
-                  },
-                  "storage_reference": {
-                    "type": "string"
-                  },
-                  "url": {
                     "type": "string"
                   }
                 },
@@ -13484,39 +12889,6 @@
                       "null"
                     ]
                   },
-                  "body": {
-                    "type": "string"
-                  },
-                  "cda_repository": {
-                    "type": "string"
-                  },
-                  "cda_repository_mode": {
-                    "type": "string"
-                  },
-                  "content": {
-                    "type": "string"
-                  },
-                  "direct_message": {
-                    "type": "string"
-                  },
-                  "direct_message_envelope": {
-                    "type": "string"
-                  },
-                  "epa_clearinghouse_payload": {
-                    "type": "string"
-                  },
-                  "epa_payload": {
-                    "type": "string"
-                  },
-                  "fhir_bundle": {
-                    "type": "string"
-                  },
-                  "file": {
-                    "type": "string"
-                  },
-                  "file_body": {
-                    "type": "string"
-                  },
                   "metadata": {
                     "items": {
                       "type": "string"
@@ -13525,18 +12897,6 @@
                       "array",
                       "null"
                     ]
-                  },
-                  "public_url": {
-                    "type": "string"
-                  },
-                  "raw_content": {
-                    "type": "string"
-                  },
-                  "raw_fhir_bundle": {
-                    "type": "string"
-                  },
-                  "raw_payload": {
-                    "type": "string"
                   },
                   "reason_code": {
                     "enum": [
@@ -13556,18 +12916,6 @@
                       "string",
                       "null"
                     ]
-                  },
-                  "source_document_reference": {
-                    "type": "string"
-                  },
-                  "storage_key": {
-                    "type": "string"
-                  },
-                  "storage_reference": {
-                    "type": "string"
-                  },
-                  "url": {
-                    "type": "string"
                   }
                 },
                 "title": "ExpireOrderDocumentReferenceRequest",
@@ -13999,19 +13347,20 @@
           "content": {
             "application/json": {
               "schema": {
+                "anyOf": [
+                  {
+                    "required": [
+                      "target_pharmacy"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "target_identifier_type",
+                      "target_identifier_value"
+                    ]
+                  }
+                ],
                 "properties": {
-                  "body": {
-                    "type": "string"
-                  },
-                  "cda_repository": {
-                    "type": "string"
-                  },
-                  "cda_repository_mode": {
-                    "type": "string"
-                  },
-                  "content": {
-                    "type": "string"
-                  },
                   "correlation_id": {
                     "maxLength": 128,
                     "minLength": 8,
@@ -14021,42 +13370,9 @@
                       "null"
                     ]
                   },
-                  "direct_message": {
-                    "type": "string"
-                  },
-                  "direct_message_envelope": {
-                    "type": "string"
-                  },
-                  "epa_clearinghouse_payload": {
-                    "type": "string"
-                  },
-                  "epa_payload": {
-                    "type": "string"
-                  },
                   "expected_route_version": {
                     "minimum": 1,
                     "type": "integer"
-                  },
-                  "fhir_bundle": {
-                    "type": "string"
-                  },
-                  "file": {
-                    "type": "string"
-                  },
-                  "file_body": {
-                    "type": "string"
-                  },
-                  "public_url": {
-                    "type": "string"
-                  },
-                  "raw_content": {
-                    "type": "string"
-                  },
-                  "raw_fhir_bundle": {
-                    "type": "string"
-                  },
-                  "raw_payload": {
-                    "type": "string"
                   },
                   "reason": {
                     "maxLength": 2000,
@@ -14074,15 +13390,6 @@
                       "string",
                       "null"
                     ]
-                  },
-                  "source_document_reference": {
-                    "type": "string"
-                  },
-                  "storage_key": {
-                    "type": "string"
-                  },
-                  "storage_reference": {
-                    "type": "string"
                   },
                   "target_identifier_type": {
                     "$ref": "#/components/schemas/PharmacyIdentifierType"
@@ -14117,10 +13424,11 @@
                         ]
                       }
                     },
+                    "required": [
+                      "identifier",
+                      "identifier_type"
+                    ],
                     "type": "object"
-                  },
-                  "url": {
-                    "type": "string"
                   }
                 },
                 "required": [
