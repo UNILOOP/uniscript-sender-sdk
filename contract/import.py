@@ -115,7 +115,7 @@ schemas = {
             "organization_hint": string,
             "medication_mode": {"enum": ["standard", "otc_only"]},
         },
-        "client_id response_type redirect_uri state code_challenge_method code_challenge scope".split(),
+        ["client_id", "response_type", "redirect_uri", "state", "code_challenge_method", "code_challenge", "scope"],
     ),
     "SenderCatalog": obj(
         {
@@ -212,6 +212,20 @@ for route in routes:
             else []
         )
         params = op.setdefault("parameters", [])
+        # Laravel model binding uses public UUIDs even when Scramble infers numeric PKs.
+        for p in params:
+            if p["in"] == "path" and p["name"] not in ("type", "identifier"):
+                p["schema"] = uuid
+                p.pop("example", None)
+        restricted = set(
+            ["raw_payload", "raw_pos_payload", "source_metadata", "source_file_path", "original_filename", "private_notes", "review_notes", "private_diagnostics", "hidden_price", "exact_inventory_count", "patient", "prescriber", "license", "pos_payload"]
+        )
+        if "order-selection" in path:
+            params[:] = [p for p in params if p["name"] not in restricted]
+        if name.endswith((".index", ".search")) and "order-selection" in path:
+            for field in ["page", "per_page"]:
+                if not any(p["name"] == field for p in params):
+                    params.append(param(field, {"type": "integer", "minimum": 1}))
         schema = body(op) if "requestBody" in op else None
         if "dose-resolution" in path or path.endswith("/resolution"):
             if "dose-resolution" in path:
@@ -246,7 +260,7 @@ for route in routes:
                     k: v
                     for k, v in props.items()
                     if k
-                    in "url name event_type reason overlap_minutes expected_updated_at confirm_destination_change".split()
+                    in ["url", "name", "event_type", "reason", "overlap_minutes", "expected_updated_at", "confirm_destination_change"]
                 }
                 props["subscriptions"] = dict(
                     array(string), minItems=1, uniqueItems=True

@@ -1,0 +1,660 @@
+{
+  "oauth.revoke": {
+    "path": {},
+    "query": {},
+    "headers": {},
+    "body": {
+      "connection_id": "00000000-0000-4000-8000-000000000001"
+    }
+  },
+  "oauth.token": {
+    "path": {},
+    "query": {},
+    "headers": {},
+    "body": {
+      "code": "demo-code",
+      "code_verifier": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "redirect_uri": "https://client.example.test/callback",
+      "grant_type": "authorization_code"
+    }
+  },
+  "sender-registrations.store": {
+    "path": {},
+    "query": {},
+    "headers": {},
+    "body": {
+      "organization_name": "Fixture",
+      "legal_name": "Fixture",
+      "admin_name": "Demo Admin",
+      "admin_email": "admin@example.test",
+      "sender_type": "clinic",
+      "legal_contact_name": "Demo Contact",
+      "legal_contact_email": "legal@example.test"
+    }
+  },
+  "v1.auth.test": {
+    "path": {},
+    "query": {},
+    "headers": {}
+  },
+  "v1.controlled-substance.attestation-gate.store": {
+    "path": {},
+    "query": {},
+    "headers": {},
+    "body": {
+      "order_correlation_id": "demo-001"
+    }
+  },
+  "v1.drugs.alternatives.index": {
+    "path": {
+      "drug": "00000000-0000-4000-8000-000000000001"
+    },
+    "query": {},
+    "headers": {}
+  },
+  "v1.drugs.availability.index": {
+    "path": {
+      "drug_uuid": "00000000-0000-4000-8000-000000000001"
+    },
+    "query": {},
+    "headers": {}
+  },
+  "v1.drugs.search": {
+    "path": {},
+    "query": {
+      "q": "example"
+    },
+    "headers": {}
+  },
+  "v1.erx.inbound.store": {
+    "path": {},
+    "query": {},
+    "headers": {},
+    "body": {
+      "version_label": "2017071",
+      "transaction_key": "new_rx",
+      "message_correlation_id": "demo-001",
+      "idempotency_key": "demo-001",
+      "payload_reference_present": true
+    }
+  },
+  "v1.erx.messages.show": {
+    "path": {
+      "message_uuid": "00000000-0000-4000-8000-000000000001"
+    },
+    "query": {},
+    "headers": {}
+  },
+  "v1.erx.messages.store": {
+    "path": {},
+    "query": {},
+    "headers": {},
+    "body": {
+      "script_version": "2017071",
+      "transaction_type": "new_rx",
+      "message_correlation_id": "demo-001"
+    }
+  },
+  "v1.erx.pharmacies.capabilities.show": {
+    "path": {
+      "identifier": "00000000-0000-4000-8000-000000000001"
+    },
+    "query": {},
+    "headers": {}
+  },
+  "v1.erx.pharmacies.routing-profile.show": {
+    "path": {
+      "identifier": "00000000-0000-4000-8000-000000000001"
+    },
+    "query": {},
+    "headers": {}
+  },
+  "v1.erx.transactions.show": {
+    "path": {
+      "transaction_uuid": "00000000-0000-4000-8000-000000000001"
+    },
+    "query": {},
+    "headers": {}
+  },
+  "v1.fulfillment-requests.accept-quote": {
+    "path": {
+      "fulfillment": "00000000-0000-4000-8000-000000000001"
+    },
+    "query": {},
+    "headers": {},
+    "body": {
+      "expected_version": 1,
+      "quote_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    }
+  },
+  "v1.fulfillment-requests.cancel": {
+    "path": {
+      "fulfillment": "00000000-0000-4000-8000-000000000001"
+    },
+    "query": {},
+    "headers": {},
+    "body": {
+      "expected_version": 1
+    }
+  },
+  "v1.fulfillment-requests.evidence": {
+    "path": {
+      "fulfillment": "00000000-0000-4000-8000-000000000001",
+      "attachment": "00000000-0000-4000-8000-000000000001"
+    },
+    "query": {},
+    "headers": {}
+  },
+  "v1.fulfillment-requests.index": {
+    "path": {},
+    "query": {},
+    "headers": {}
+  },
+  "v1.fulfillment-requests.preview": {
+    "path": {},
+    "query": {},
+    "headers": {},
+    "body": {
+      "source_order_uuid": "00000000-0000-4000-8000-000000000001",
+      "type": "refill",
+      "items": [
+        {
+          "order_medication_uuid": "00000000-0000-4000-8000-000000000001",
+          "quantity": "30",
+          "unit": "tablet"
+        }
+      ]
+    }
+  },
+  "v1.fulfillment-requests.reroute": {
+    "path": {
+      "fulfillment": "00000000-0000-4000-8000-000000000001"
+    },
+    "query": {},
+    "headers": {},
+    "body": {
+      "expected_version": 1,
+      "pharmacy_location_uuid": "00000000-0000-4000-8000-000000000001"
+    }
+  },
+  "v1.fulfillment-requests.show": {
+    "path": {
+      "fulfillment": "00000000-0000-4000-8000-000000000001"
+    },
+    "query": {},
+    "headers": {}
+  },
+  "v1.fulfillment-requests.store": {
+    "path": {},
+    "query": {},
+    "headers": {
+      "Idempotency-Key": "demo-fulfillment-requests.store"
+    },
+    "body": {
+      "source_order_uuid": "00000000-0000-4000-8000-000000000001",
+      "type": "refill",
+      "items": [
+        {
+          "order_medication_uuid": "00000000-0000-4000-8000-000000000001",
+          "quantity": "30",
+          "unit": "tablet"
+        }
+      ],
+      "external_request_id": "fixture-refill"
+    }
+  },
+  "v1.fulfillment-requests.update-evidence": {
+    "path": {
+      "fulfillment": "00000000-0000-4000-8000-000000000001"
+    },
+    "query": {},
+    "headers": {},
+    "body": {
+      "expected_version": 1
+    }
+  },
+  "v1.integrations.uniemr.webhook.update": {
+    "path": {},
+    "query": {},
+    "headers": {},
+    "body": {
+      "url": "https://receiver.example.test/hooks"
+    }
+  },
+  "v1.order-drafts.index": {
+    "path": {},
+    "query": {
+      "external_order_id": "demo-001"
+    },
+    "headers": {}
+  },
+  "v1.order-drafts.show": {
+    "path": {
+      "draft": "00000000-0000-4000-8000-000000000001"
+    },
+    "query": {},
+    "headers": {}
+  },
+  "v1.order-selection.dose-resolution.show.get": {
+    "path": {},
+    "query": {
+      "drug_concept_uuid": "00000000-0000-4000-8000-000000000001",
+      "dose_amount": "2.5",
+      "dose_unit": "mg",
+      "frequency": "daily",
+      "days_supply": 30
+    },
+    "headers": {}
+  },
+  "v1.order-selection.dose-resolution.show.post": {
+    "path": {},
+    "query": {},
+    "headers": {},
+    "body": {
+      "drug_concept_uuid": "00000000-0000-4000-8000-000000000001",
+      "dose_amount": "2.5",
+      "dose_unit": "mg",
+      "frequency": "daily",
+      "days_supply": 30
+    }
+  },
+  "v1.order-selection.drugs.fulfillment-options.index": {
+    "path": {
+      "type": "concept",
+      "uuid": "00000000-0000-4000-8000-000000000001"
+    },
+    "query": {},
+    "headers": {}
+  },
+  "v1.order-selection.drugs.search": {
+    "path": {},
+    "query": {
+      "q": "example"
+    },
+    "headers": {}
+  },
+  "v1.order-selection.offering-catalogs.index": {
+    "path": {},
+    "query": {},
+    "headers": {}
+  },
+  "v1.order-selection.offering-entries.resolution.show.get": {
+    "path": {
+      "entry": "00000000-0000-4000-8000-000000000001"
+    },
+    "query": {
+      "quantity": 30
+    },
+    "headers": {}
+  },
+  "v1.order-selection.offering-entries.resolution.show.post": {
+    "path": {
+      "entry": "00000000-0000-4000-8000-000000000001"
+    },
+    "query": {},
+    "headers": {},
+    "body": {
+      "quantity": 30,
+      "unit": "tablet"
+    }
+  },
+  "v1.order-selection.offering-resolution-settings.show": {
+    "path": {},
+    "query": {},
+    "headers": {}
+  },
+  "v1.order-selection.offering-resolution-settings.update": {
+    "path": {},
+    "query": {},
+    "headers": {},
+    "body": {
+      "default_api_offering_resolution_strategy": "lowest_price"
+    }
+  },
+  "v1.order-selection.pharmacy-locations.catalog.index": {
+    "path": {
+      "location": "00000000-0000-4000-8000-000000000001"
+    },
+    "query": {},
+    "headers": {}
+  },
+  "v1.order-selection.pharmacy-locations.index": {
+    "path": {},
+    "query": {},
+    "headers": {}
+  },
+  "v1.orders.amendments.index": {
+    "path": {
+      "order": "00000000-0000-4000-8000-000000000001"
+    },
+    "query": {},
+    "headers": {}
+  },
+  "v1.orders.amendments.store": {
+    "path": {
+      "order": "00000000-0000-4000-8000-000000000001"
+    },
+    "query": {},
+    "headers": {},
+    "body": {
+      "reason_code": "correction"
+    }
+  },
+  "v1.orders.attachments.destroy": {
+    "path": {
+      "order": "00000000-0000-4000-8000-000000000001",
+      "attachment": "00000000-0000-4000-8000-000000000001"
+    },
+    "query": {
+      "reason_code": "correction"
+    },
+    "headers": {}
+  },
+  "v1.orders.attachments.expire-access": {
+    "path": {
+      "order": "00000000-0000-4000-8000-000000000001",
+      "attachment": "00000000-0000-4000-8000-000000000001"
+    },
+    "query": {},
+    "headers": {},
+    "body": {
+      "reason_code": "access_expired"
+    }
+  },
+  "v1.orders.attachments.replace": {
+    "path": {
+      "order": "00000000-0000-4000-8000-000000000001",
+      "attachment": "00000000-0000-4000-8000-000000000001"
+    },
+    "query": {},
+    "headers": {},
+    "body": {
+      "type": "clinical_note",
+      "secure_reference": "attachment-upload:demo-001",
+      "reason_code": "correction"
+    }
+  },
+  "v1.orders.attachments.store": {
+    "path": {
+      "order": "00000000-0000-4000-8000-000000000001"
+    },
+    "query": {},
+    "headers": {},
+    "body": {
+      "type": "clinical_note",
+      "secure_reference": "attachment-upload:demo-001"
+    }
+  },
+  "v1.orders.cancel": {
+    "path": {
+      "order": "00000000-0000-4000-8000-000000000001"
+    },
+    "query": {},
+    "headers": {},
+    "body": {
+      "reason": "Synthetic cancellation"
+    }
+  },
+  "v1.orders.document-references.expire": {
+    "path": {
+      "order": "00000000-0000-4000-8000-000000000001",
+      "documentReference": "00000000-0000-4000-8000-000000000001"
+    },
+    "query": {},
+    "headers": {},
+    "body": {
+      "reason_code": "access_expired"
+    }
+  },
+  "v1.orders.document-references.index": {
+    "path": {
+      "order": "00000000-0000-4000-8000-000000000001"
+    },
+    "query": {},
+    "headers": {}
+  },
+  "v1.orders.document-references.store": {
+    "path": {
+      "order": "00000000-0000-4000-8000-000000000001"
+    },
+    "query": {},
+    "headers": {},
+    "body": {
+      "source_system": "sender_mapped",
+      "mapped_document_type": "clinical_note",
+      "document_format": "pdf",
+      "content_fingerprint": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    }
+  },
+  "v1.orders.fulfillment": {
+    "path": {
+      "order": "00000000-0000-4000-8000-000000000001"
+    },
+    "query": {},
+    "headers": {}
+  },
+  "v1.orders.fulfillment-eligibility": {
+    "path": {
+      "order": "00000000-0000-4000-8000-000000000001"
+    },
+    "query": {},
+    "headers": {}
+  },
+  "v1.orders.index": {
+    "path": {},
+    "query": {},
+    "headers": {}
+  },
+  "v1.orders.prescription-schedule.update": {
+    "path": {
+      "order": "00000000-0000-4000-8000-000000000001"
+    },
+    "query": {},
+    "headers": {},
+    "body": {
+      "amendment_id": "00000000-0000-4000-8000-000000000001",
+      "expected_revision": 1,
+      "starts_on": "2030-01-01"
+    }
+  },
+  "v1.orders.reroute": {
+    "path": {
+      "order": "00000000-0000-4000-8000-000000000001"
+    },
+    "query": {},
+    "headers": {},
+    "body": {
+      "expected_route_version": 1
+    }
+  },
+  "v1.orders.reroutes.index": {
+    "path": {
+      "order": "00000000-0000-4000-8000-000000000001"
+    },
+    "query": {},
+    "headers": {}
+  },
+  "v1.orders.show": {
+    "path": {
+      "order": "00000000-0000-4000-8000-000000000001"
+    },
+    "query": {},
+    "headers": {}
+  },
+  "v1.orders.store": {
+    "path": {},
+    "query": {},
+    "headers": {
+      "Idempotency-Key": "demo-orders.store"
+    },
+    "body": {
+      "external_order_id": "demo-001",
+      "patient": {
+        "external_id": "demo-patient",
+        "given_name": "Example",
+        "family_name": "Fixture",
+        "date_of_birth": "1980-01-01",
+        "address": {
+          "line1": "1 Example Way",
+          "city": "Demo",
+          "state": "CA",
+          "postal_code": "90001"
+        }
+      },
+      "prescriber": {
+        "name": "Demo Provider",
+        "npi": "1234567893"
+      },
+      "medications": [
+        {
+          "requested_name": "Example item",
+          "offering_catalog_entry_uuid": "00000000-0000-4000-8000-000000000001",
+          "quantity": 30,
+          "unit": "tablet",
+          "days_supply": 30,
+          "directions": "Synthetic example only"
+        }
+      ]
+    }
+  },
+  "v1.pharmacies.capabilities.index": {
+    "path": {
+      "identifier": "00000000-0000-4000-8000-000000000001"
+    },
+    "query": {},
+    "headers": {}
+  },
+  "v1.pharmacies.index": {
+    "path": {},
+    "query": {},
+    "headers": {}
+  },
+  "v1.pharmacies.show": {
+    "path": {
+      "identifier": "00000000-0000-4000-8000-000000000001"
+    },
+    "query": {},
+    "headers": {}
+  },
+  "v1.sender.pharmacy-catalog.search": {
+    "path": {},
+    "query": {
+      "q": "example"
+    },
+    "headers": {}
+  },
+  "v1.webhook-deliveries.replay": {
+    "path": {
+      "delivery": "00000000-0000-4000-8000-000000000001"
+    },
+    "query": {},
+    "headers": {},
+    "body": {
+      "reason": "Fixture replay"
+    }
+  },
+  "v1.webhook-endpoints.deliveries": {
+    "path": {
+      "endpoint": "00000000-0000-4000-8000-000000000001"
+    },
+    "query": {},
+    "headers": {}
+  },
+  "v1.webhook-endpoints.destroy": {
+    "path": {
+      "endpoint": "00000000-0000-4000-8000-000000000001"
+    },
+    "query": {},
+    "headers": {}
+  },
+  "v1.webhook-endpoints.disable": {
+    "path": {
+      "endpoint": "00000000-0000-4000-8000-000000000001"
+    },
+    "query": {},
+    "headers": {},
+    "body": {}
+  },
+  "v1.webhook-endpoints.enable": {
+    "path": {
+      "endpoint": "00000000-0000-4000-8000-000000000001"
+    },
+    "query": {},
+    "headers": {},
+    "body": {}
+  },
+  "v1.webhook-endpoints.health": {
+    "path": {
+      "endpoint": "00000000-0000-4000-8000-000000000001"
+    },
+    "query": {},
+    "headers": {}
+  },
+  "v1.webhook-endpoints.index": {
+    "path": {},
+    "query": {},
+    "headers": {}
+  },
+  "v1.webhook-endpoints.rotate-secret": {
+    "path": {
+      "endpoint": "00000000-0000-4000-8000-000000000001"
+    },
+    "query": {},
+    "headers": {},
+    "body": {}
+  },
+  "v1.webhook-endpoints.show": {
+    "path": {
+      "endpoint": "00000000-0000-4000-8000-000000000001"
+    },
+    "query": {},
+    "headers": {}
+  },
+  "v1.webhook-endpoints.store": {
+    "path": {},
+    "query": {},
+    "headers": {},
+    "body": {
+      "external_id": "demo",
+      "url": "https://receiver.example.test/hooks",
+      "subscriptions": [
+        "order.fulfillment.updated"
+      ]
+    }
+  },
+  "v1.webhook-endpoints.subscriptions": {
+    "path": {
+      "endpoint": "00000000-0000-4000-8000-000000000001"
+    },
+    "query": {},
+    "headers": {},
+    "body": {
+      "subscriptions": [
+        "order.fulfillment.updated"
+      ]
+    }
+  },
+  "v1.webhook-endpoints.test": {
+    "path": {
+      "endpoint": "00000000-0000-4000-8000-000000000001"
+    },
+    "query": {},
+    "headers": {},
+    "body": {}
+  },
+  "v1.webhook-endpoints.update": {
+    "path": {
+      "endpoint": "00000000-0000-4000-8000-000000000001"
+    },
+    "query": {},
+    "headers": {},
+    "body": {
+      "name": "Updated fixture"
+    }
+  },
+  "v1.webhook-events.index": {
+    "path": {},
+    "query": {},
+    "headers": {}
+  }
+}

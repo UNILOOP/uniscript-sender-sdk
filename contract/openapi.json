@@ -1779,6 +1779,7 @@
             "name": "drug_uuid",
             "required": true,
             "schema": {
+              "format": "uuid",
               "type": "string"
             }
           },
@@ -1912,6 +1913,7 @@
             "name": "drug",
             "required": true,
             "schema": {
+              "format": "uuid",
               "type": "string"
             }
           },
@@ -2956,6 +2958,7 @@
             "name": "message_uuid",
             "required": true,
             "schema": {
+              "format": "uuid",
               "type": "string"
             }
           }
@@ -3445,6 +3448,7 @@
             "name": "transaction_uuid",
             "required": true,
             "schema": {
+              "format": "uuid",
               "type": "string"
             }
           }
@@ -4191,6 +4195,7 @@
             "name": "fulfillment",
             "required": true,
             "schema": {
+              "format": "uuid",
               "type": "string"
             }
           }
@@ -4270,6 +4275,7 @@
             "name": "fulfillment",
             "required": true,
             "schema": {
+              "format": "uuid",
               "type": "string"
             }
           }
@@ -4515,6 +4521,7 @@
             "name": "fulfillment",
             "required": true,
             "schema": {
+              "format": "uuid",
               "type": "string"
             }
           }
@@ -4759,6 +4766,7 @@
             "name": "fulfillment",
             "required": true,
             "schema": {
+              "format": "uuid",
               "type": "string"
             }
           }
@@ -4893,6 +4901,7 @@
             "name": "fulfillment",
             "required": true,
             "schema": {
+              "format": "uuid",
               "type": "string"
             }
           },
@@ -4901,6 +4910,7 @@
             "name": "attachment",
             "required": true,
             "schema": {
+              "format": "uuid",
               "type": "string"
             }
           }
@@ -4981,6 +4991,7 @@
             "name": "fulfillment",
             "required": true,
             "schema": {
+              "format": "uuid",
               "type": "string"
             }
           }
@@ -5449,6 +5460,7 @@
             "name": "draft",
             "required": true,
             "schema": {
+              "format": "uuid",
               "type": "string"
             }
           }
@@ -5823,104 +5835,6 @@
             }
           },
           {
-            "in": "query",
-            "name": "raw_payload",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "in": "query",
-            "name": "raw_pos_payload",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "in": "query",
-            "name": "source_metadata",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "in": "query",
-            "name": "source_file_path",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "in": "query",
-            "name": "original_filename",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "in": "query",
-            "name": "private_notes",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "in": "query",
-            "name": "review_notes",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "in": "query",
-            "name": "private_diagnostics",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "in": "query",
-            "name": "hidden_price",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "in": "query",
-            "name": "exact_inventory_count",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "in": "query",
-            "name": "patient",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "in": "query",
-            "name": "prescriber",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "in": "query",
-            "name": "license",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "in": "query",
-            "name": "pos_payload",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
             "explode": true,
             "in": "query",
             "name": "prescription_course",
@@ -6156,22 +6070,13 @@
                   "exact_dispense": {
                     "type": "boolean"
                   },
-                  "exact_inventory_count": {
-                    "type": "string"
-                  },
                   "frequency": {
                     "maxLength": 64,
                     "pattern": "^[a-z0-9_]+$",
                     "type": "string"
                   },
-                  "hidden_price": {
-                    "type": "string"
-                  },
                   "laterality": {
                     "$ref": "#/components/schemas/DoseAdministrationLaterality"
-                  },
-                  "license": {
-                    "type": "string"
                   },
                   "offering_catalog_entry_uuid": {
                     "format": "uuid",
@@ -6197,9 +6102,6 @@
                   "offering_resolution_strategy": {
                     "$ref": "#/components/schemas/OfferingResolutionStrategy"
                   },
-                  "original_filename": {
-                    "type": "string"
-                  },
                   "package_item_keys": {
                     "items": {
                       "maxLength": 80,
@@ -6215,21 +6117,12 @@
                     "description": "Up to 20 selected kit component keys mapped to eligible pharmacy drug item UUIDs.",
                     "type": "object"
                   },
-                  "patient": {
-                    "type": "string"
-                  },
                   "pharmacy_location_uuid": {
                     "format": "uuid",
                     "type": [
                       "string",
                       "null"
                     ]
-                  },
-                  "pos_payload": {
-                    "type": "string"
-                  },
-                  "prescriber": {
-                    "type": "string"
                   },
                   "prescription_course": {
                     "properties": {
@@ -6294,26 +6187,11 @@
                     ],
                     "type": "object"
                   },
-                  "private_diagnostics": {
-                    "type": "string"
-                  },
-                  "private_notes": {
-                    "type": "string"
-                  },
-                  "raw_payload": {
-                    "type": "string"
-                  },
-                  "raw_pos_payload": {
-                    "type": "string"
-                  },
                   "regimen": {
                     "type": [
                       "string",
                       "null"
                     ]
-                  },
-                  "review_notes": {
-                    "type": "string"
                   },
                   "site": {
                     "maxLength": 120,
@@ -6322,12 +6200,6 @@
                       "string",
                       "null"
                     ]
-                  },
-                  "source_file_path": {
-                    "type": "string"
-                  },
-                  "source_metadata": {
-                    "type": "string"
                   },
                   "state": {
                     "maxLength": 2,
@@ -6444,100 +6316,20 @@
           },
           {
             "in": "query",
-            "name": "raw_payload",
+            "name": "page",
+            "required": false,
             "schema": {
-              "type": "string"
+              "minimum": 1,
+              "type": "integer"
             }
           },
           {
             "in": "query",
-            "name": "raw_pos_payload",
+            "name": "per_page",
+            "required": false,
             "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "in": "query",
-            "name": "source_metadata",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "in": "query",
-            "name": "source_file_path",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "in": "query",
-            "name": "original_filename",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "in": "query",
-            "name": "private_notes",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "in": "query",
-            "name": "review_notes",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "in": "query",
-            "name": "private_diagnostics",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "in": "query",
-            "name": "hidden_price",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "in": "query",
-            "name": "exact_inventory_count",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "in": "query",
-            "name": "patient",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "in": "query",
-            "name": "prescriber",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "in": "query",
-            "name": "license",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "in": "query",
-            "name": "pos_payload",
-            "schema": {
-              "type": "string"
+              "minimum": 1,
+              "type": "integer"
             }
           }
         ],
@@ -6625,6 +6417,7 @@
             "name": "uuid",
             "required": true,
             "schema": {
+              "format": "uuid",
               "type": "string"
             }
           },
@@ -6643,100 +6436,20 @@
           },
           {
             "in": "query",
-            "name": "raw_payload",
+            "name": "page",
+            "required": false,
             "schema": {
-              "type": "string"
+              "minimum": 1,
+              "type": "integer"
             }
           },
           {
             "in": "query",
-            "name": "raw_pos_payload",
+            "name": "per_page",
+            "required": false,
             "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "in": "query",
-            "name": "source_metadata",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "in": "query",
-            "name": "source_file_path",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "in": "query",
-            "name": "original_filename",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "in": "query",
-            "name": "private_notes",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "in": "query",
-            "name": "review_notes",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "in": "query",
-            "name": "private_diagnostics",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "in": "query",
-            "name": "hidden_price",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "in": "query",
-            "name": "exact_inventory_count",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "in": "query",
-            "name": "patient",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "in": "query",
-            "name": "prescriber",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "in": "query",
-            "name": "license",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "in": "query",
-            "name": "pos_payload",
-            "schema": {
-              "type": "string"
+              "minimum": 1,
+              "type": "integer"
             }
           }
         ],
@@ -6939,6 +6652,7 @@
             "name": "entry",
             "required": true,
             "schema": {
+              "format": "uuid",
               "type": "string"
             }
           },
@@ -7353,6 +7067,7 @@
             "name": "entry",
             "required": true,
             "schema": {
+              "format": "uuid",
               "type": "string"
             }
           }
@@ -7888,100 +7603,20 @@
           },
           {
             "in": "query",
-            "name": "raw_payload",
+            "name": "page",
+            "required": false,
             "schema": {
-              "type": "string"
+              "minimum": 1,
+              "type": "integer"
             }
           },
           {
             "in": "query",
-            "name": "raw_pos_payload",
+            "name": "per_page",
+            "required": false,
             "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "in": "query",
-            "name": "source_metadata",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "in": "query",
-            "name": "source_file_path",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "in": "query",
-            "name": "original_filename",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "in": "query",
-            "name": "private_notes",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "in": "query",
-            "name": "review_notes",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "in": "query",
-            "name": "private_diagnostics",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "in": "query",
-            "name": "hidden_price",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "in": "query",
-            "name": "exact_inventory_count",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "in": "query",
-            "name": "patient",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "in": "query",
-            "name": "prescriber",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "in": "query",
-            "name": "license",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "in": "query",
-            "name": "pos_payload",
-            "schema": {
-              "type": "string"
+              "minimum": 1,
+              "type": "integer"
             }
           }
         ],
@@ -8061,7 +7696,8 @@
             "name": "location",
             "required": true,
             "schema": {
-              "type": "integer"
+              "format": "uuid",
+              "type": "string"
             }
           },
           {
@@ -8090,100 +7726,20 @@
           },
           {
             "in": "query",
-            "name": "raw_payload",
+            "name": "page",
+            "required": false,
             "schema": {
-              "type": "string"
+              "minimum": 1,
+              "type": "integer"
             }
           },
           {
             "in": "query",
-            "name": "raw_pos_payload",
+            "name": "per_page",
+            "required": false,
             "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "in": "query",
-            "name": "source_metadata",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "in": "query",
-            "name": "source_file_path",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "in": "query",
-            "name": "original_filename",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "in": "query",
-            "name": "private_notes",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "in": "query",
-            "name": "review_notes",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "in": "query",
-            "name": "private_diagnostics",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "in": "query",
-            "name": "hidden_price",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "in": "query",
-            "name": "exact_inventory_count",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "in": "query",
-            "name": "patient",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "in": "query",
-            "name": "prescriber",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "in": "query",
-            "name": "license",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "in": "query",
-            "name": "pos_payload",
-            "schema": {
-              "type": "string"
+              "minimum": 1,
+              "type": "integer"
             }
           }
         ],
@@ -10638,7 +10194,8 @@
             "name": "order",
             "required": true,
             "schema": {
-              "type": "integer"
+              "format": "uuid",
+              "type": "string"
             }
           }
         ],
@@ -10718,7 +10275,8 @@
             "name": "order",
             "required": true,
             "schema": {
-              "type": "integer"
+              "format": "uuid",
+              "type": "string"
             }
           }
         ],
@@ -10796,7 +10354,8 @@
             "name": "order",
             "required": true,
             "schema": {
-              "type": "integer"
+              "format": "uuid",
+              "type": "string"
             }
           }
         ],
@@ -10968,7 +10527,8 @@
             "name": "order",
             "required": true,
             "schema": {
-              "type": "integer"
+              "format": "uuid",
+              "type": "string"
             }
           }
         ],
@@ -11371,7 +10931,8 @@
             "name": "order",
             "required": true,
             "schema": {
-              "type": "integer"
+              "format": "uuid",
+              "type": "string"
             }
           },
           {
@@ -11380,7 +10941,8 @@
             "name": "attachment",
             "required": true,
             "schema": {
-              "type": "integer"
+              "format": "uuid",
+              "type": "string"
             }
           },
           {
@@ -11627,7 +11189,8 @@
             "name": "order",
             "required": true,
             "schema": {
-              "type": "integer"
+              "format": "uuid",
+              "type": "string"
             }
           },
           {
@@ -11636,7 +11199,8 @@
             "name": "attachment",
             "required": true,
             "schema": {
-              "type": "integer"
+              "format": "uuid",
+              "type": "string"
             }
           }
         ],
@@ -11820,7 +11384,8 @@
             "name": "order",
             "required": true,
             "schema": {
-              "type": "integer"
+              "format": "uuid",
+              "type": "string"
             }
           },
           {
@@ -11829,7 +11394,8 @@
             "name": "attachment",
             "required": true,
             "schema": {
-              "type": "integer"
+              "format": "uuid",
+              "type": "string"
             }
           }
         ],
@@ -12244,7 +11810,8 @@
             "name": "order",
             "required": true,
             "schema": {
-              "type": "integer"
+              "format": "uuid",
+              "type": "string"
             }
           }
         ],
@@ -12545,7 +12112,8 @@
             "name": "order",
             "required": true,
             "schema": {
-              "type": "integer"
+              "format": "uuid",
+              "type": "string"
             }
           }
         ],
@@ -12623,7 +12191,8 @@
             "name": "order",
             "required": true,
             "schema": {
-              "type": "integer"
+              "format": "uuid",
+              "type": "string"
             }
           }
         ],
@@ -12977,7 +12546,8 @@
             "name": "order",
             "required": true,
             "schema": {
-              "type": "integer"
+              "format": "uuid",
+              "type": "string"
             }
           },
           {
@@ -12986,7 +12556,8 @@
             "name": "documentReference",
             "required": true,
             "schema": {
-              "type": "integer"
+              "format": "uuid",
+              "type": "string"
             }
           }
         ],
@@ -13170,7 +12741,8 @@
             "name": "order",
             "required": true,
             "schema": {
-              "type": "integer"
+              "format": "uuid",
+              "type": "string"
             }
           },
           {
@@ -13266,7 +12838,8 @@
             "name": "order",
             "required": true,
             "schema": {
-              "type": "integer"
+              "format": "uuid",
+              "type": "string"
             }
           }
         ],
@@ -13346,7 +12919,8 @@
             "name": "order",
             "required": true,
             "schema": {
-              "type": "integer"
+              "format": "uuid",
+              "type": "string"
             }
           }
         ],
@@ -13457,7 +13031,8 @@
             "name": "order",
             "required": true,
             "schema": {
-              "type": "integer"
+              "format": "uuid",
+              "type": "string"
             }
           }
         ],
@@ -13705,7 +13280,8 @@
             "name": "order",
             "required": true,
             "schema": {
-              "type": "integer"
+              "format": "uuid",
+              "type": "string"
             }
           }
         ],
@@ -14695,6 +14271,7 @@
             "name": "delivery",
             "required": true,
             "schema": {
+              "format": "uuid",
               "type": "string"
             }
           }
@@ -15107,6 +14684,7 @@
             "name": "endpoint",
             "required": true,
             "schema": {
+              "format": "uuid",
               "type": "string"
             }
           },
@@ -15216,6 +14794,7 @@
             "name": "endpoint",
             "required": true,
             "schema": {
+              "format": "uuid",
               "type": "string"
             }
           }
@@ -15317,6 +14896,7 @@
             "name": "endpoint",
             "required": true,
             "schema": {
+              "format": "uuid",
               "type": "string"
             }
           }
@@ -15469,6 +15049,7 @@
             "name": "endpoint",
             "required": true,
             "schema": {
+              "format": "uuid",
               "type": "string"
             }
           },
@@ -15557,6 +15138,7 @@
             "name": "endpoint",
             "required": true,
             "schema": {
+              "format": "uuid",
               "type": "string"
             }
           }
@@ -15709,6 +15291,7 @@
             "name": "endpoint",
             "required": true,
             "schema": {
+              "format": "uuid",
               "type": "string"
             }
           }
@@ -15861,6 +15444,7 @@
             "name": "endpoint",
             "required": true,
             "schema": {
+              "format": "uuid",
               "type": "string"
             }
           }
@@ -15964,6 +15548,7 @@
             "name": "endpoint",
             "required": true,
             "schema": {
+              "format": "uuid",
               "type": "string"
             }
           }
@@ -16116,6 +15701,7 @@
             "name": "endpoint",
             "required": true,
             "schema": {
+              "format": "uuid",
               "type": "string"
             }
           }
@@ -16270,6 +15856,7 @@
             "name": "endpoint",
             "required": true,
             "schema": {
+              "format": "uuid",
               "type": "string"
             }
           }

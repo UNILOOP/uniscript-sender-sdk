@@ -1,0 +1,388 @@
+[
+  {
+    "title": "Connect and revoke",
+    "steps": [
+      {
+        "id": "oauth.token"
+      },
+      {
+        "id": "v1.auth.test",
+        "asKey": "installation"
+      },
+      {
+        "id": "oauth.revoke"
+      },
+      {
+        "id": "v1.auth.test",
+        "asKey": "installation",
+        "status": 401
+      }
+    ]
+  },
+  {
+    "title": "Catalog and pricing",
+    "steps": [
+      {
+        "id": "v1.order-selection.offering-catalogs.index",
+        "query": {
+          "page": 1,
+          "per_page": 1,
+          "include_dose_fulfillment": true
+        },
+        "expect": {
+          "meta.pagination.total": 2
+        }
+      },
+      {
+        "id": "v1.order-selection.offering-catalogs.index",
+        "query": {
+          "page": 2,
+          "per_page": 1
+        },
+        "expect": {
+          "data.0.uuid": "00000000-0000-4000-8000-000000000002"
+        }
+      },
+      {
+        "id": "v1.order-selection.offering-entries.resolution.show.post",
+        "expect": {
+          "data.selected_option_uuid": "00000000-0000-4000-8000-000000000001"
+        }
+      },
+      {
+        "id": "v1.order-selection.offering-resolution-settings.update"
+      },
+      {
+        "id": "v1.order-selection.offering-entries.resolution.show.post",
+        "expect": {
+          "data.selected_option_uuid": "00000000-0000-4000-8000-000000000002"
+        }
+      },
+      {
+        "id": "v1.order-selection.offering-entries.resolution.show.post",
+        "body": {
+          "offering_resolution_strategy": "sender_selects",
+          "offering_option_uuid": "00000000-0000-4000-8000-000000000001"
+        },
+        "expect": {
+          "data.selected_option_uuid": "00000000-0000-4000-8000-000000000001"
+        }
+      },
+      {
+        "id": "v1.order-selection.offering-resolution-settings.update",
+        "body": {
+          "default_api_offering_resolution_strategy": null
+        }
+      }
+    ]
+  },
+  {
+    "title": "Dose and pharmacy options",
+    "steps": [
+      {
+        "id": "v1.order-selection.drugs.search"
+      },
+      {
+        "id": "v1.order-selection.drugs.fulfillment-options.index"
+      },
+      {
+        "id": "v1.order-selection.dose-resolution.show.post",
+        "remove": [
+          "dose_amount",
+          "dose_unit"
+        ],
+        "expect": {
+          "data.blockers.0": "dose.variation_required"
+        }
+      },
+      {
+        "id": "v1.order-selection.dose-resolution.show.post",
+        "body": {
+          "dose_amount": "3.25"
+        },
+        "expect": {
+          "data.custom_dose": true
+        }
+      },
+      {
+        "id": "v1.order-selection.dose-resolution.show.post",
+        "remove": [
+          "dose_unit"
+        ],
+        "status": 422
+      },
+      {
+        "id": "v1.order-selection.dose-resolution.show.post",
+        "remove": [
+          "dose_amount",
+          "dose_unit"
+        ],
+        "body": {
+          "dose_variation_uuid": "00000000-0000-4000-8000-000000000001"
+        },
+        "expect": {
+          "data.custom_dose": false
+        }
+      }
+    ]
+  },
+  {
+    "title": "Submit and track",
+    "steps": [
+      {
+        "id": "v1.order-selection.offering-catalogs.index"
+      },
+      {
+        "id": "v1.order-selection.offering-entries.resolution.show.post"
+      },
+      {
+        "id": "v1.orders.store"
+      },
+      {
+        "id": "v1.orders.store",
+        "status": 200,
+        "expect": {
+          "meta.idempotency.replayed": true
+        }
+      },
+      {
+        "id": "v1.orders.store",
+        "body": {
+          "external_order_id": "changed"
+        },
+        "status": 409
+      },
+      {
+        "id": "v1.orders.index"
+      },
+      {
+        "id": "v1.orders.show"
+      },
+      {
+        "id": "v1.orders.amendments.store"
+      },
+      {
+        "id": "v1.orders.amendments.index"
+      },
+      {
+        "id": "v1.orders.reroute"
+      },
+      {
+        "id": "v1.orders.reroutes.index"
+      },
+      {
+        "id": "v1.orders.cancel"
+      },
+      {
+        "id": "v1.orders.show",
+        "expect": {
+          "data.status": "cancelled"
+        }
+      }
+    ]
+  },
+  {
+    "title": "Patient choice",
+    "steps": [
+      {
+        "id": "v1.orders.store",
+        "body": {
+          "offering_resolution_strategy": "patient_selects"
+        },
+        "expect": {
+          "data.order_uuid": null,
+          "data.status": "awaiting_patient_selection"
+        }
+      },
+      {
+        "id": "v1.orders.store",
+        "body": {
+          "offering_resolution_strategy": "patient_selects"
+        },
+        "status": 200,
+        "expect": {
+          "meta.idempotency.replayed": true
+        }
+      },
+      {
+        "id": "v1.order-drafts.index"
+      },
+      {
+        "id": "v1.order-drafts.show",
+        "expect": {
+          "data.order": null
+        }
+      },
+      {
+        "action": "select"
+      },
+      {
+        "id": "v1.order-drafts.show",
+        "expect": {
+          "data.order.uuid": "00000000-0000-4000-8000-000000000001"
+        }
+      },
+      {
+        "id": "v1.orders.show"
+      }
+    ]
+  },
+  {
+    "title": "Documents and attachments",
+    "steps": [
+      {
+        "id": "v1.orders.attachments.store"
+      },
+      {
+        "id": "v1.orders.attachments.replace"
+      },
+      {
+        "id": "v1.orders.attachments.expire-access"
+      },
+      {
+        "id": "v1.orders.attachments.destroy"
+      },
+      {
+        "id": "v1.orders.document-references.store"
+      },
+      {
+        "id": "v1.orders.document-references.index"
+      },
+      {
+        "id": "v1.orders.document-references.expire"
+      }
+    ]
+  },
+  {
+    "title": "Fulfillment and evidence",
+    "steps": [
+      {
+        "id": "v1.orders.fulfillment-eligibility"
+      },
+      {
+        "id": "v1.fulfillment-requests.preview"
+      },
+      {
+        "id": "v1.fulfillment-requests.store"
+      },
+      {
+        "id": "v1.fulfillment-requests.show"
+      },
+      {
+        "id": "v1.fulfillment-requests.update-evidence"
+      },
+      {
+        "id": "v1.fulfillment-requests.evidence"
+      },
+      {
+        "id": "v1.fulfillment-requests.cancel",
+        "status": 409
+      },
+      {
+        "id": "v1.fulfillment-requests.reroute",
+        "body": {
+          "expected_version": 2
+        }
+      },
+      {
+        "id": "v1.fulfillment-requests.accept-quote",
+        "body": {
+          "expected_version": 3
+        }
+      },
+      {
+        "id": "v1.fulfillment-requests.cancel",
+        "body": {
+          "expected_version": 4
+        }
+      }
+    ]
+  },
+  {
+    "title": "Webhook lifecycle",
+    "steps": [
+      {
+        "id": "v1.webhook-events.index",
+        "asKey": "direct",
+        "status": 403
+      },
+      {
+        "id": "v1.webhook-events.index"
+      },
+      {
+        "id": "v1.webhook-endpoints.store"
+      },
+      {
+        "id": "v1.webhook-endpoints.show"
+      },
+      {
+        "id": "v1.webhook-endpoints.subscriptions"
+      },
+      {
+        "id": "v1.webhook-endpoints.test"
+      },
+      {
+        "id": "v1.webhook-endpoints.deliveries"
+      },
+      {
+        "id": "v1.webhook-deliveries.replay"
+      },
+      {
+        "id": "v1.webhook-endpoints.rotate-secret"
+      },
+      {
+        "id": "v1.webhook-endpoints.disable"
+      },
+      {
+        "id": "v1.webhook-endpoints.enable"
+      },
+      {
+        "id": "v1.webhook-endpoints.destroy"
+      },
+      {
+        "id": "v1.webhook-endpoints.show",
+        "status": 404
+      }
+    ]
+  },
+  {
+    "title": "eRx acceptance",
+    "steps": [
+      {
+        "id": "v1.erx.pharmacies.capabilities.show"
+      },
+      {
+        "id": "v1.erx.pharmacies.routing-profile.show"
+      },
+      {
+        "id": "v1.erx.messages.store"
+      },
+      {
+        "id": "v1.erx.messages.show"
+      },
+      {
+        "id": "v1.erx.transactions.show"
+      },
+      {
+        "id": "v1.erx.inbound.store"
+      }
+    ]
+  },
+  {
+    "title": "OAuth code reuse",
+    "steps": [
+      {
+        "id": "oauth.token"
+      },
+      {
+        "id": "oauth.token",
+        "status": 400
+      },
+      {
+        "id": "v1.auth.test",
+        "asKey": "installation",
+        "status": 401
+      }
+    ]
+  }
+]

@@ -1,0 +1,38 @@
+[
+    {
+        "method": "GET",
+        "path": "/api/v1/orders",
+        "query": "",
+        "body": "",
+        "canonical": "",
+        "stamp": "2026-01-01T00:00:00+00:00",
+        "nonce": "fixture-nonce-0001",
+        "env": "sandbox",
+        "secret": "fixture-direct",
+        "signature": "sha256=2915f12a4612116f44399e5d7ae2a42d09eeb67feb1e053aa50d29a551f66dcf"
+    },
+    {
+        "method": "GET",
+        "path": "/api/v1/orders",
+        "query": "z=2&a=1&q=tea+%26+coffee%2B%E2%9C%93",
+        "body": "",
+        "canonical": "a=1&q=tea%20%26%20coffee%2B%E2%9C%93&z=2",
+        "stamp": "2026-01-01T00:00:00+00:00",
+        "nonce": "fixture-nonce-0001",
+        "env": "sandbox",
+        "secret": "fixture-direct",
+        "signature": "sha256=ac377c923748c6b2e150279fb651eaa92ca6b38484a488b053be1939762da4be"
+    },
+    {
+        "method": "POST",
+        "path": "/api/v1/orders",
+        "query": "ids[]=10&ids[]=2&x[one]=b&x[two]=a",
+        "body": "{\"text\":\"café\"}",
+        "canonical": "ids=2%2C10&x=a%2Cb",
+        "stamp": "2026-01-01T00:00:00+00:00",
+        "nonce": "fixture-nonce-0001",
+        "env": "sandbox",
+        "secret": "fixture-direct",
+        "signature": "sha256=802670f6e44b9649301196c09df4b46c782020f27e653cb86f1dd6582c4eeefd"
+    }
+]
