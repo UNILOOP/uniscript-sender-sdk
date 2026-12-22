@@ -11,8 +11,13 @@ args = cli.parse_args()
 if args.features:
     print("\n".join(sorted(FEATURES)))
 else:
-    for lang in EXT if args.sdk == "all" else [args.sdk]:
-        html, md = build(lang)
+    languages = (
+        {key: f"../{key}/index.html" for key in ["reference", *EXT]}
+        if args.sdk == "all"
+        else None
+    )
+    for lang in languages or [args.sdk]:
+        html, md = build(lang, languages=languages)
         dest = args.output / lang
         dest.mkdir(parents=True, exist_ok=True)
         (dest / "index.html").write_text(html)

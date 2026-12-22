@@ -6,6 +6,7 @@ import textwrap
 from html import escape
 
 from conformance.common import OPS, ROOT, SPEC, load, operation
+from conformance.fixture import Fixture
 from conformance.runner import CASES, FLOWS
 
 GUIDES = load("docgen/guides.json")
@@ -136,7 +137,7 @@ def pages(lang, examples):
         if m["idempotency"] != "unspecified":
             access += " · Idempotency-Key " + m["idempotency"]
         fields = [
-            p["in"] + " · " + p["name"] + (" (required)" if p.get("required") else "")
+            field(p["in"], p["name"], p["schema"], p.get("required"))
             for p in op["parameters"]
         ]
         body = (
@@ -147,7 +148,7 @@ def pages(lang, examples):
         )
         for f in body.get("properties", {}):
             fields.append(
-                "body · " + f + (" (required)" if f in body.get("required", []) else "")
+                field("body", f, body["properties"][f], f in body.get("required", []))
             )
         parts = [
             ("route", m["method"] + " " + m["path"]),
@@ -161,8 +162,8 @@ def pages(lang, examples):
         parts += example(key)
         parts.extend(
             [
-                ("p", "Synthetic request example"),
-                ("json", pretty(CASES[key])),
+                ("request", pretty(CASES[key])),
+                ("response", sample_response(key)),
                 (
                     "schema",
                     pretty(
@@ -197,7 +198,35 @@ def pages(lang, examples):
         yield "Models", "model." + name, name, [("json", pretty(model))]
 
 
-def build(lang="reference", base=ROOT):
+def field(location, name, schema, required):
+    kind = schema.get("type") or schema.get("$ref", "value").split("/")[-1]
+    if isinstance(kind, list):
+        kind = " | ".join(kind)
+    return f"{name} · {location} · {kind}" + (" · required" if required else "")
+
+
+def sample_response(key):
+    case = CASES[key]
+    status, result = Fixture().apply(
+        key,
+        {**case["query"], **case.get("body", {}), **case["path"]},
+        {**case["headers"], "X-Uniscript-Key": "example-key"},
+    )
+    if isinstance(result, bytes):
+        return "HTTP " + str(status) + " · Binary evidence file"
+    for part in (result, result.get("data")):
+        if isinstance(part, dict):
+            for field_name in ("secret", "one_time_secret"):
+                if field_name in part:
+                    part[field_name] = "[redacted]"
+    return pretty(result)
+
+
+def panel(label, text):
+    return f'<figure><figcaption>{escape(label)}<button type="button">Copy</button></figcaption><pre>{escape(text)}</pre></figure>'
+
+
+def build(lang="reference", base=ROOT, languages=None):
     examples = (
         {} if lang == "reference" else snippets(base / "sdks" / lang / "examples", lang)
     )
@@ -210,26 +239,78 @@ def build(lang="reference", base=ROOT):
     md = ["# " + title, intro]
     html = [
         (ROOT / "docgen/header.html").read_text().replace("TITLE", title),
-        "<p>" + intro + "</p>",
+        f'<header data-title="{title}"><button id="menu" aria-expanded="false">Menu</button><a class="brand" href="#setup"><b>U</b> Uniscript <span>Sender</span></a><div class="lang"><small>API reference · {SPEC["info"]["version"]}</small>',
     ]
+    if languages:
+        html.append(
+            '<select aria-label="Language">'
+            + "".join(
+                f'<option value="{escape(url)}"'
+                + (" selected" if key == lang else "")
+                + ">"
+                + NAMES[key]
+                + "</option>"
+                for key, url in languages.items()
+            )
+            + "</select>"
+        )
+    else:
+        html.append("<strong>" + NAMES[lang] + "</strong>")
+    html.append(
+        '</div></header><aside><div class="search"><input type="search" placeholder="Search reference    /" aria-label="Search reference"></div><nav>'
+    )
+    content = []
+    labels = {
+        "code": NAMES[lang],
+        "request": "Example request",
+        "response": "Example response",
+        "schema": "JSON schema",
+        "json": "JSON",
+    }
+    all_pages = list(pages(lang, examples))
     previous = None
-    for group, key, name, parts in pages(lang, examples):
+    for index, (group, key, name, parts) in enumerate(all_pages):
         if group != previous:
-            html.append("<h2>" + group + "</h2>")
+            if previous:
+                html.append("</section>")
+            html.append("<section><h3>" + group + "</h3>")
             md.append("## " + group)
             previous = group
+        route = next((text for kind, text in parts if kind == "route"), "")
         html.append(
-            f'<details id="{escape(key)}"><summary>{escape(name)} <small>{escape(key)}</small></summary>'
+            f'<a href="#{escape(key)}" data-path="{escape(route)}">{escape(name)}</a>'
         )
         md.extend(["### " + name, "`" + key + "`"])
+        prose = []
+        side = []
+        if key == "setup":
+            prose.append("<p>" + intro + "</p>")
         for kind, text in parts:
             if kind in ("steps", "fields"):
                 tag = "ol" if kind == "steps" else "ul"
-                html.append(
-                    "<"
+                rows = []
+                for i, item in enumerate(text):
+                    if kind == "fields":
+                        field_name, _, extra = item.partition(" · ")
+                        row = (
+                            "<code>" + escape(field_name) + "</code> · " + escape(extra)
+                        )
+                    else:
+                        step = next(flow for flow in FLOWS if flow["id"] == key)[
+                            "steps"
+                        ][i]
+                        row = (
+                            f'<a href="#{step["id"]}">{escape(item)}</a>'
+                            if "id" in step
+                            else escape(item)
+                        )
+                    rows.append("<li>" + row + "</li>")
+                prose.append(
+                    ("<h2>Parameters</h2>" if kind == "fields" else "")
+                    + "<"
                     + tag
                     + ">"
-                    + "".join("<li>" + escape(v) + "</li>" for v in text)
+                    + "".join(rows)
                     + "</"
                     + tag
                     + ">"
@@ -238,21 +319,59 @@ def build(lang="reference", base=ROOT):
                     "\n".join(("1. " if kind == "steps" else "- ") + v for v in text)
                 )
             elif kind == "p":
-                html.append("<p>" + escape(text) + "</p>")
+                prose.append(
+                    "<p>"
+                    + escape(text).replace(
+                        "webhooks.verify",
+                        '<a href="#webhooks.verify">webhooks.verify</a>',
+                    )
+                    + "</p>"
+                )
                 md.append(text)
             else:
-                block = "<pre>" + escape(text) + "</pre>"
-                if kind == "schema":
-                    block = "<details><summary>Schema</summary>" + block + "</details>"
-                html.append(block)
+                if kind == "route":
+                    prose.append('<pre class="route">' + escape(text) + "</pre>")
+                else:
+                    block = panel(labels[kind], text)
+                    if kind == "schema":
+                        block = (
+                            "<details><summary>View schema</summary>"
+                            + block
+                            + "</details>"
+                        )
+                    side.append(block)
+                if kind in ("request", "response", "schema"):
+                    md.append("**" + labels[kind] + "**")
                 language = (
                     EXT[lang]
                     if kind == "code"
                     else "text"
-                    if kind == "route"
+                    if kind == "route" or text.startswith("HTTP ")
                     else "json"
                 )
                 md.append("```" + language + "\n" + text + "\n```")
-        html.append("</details>")
-    html.append("</main></body></html>")
+        after = all_pages[index + 1 : index + 2]
+        next_link = (
+            f'<a href="#{after[0][1]}">{escape(after[0][2])} →</a>' if after else ""
+        )
+        content.append(
+            f'<article id="{escape(key)}"><div class="tag">{group} / {NAMES[lang]}</div><h1>{escape(name)}</h1><div class="identifier">{escape(key)}</div>'
+            + '<div class="grid"><div>'
+            + "".join(prose)
+            + "</div><div>"
+            + "".join(side)
+            + "</div></div>"
+            + "<footer><small>Synthetic examples</small>"
+            + next_link
+            + "</footer></article>"
+        )
+    html.append(
+        '</section></nav><p id="empty" hidden>No matching entries</p></aside><main>'
+    )
+    html.extend(content)
+    html.append(
+        "</main><script>"
+        + (ROOT / "docgen/navigation.js").read_text()
+        + "</script></body></html>"
+    )
     return "\n".join(html), "\n\n".join(md) + "\n"

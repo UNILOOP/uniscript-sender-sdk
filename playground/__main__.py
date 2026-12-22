@@ -1,7 +1,9 @@
 """Local synthetic playground. Never forwards browser-supplied origins or credentials."""
 
 import argparse
+import base64
 import copy
+import hashlib
 import json
 import secrets
 import time
@@ -124,13 +126,22 @@ class UI(Handler):
                 auth["credentials"] = grant["body"]
                 session["connected"] = driver(auth)["status"] == 200
             return self.redirect("/")
-        if url.path == "/docs":
-            raw = self.server.docs
+        if url.path == "/docs" or url.path.startswith("/docs/"):
+            lang = self.server.sdk if url.path == "/docs" else url.path[6:]
+            if lang not in self.server.languages:
+                return self.send(404, {})
+            if lang not in self.server.docs:
+                from docgen import build
+
+                self.server.docs[lang] = build(lang, languages=self.server.languages)[
+                    0
+                ].encode()
+            raw = self.server.docs[lang]
             self.send_response(200)
             self.send_header("Content-Type", "text/html; charset=utf-8")
             self.send_header(
                 "Content-Security-Policy",
-                "default-src 'none'; style-src 'unsafe-inline'; frame-ancestors 'none'",
+                f"default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-{self.server.script_digest}'; frame-ancestors 'none'",
             )
             self.send_header("Content-Length", str(len(raw)))
             self.end_headers()
@@ -283,7 +294,14 @@ def start(port, sdk):
     http.origin = "http://" + http.host
     from docgen import build
 
-    http.docs = build()[0].encode()
+    http.languages = {
+        k: "/docs/" + k
+        for k in ["reference", *LANGUAGES]
+        if k == "reference" or (ROOT / "sdks" / k / "driver").exists()
+    }
+    http.docs = {sdk: build(sdk, languages=http.languages)[0].encode()}
+    script = (ROOT / "docgen/navigation.js").read_text().encode()
+    http.script_digest = base64.b64encode(hashlib.sha256(script).digest()).decode()
     http.sdk = sdk
     http.sessions = {}
     return http

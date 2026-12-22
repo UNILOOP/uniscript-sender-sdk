@@ -106,6 +106,12 @@ class Contract(unittest.TestCase):
         for key in FEATURES | {"event." + k for k in SPEC["webhooks"]}:
             self.assertIn(f'id="{key}"', html)
             self.assertIn(key, md)
+        for key in OPS:
+            self.assertIn(f'href="#{key}"', html)
+        self.assertEqual(html.count("Example response"), len(OPS))
+        for secret in ("fixture-hook", "fixture-installation"):
+            self.assertNotIn(secret, html)
+            self.assertNotIn(secret, md)
         self.assertEqual(set(EXT), set(LANGUAGES))
         with tempfile.TemporaryDirectory() as tmp:
             for lang, ext in EXT.items():
