@@ -4,15 +4,28 @@ Use the Java 17+ server SDK to connect a sender, resolve a catalog item, submit 
 
 ## Install from GitHub Releases
 
-Sign in with `gh auth login` using an account with repository access. Use the Maven dependency below with the downloaded version. Maven resolves Gson from the supplied POM.
+Use the Maven dependency below with the downloaded version. Maven resolves Gson from the supplied POM.
 
 ```sh
-repo=UNILOOP/uniscript-sender-sdk
-tag=$(gh release view -R "$repo" --json tagName --jq .tagName)
+tag=v1.1.0
 v=${tag#v}
-gh release download "$tag" -R "$repo" -p "uniscript-sender-$v.jar" -p "uniscript-sender-$v.pom"
+base="https://github.com/UNILOOP/uniscript-sender-sdk/releases/download/$tag"
+curl -fsSLO "$base/uniscript-sender-$v.jar"
+curl -fsSLO "$base/uniscript-sender-$v.pom"
 mvn install:install-file -Dfile="uniscript-sender-$v.jar" -DpomFile="uniscript-sender-$v.pom"
 ```
+
+## Hosted environments
+
+Development uses https://dev.uniscript.com (sandbox) by default. Use synthetic data and sandbox credentials. No local Uniscript server is needed.
+
+Production uses https://app.uniscript.com and requires separate live credentials. Pass "production" as the third argument to SenderClient.signed or SenderClient.application. Use SenderClient.PRODUCTION for public registration. The fromGrant helper selects the environment returned by Uniscript.
+
+## Request OAuth app credentials
+
+Ask a Uniscript administrator to register your application and issue a client ID and client secret. Include the app and publisher names, exact HTTPS callback URLs, requested environment, minimum scopes and any webhook domains or installation requirements. See the [example request](https://github.com/UNILOOP/uniscript-sender-sdk#request-oauth-app-credentials).
+
+Store the one-time secret on your server. Use `UNISCRIPT_CLIENT_ID` and `UNISCRIPT_CLIENT_SECRET` for the examples. Ask the administrator to rotate a lost secret. After consent, sign API calls with the credentials returned for that sender installation.
 
 ## Maven dependency
 
@@ -36,8 +49,7 @@ import java.net.URI;
 import java.math.BigDecimal;
 import java.util.*;
 
-URI origin = URI.create(System.getenv("UNISCRIPT_ORIGIN"));
-SenderClient client = SenderClient.signed(origin, System.getenv("UNISCRIPT_KEY"),
+SenderClient client = SenderClient.signed(System.getenv("UNISCRIPT_KEY"),
         System.getenv("UNISCRIPT_SECRET"), "sandbox");
 Response connection = client.auth().test();
 Response catalogs = client.selection().listOfferings(
@@ -49,7 +61,7 @@ Supply an HTTPS origin without a path. Loopback HTTP is supported for local fixt
 ## Connect with OAuth
 
 ```java
-SenderClient app = SenderClient.application(origin, clientId, clientSecret, "sandbox");
+SenderClient app = SenderClient.application(clientId, clientSecret, "sandbox");
 Authorization pending = app.authorize(redirectUri,
         List.of("auth:test", "pharmacies:read"), Map.of());
 URI consent = pending.url();
@@ -59,7 +71,7 @@ Bind the pending object to the current server session and redirect the browser t
 
 ```java
 Response grant = pending.complete(state, code, error);
-SenderClient connected = SenderClient.fromGrant(origin, grant.body());
+SenderClient connected = SenderClient.fromGrant(grant.body());
 connected.auth().test();
 ```
 

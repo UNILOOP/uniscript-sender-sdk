@@ -4,13 +4,13 @@ Go 1.22+ · standard library only · server-side use
 
 ## Install from GitHub Releases
 
-Sign in with `gh auth login` using an account with repository access. Run inside your Go module. Keep the extracted directory alongside go.mod.
+Run inside your Go module. Keep the extracted directory alongside go.mod.
 
 ```sh
-repo=UNILOOP/uniscript-sender-sdk
-tag=$(gh release view -R "$repo" --json tagName --jq .tagName)
+tag=v1.1.0
 v=${tag#v}
-gh release download "$tag" -R "$repo" -p "uniscript-sender-go-$v.tar.gz"
+base="https://github.com/UNILOOP/uniscript-sender-sdk/releases/download/$tag"
+curl -fsSLO "$base/uniscript-sender-go-$v.tar.gz"
 dir="./third_party/uniscript-$v"
 mkdir -p "$dir"
 tar -xzf "uniscript-sender-go-$v.tar.gz" -C "$dir"
@@ -18,6 +18,18 @@ module=github.com/uniloop/uniscript-sender-sdk/sdks/go
 go mod edit -replace="$module=$dir"
 go mod edit -require="$module@v0.0.0"
 ```
+
+## Hosted environments
+
+Development uses https://dev.uniscript.com (sandbox) by default. Use synthetic data and sandbox credentials. No local Uniscript server is needed.
+
+Production uses https://app.uniscript.com and requires separate live credentials. Set Config.Environment to "production" for direct keys and OAuth.
+
+## Request OAuth app credentials
+
+Ask a Uniscript administrator to register your application and issue a client ID and client secret. Include the app and publisher names, exact HTTPS callback URLs, requested environment, minimum scopes and any webhook domains or installation requirements. See the [example request](https://github.com/UNILOOP/uniscript-sender-sdk#request-oauth-app-credentials).
+
+Store the one-time secret on your server. Use `UNISCRIPT_CLIENT_ID` and `UNISCRIPT_CLIENT_SECRET` for the examples. Ask the administrator to rotate a lost secret. After consent, sign API calls with the credentials returned for that sender installation.
 
 ## Install from source
 
@@ -44,7 +56,6 @@ import (
 
 func main() {
     client, err := uniscript.NewClient(uniscript.Config{
-        Origin: os.Getenv("UNISCRIPT_ORIGIN"),
         KeyIdentifier: os.Getenv("UNISCRIPT_KEY"),
         Secret: os.Getenv("UNISCRIPT_SECRET"),
         Environment: "sandbox",

@@ -4,15 +4,27 @@ This synchronous server-side client supports Python 3.11+ with no runtime depend
 
 ## Install from GitHub Releases
 
-Sign in with `gh auth login` using an account with repository access. Activate your application’s virtual environment first.
+Activate your application’s virtual environment first.
 
 ```sh
-repo=UNILOOP/uniscript-sender-sdk
-tag=$(gh release view -R "$repo" --json tagName --jq .tagName)
+tag=v1.1.0
 v=${tag#v}
-gh release download "$tag" -R "$repo" -p "uniscript_sender-$v-py3-none-any.whl"
+base="https://github.com/UNILOOP/uniscript-sender-sdk/releases/download/$tag"
+curl -fsSLO "$base/uniscript_sender-$v-py3-none-any.whl"
 python3 -m pip install "./uniscript_sender-$v-py3-none-any.whl"
 ```
+
+## Hosted environments
+
+Development uses https://dev.uniscript.com (sandbox) by default. Use synthetic data and sandbox credentials. No local Uniscript server is needed.
+
+Production uses https://app.uniscript.com and requires separate live credentials. Set environment="production" on Client for direct keys and OAuth.
+
+## Request OAuth app credentials
+
+Ask a Uniscript administrator to register your application and issue a client ID and client secret. Include the app and publisher names, exact HTTPS callback URLs, requested environment, minimum scopes and any webhook domains or installation requirements. See the [example request](https://github.com/UNILOOP/uniscript-sender-sdk#request-oauth-app-credentials).
+
+Store the one-time secret on your server. Use `UNISCRIPT_CLIENT_ID` and `UNISCRIPT_CLIENT_SECRET` for the examples. Ask the administrator to rotate a lost secret. After consent, sign API calls with the credentials returned for that sender installation.
 
 ## First request
 
@@ -21,7 +33,6 @@ import os
 from uniscript import Client, APIError, pages
 
 client = Client(
-    os.environ["UNISCRIPT_ORIGIN"],
     key_identifier=os.environ["UNISCRIPT_KEY"],
     secret=os.environ["UNISCRIPT_SECRET"],
     environment="sandbox",
@@ -46,7 +57,7 @@ Responses expose `status`, lowercase `headers`, full `body`, `data` and `meta`. 
 ## Connect with Uniscript
 
 ```python
-app = Client(os.environ["UNISCRIPT_ORIGIN"], client_id=os.environ["UNISCRIPT_CLIENT_ID"],
+app = Client(environment="sandbox", client_id=os.environ["UNISCRIPT_CLIENT_ID"],
              client_secret=os.environ["UNISCRIPT_CLIENT_SECRET"])
 # Optional keyword arguments include installation_id, organization_hint and medication_mode.
 pending = app.authorize("https://client.example.test/callback", ["auth:test"])

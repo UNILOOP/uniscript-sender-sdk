@@ -1,7 +1,6 @@
-// @uniscript setup | After installation, configure a trusted service origin without /api.
+// @uniscript setup | Start in the hosted sandbox using development credentials.
 import { Uniscript, ApiError, constructEvent, idempotencyKey, paginate, signRequest } from '@uniscript/sender';
-const origin = process.env.UNISCRIPT_ORIGIN ?? 'https://sandbox.example.test';
-export const defaultClient = new Uniscript({ origin, app: {
+export const defaultClient = new Uniscript({ app: {
   client_id: process.env.UNISCRIPT_CLIENT_ID!,
   client_secret: process.env.UNISCRIPT_CLIENT_SECRET!,
 } });
@@ -10,7 +9,7 @@ import type { AuthorizationSession, Credentials, OrdersCreateParams, SenderEvent
 
 export function direct(credentials: Credentials) {
   // @uniscript credentials | Test a server-side signing key against its configured environment.
-  const sender = new Uniscript({ origin, credentials });
+  const sender = new Uniscript({ credentials });
   return sender.auth.test();
   // @uniscript end
 }
@@ -19,7 +18,7 @@ export function start(client: Uniscript = defaultClient) {
   // @uniscript oauth.authorize | Save the session server-side and redirect the browser to url.
   const {url, session} = client.oauth.authorize({
     redirect_uri: 'https://client.example.test/callback',
-    environment: 'sandbox', scope: 'auth:test',
+    scope: 'auth:test',
   });
   return {url, session};
   // @uniscript end
@@ -28,7 +27,7 @@ export function start(client: Uniscript = defaultClient) {
 export async function finish(query: URLSearchParams, session: AuthorizationSession, client: Uniscript = defaultClient) {
   // @uniscript oauth.callback | Atomically remove the session from storage before this exchange.
   const grant = await client.oauth.callback(query, session);
-  return new Uniscript({origin, credentials: grant});
+  return new Uniscript({credentials: grant});
   // @uniscript end
 }
 

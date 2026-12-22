@@ -4,15 +4,27 @@ Use .NET 8 or later. The NuGet package uses the .NET runtime libraries and has n
 
 ## Install from GitHub Releases
 
-Sign in with `gh auth login` using an account with repository access. Run in your project directory. Keep the package in a local NuGet source for future restores.
+Run in your project directory. Keep the package in a local NuGet source for future restores.
 
 ```sh
-repo=UNILOOP/uniscript-sender-sdk
-tag=$(gh release view -R "$repo" --json tagName --jq .tagName)
+tag=v1.1.0
 v=${tag#v}
-gh release download "$tag" -R "$repo" -p "Uniscript.Sender.$v.nupkg"
+base="https://github.com/UNILOOP/uniscript-sender-sdk/releases/download/$tag"
+curl -fsSLO "$base/Uniscript.Sender.$v.nupkg"
 dotnet add package Uniscript.Sender --version "$v" --source "$PWD"
 ```
+
+## Hosted environments
+
+Development uses https://dev.uniscript.com (sandbox) by default. Use synthetic data and sandbox credentials. No local Uniscript server is needed.
+
+Production uses https://app.uniscript.com and requires separate live credentials. Pass "production" as the third Credentials argument. For OAuth pass SenderClient.ProductionOrigin as the first SenderClient argument.
+
+## Request OAuth app credentials
+
+Ask a Uniscript administrator to register your application and issue a client ID and client secret. Include the app and publisher names, exact HTTPS callback URLs, requested environment, minimum scopes and any webhook domains or installation requirements. See the [example request](https://github.com/UNILOOP/uniscript-sender-sdk#request-oauth-app-credentials).
+
+Store the one-time secret on your server. Use `UNISCRIPT_CLIENT_ID` and `UNISCRIPT_CLIENT_SECRET` for the examples. Ask the administrator to rotate a lost secret. After consent, sign API calls with the credentials returned for that sender installation.
 
 ## Install and authenticate
 
@@ -21,7 +33,7 @@ Build a local package from the repository root with `sdks/dotnet/build`. Install
 ```csharp
 using Uniscript.Sender;
 
-var client = new SenderClient(origin, new Credentials(keyIdentifier, secret));
+var client = new SenderClient(credentials: new Credentials(keyIdentifier, secret));
 var test = await client.Auth.TestAsync();
 Console.WriteLine(test.RequestId);
 ```
@@ -31,7 +43,7 @@ Use the trusted HTTPS origin without a path. Credentials default to sandbox. Pas
 ## Connect via OAuth
 
 ```csharp
-var app = new SenderClient(origin, application: new OAuthApplication(clientId, clientSecret));
+var app = new SenderClient(application: new OAuthApplication(clientId, clientSecret));
 var request = app.OAuth.Begin(callbackUri, ["auth:test", "pharmacies:read"]);
 ```
 
@@ -39,7 +51,7 @@ Keep the PendingAuthorization object in the user's server-side session for up to
 
 ```csharp
 var grant = await app.OAuth.CompleteAsync(request, returnedState, code, error);
-var connected = new SenderClient(origin, Credentials.FromGrant(grant));
+var connected = new SenderClient(credentials: Credentials.FromGrant(grant));
 await connected.Auth.TestAsync();
 ```
 

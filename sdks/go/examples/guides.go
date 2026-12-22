@@ -14,9 +14,8 @@ import (
 )
 
 func Setup() (*uniscript.Client, error) {
-	// @uniscript setup | After installation, configure a trusted service origin without /api.
+	// @uniscript setup | Start in the hosted sandbox using development credentials.
 	return uniscript.NewClient(uniscript.Config{
-		Origin:        os.Getenv("UNISCRIPT_ORIGIN"),
 		KeyIdentifier: os.Getenv("UNISCRIPT_KEY"),
 		Secret:        os.Getenv("UNISCRIPT_SECRET"),
 		Environment:   "sandbox",
@@ -37,7 +36,6 @@ func TestKey(ctx context.Context) (*uniscript.Response, error) {
 func Connect() (*uniscript.Authorization, error) {
 	// @uniscript oauth.authorize | Bind the returned authorization to one browser session. Redirect the sender to its URL.
 	app, err := uniscript.NewClient(uniscript.Config{
-		Origin:       os.Getenv("UNISCRIPT_ORIGIN"),
 		ClientID:     os.Getenv("UNISCRIPT_CLIENT_ID"),
 		ClientSecret: os.Getenv("UNISCRIPT_CLIENT_SECRET"),
 	})

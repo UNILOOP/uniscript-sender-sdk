@@ -17,6 +17,14 @@ public final class SdkTest {
 
     public static void main(String[] args) {
         if (!SdkTest.class.desiredAssertionStatus()) throw new AssertionError("Enable -ea");
+        for (String env : List.of("sandbox", "production")) {
+            boolean dev = env.equals("sandbox");
+            var appClient = dev ? SenderClient.application("test", "test") : SenderClient.application("test", "test", env);
+            var consent = appClient.authorize(URI.create("https://client.example.test/callback"), List.of("auth:test"), Map.of()).url();
+            assert consent.getHost().equals(dev ? "dev.uniscript.com" : "app.uniscript.com");
+            assert consent.getQuery().contains("environment=" + env);
+        }
+        fails(IllegalArgumentException.class, () -> SenderClient.signed(SenderClient.PRODUCTION, "test", "test", "sandbox"));
         var query=Signing.query(Params.empty().query(Map.of("ids",List.of(10,2),"x",Map.of("one","b","two","a"))).query);
         assert query.canonical().equals("ids=2%2C10&x=a%2Cb");
         assert query.wire().contains("ids%5B%5D=10&ids%5B%5D=2");

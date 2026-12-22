@@ -133,7 +133,14 @@ def _delay(response, attempt):
 class Transport:
     def __init__(self, origin, *, key_identifier=None, secret=None, environment="sandbox",
                  client_id=None, client_secret=None, timeout=15, read_retries=0):
+        hosts = {"sandbox": "dev.uniscript.com", "production": "app.uniscript.com"}
+        if environment not in hosts:
+            raise ValueError("Expected sandbox or production")
+        if origin is None:
+            origin = "https://" + hosts[environment]
         url = urlsplit(origin)
+        if url.hostname in hosts.values() and url.hostname != hosts[environment]:
+            raise ValueError("Uniscript host does not match environment")
         local = url.scheme == "http" and url.hostname in ("127.0.0.1", "localhost", "::1")
         if (not url.hostname or url.username is not None or url.query or url.fragment
                 or url.path.strip("/") or (url.scheme != "https" and not local)):

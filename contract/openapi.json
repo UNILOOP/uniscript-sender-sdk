@@ -16380,6 +16380,16 @@
       }
     }
   },
+  "servers": [
+    {
+      "description": "Development (sandbox)",
+      "url": "https://dev.uniscript.com"
+    },
+    {
+      "description": "Production",
+      "url": "https://app.uniscript.com"
+    }
+  ],
   "webhooks": {
     "erx.cancel.accepted": {
       "post": {

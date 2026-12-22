@@ -15,6 +15,17 @@ static async Task Throws<T>(Func<Task> action) where T : Exception
     throw new Exception("Expected " + typeof(T).Name);
 }
 
+foreach (var mode in new[] { "sandbox", "production" })
+{
+    var oauthApp = new OAuthApplication("test", "test");
+    var hosted = mode == "sandbox" ? new SenderClient(application: oauthApp)
+        : new SenderClient(SenderClient.ProductionOrigin, application: oauthApp);
+    var uri = hosted.OAuth.Begin("https://client.example.test/callback", ["auth:test"]).Url;
+    Check(uri.Host == (mode == "sandbox" ? "dev.uniscript.com" : "app.uniscript.com"), "hosted origin");
+    Check(uri.Query.Contains("environment=" + mode), "hosted environment");
+}
+await Throws<ArgumentException>(() => Task.FromResult(new SenderClient(SenderClient.ProductionOrigin, new Credentials("id", "test"))));
+
 var vectors = JsonNode.Parse(File.ReadAllText(Path.Combine(AppContext.BaseDirectory,"vectors.json")))!.AsArray();
 foreach (var entry in vectors)
 {

@@ -189,3 +189,26 @@ func TestClient(t *testing.T) {
 		t.Fatal("unsafe path")
 	}
 }
+
+func TestHostedOrigins(t *testing.T) {
+	for _, tc := range []struct{ env, host, wire string }{
+		{"", "dev.uniscript.com", "sandbox"},
+		{"production", "app.uniscript.com", "production"},
+	} {
+		c, err := NewClient(Config{Environment: tc.env, ClientID: "test", ClientSecret: "test"})
+		if err != nil {
+			t.Fatal(err)
+		}
+		pending, err := c.OAuth.Begin(ConnectOptions{RedirectURI: "https://client.example.test/callback", Scopes: []string{"auth:test"}})
+		if err != nil {
+			t.Fatal(err)
+		}
+		u, err := url.Parse(pending.URL)
+		if err != nil || u.Scheme != "https" || u.Host != tc.host || u.Query().Get("environment") != tc.wire {
+			t.Fatal("Incorrect hosted consent URL")
+		}
+	}
+	if _, err := NewClient(Config{Origin: "https://app.uniscript.com", Environment: "sandbox"}); err == nil {
+		t.Fatal("Expected host mismatch")
+	}
+}

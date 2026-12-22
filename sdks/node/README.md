@@ -1,18 +1,30 @@
 # Uniscript Sender for Node.js
 
-A server-side ESM client for Node 22.6+ with TypeScript declarations and no runtime dependencies. It covers all 73 sender operations. The service origin is explicit and excludes `/api`. Use HTTPS, or HTTP on loopback for local tests.
+A server-side ESM client for Node 22.6+ with TypeScript declarations and no runtime dependencies. It covers all 73 sender operations. The SDK selects the hosted origin automatically.
 
 ## Install from GitHub Releases
 
-Sign in with `gh auth login` using an account with repository access. Keep the tarball at the same relative path for future npm installs.
+Keep the tarball at the same relative path for future npm installs.
 
 ```sh
-repo=UNILOOP/uniscript-sender-sdk
-tag=$(gh release view -R "$repo" --json tagName --jq .tagName)
+tag=v1.1.0
 v=${tag#v}
-gh release download "$tag" -R "$repo" -p "uniscript-sender-$v.tgz"
+base="https://github.com/UNILOOP/uniscript-sender-sdk/releases/download/$tag"
+curl -fsSLO "$base/uniscript-sender-$v.tgz"
 npm install "./uniscript-sender-$v.tgz"
 ```
+
+## Hosted environments
+
+Development uses https://dev.uniscript.com (sandbox) by default. Use synthetic data and sandbox credentials. No local Uniscript server is needed.
+
+Production uses https://app.uniscript.com and requires separate live credentials. Set credentials.environment to 'production' for direct keys. For OAuth set environment: 'production' on the app client and omit environment from authorize().
+
+## Request OAuth app credentials
+
+Ask a Uniscript administrator to register your application and issue a client ID and client secret. Include the app and publisher names, exact HTTPS callback URLs, requested environment, minimum scopes and any webhook domains or installation requirements. See the [example request](https://github.com/UNILOOP/uniscript-sender-sdk#request-oauth-app-credentials).
+
+Store the one-time secret on your server. Use `UNISCRIPT_CLIENT_ID` and `UNISCRIPT_CLIENT_SECRET` for the examples. Ask the administrator to rotate a lost secret. After consent, sign API calls with the credentials returned for that sender installation.
 
 ## Install locally
 
@@ -22,7 +34,6 @@ From this directory, run `npm ci && npm pack`. In a consuming project install th
 import { Uniscript, paginate } from '@uniscript/sender';
 
 const client = new Uniscript({
-  origin: process.env.UNISCRIPT_ORIGIN!,
   credentials: {
     key_identifier: process.env.UNISCRIPT_KEY!,
     secret: process.env.UNISCRIPT_SECRET!,
@@ -36,7 +47,7 @@ for await (const order of paginate(client.orders.list, {per_page: 25})) {
 }
 ```
 
-Use a sandbox with synthetic data. Request the minimum scopes for each workflow. Public sender registration works with only `origin`. Keep secrets, request bodies and responses out of logs. The SDK signs the same bytes that it sends with a fresh timestamp and nonce per request. Redirects and automatic retries are disabled. The default request timeout is 30 seconds. Configure `timeoutMs` on the client or pass an AbortSignal via request options.
+Use a sandbox with synthetic data. Request the minimum scopes for each workflow. Public sender registration works with `new Uniscript({})`. Keep secrets, request bodies and responses out of logs. The SDK signs the same bytes that it sends with a fresh timestamp and nonce per request. Redirects and automatic retries are disabled. The default request timeout is 30 seconds. Configure `timeoutMs` on the client or pass an AbortSignal via request options.
 
 ## Resources
 
@@ -54,7 +65,6 @@ See the [operation calls](examples/operations.ts), [guides](examples/guides.ts) 
 
 ```ts
 const app = new Uniscript({
-  origin: process.env.UNISCRIPT_ORIGIN!,
   app: {
     client_id: process.env.UNISCRIPT_CLIENT_ID!,
     client_secret: process.env.UNISCRIPT_CLIENT_SECRET!,
@@ -63,7 +73,6 @@ const app = new Uniscript({
 const {url, session} = app.oauth.authorize({
   redirect_uri: 'https://client.example.test/callback',
   scope: 'auth:test',
-  environment: 'sandbox',
 });
 ```
 

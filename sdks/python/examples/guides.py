@@ -4,11 +4,11 @@ import json
 import os
 
 
-# @uniscript setup | After installation, configure a trusted service origin without /api.
+# @uniscript setup | Start in the hosted sandbox using development credentials.
 from uniscript import (
     APIError, Client, build_order, dose_terms, pages, quantity_terms, sign, verify_webhook,
 )
-origin = os.environ.get("UNISCRIPT_ORIGIN", "https://sandbox.example.test")
+origin = os.environ.get("UNISCRIPT_ORIGIN")
 # @uniscript end
 
 

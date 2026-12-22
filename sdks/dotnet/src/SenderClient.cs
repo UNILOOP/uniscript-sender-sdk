@@ -72,10 +72,22 @@ public sealed partial class SenderClient
     internal Uri Origin { get; }
     internal OAuthApplication? Application { get; }
 
-    public SenderClient(string origin, Credentials? credentials = null, OAuthApplication? application = null,
+    public const string SandboxOrigin = "https://dev.uniscript.com";
+    public const string ProductionOrigin = "https://app.uniscript.com";
+    internal string? HostedEnvironment => Origin.Host switch
+    {
+        "dev.uniscript.com" => "sandbox",
+        "app.uniscript.com" => "production",
+        _ => null
+    };
+
+    public SenderClient(string? origin = null, Credentials? credentials = null, OAuthApplication? application = null,
         HttpClient? httpClient = null)
     {
+        origin ??= credentials?.Environment == "production" ? ProductionOrigin : SandboxOrigin;
         Origin = new Uri(origin, UriKind.Absolute);
+        if (credentials != null && HostedEnvironment != null && credentials.Environment != HostedEnvironment)
+            throw new ArgumentException("Uniscript host does not match environment.");
         if ((Origin.Scheme != "https" && !(Origin.Scheme == "http" && Origin.IsLoopback))
             || Origin.PathAndQuery != "/" || Origin.UserInfo != "" || Origin.Fragment != "")
             throw new ArgumentException("Use a trusted HTTPS service origin without a path.", nameof(origin));

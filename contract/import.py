@@ -327,6 +327,10 @@ for k in ("Key", "Timestamp", "Nonce", "Environment", "Signature"):
     schemes[k] = {"type": "apiKey", "in": "header", "name": "X-Uniscript-" + k}
 spec = {
     "openapi": "3.1.0",
+    "servers": [
+        {"description": "Development (sandbox)", "url": "https://dev.uniscript.com"},
+        {"description": "Production", "url": "https://app.uniscript.com"},
+    ],
     "info": {"title": "Uniscript Sender", "version": version},
     "x-source-revision": sys.argv[3],
     "x-authorize": {

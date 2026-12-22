@@ -11,7 +11,6 @@ from zipfile import ZipFile
 
 ROOT = Path(__file__).resolve().parents[1]
 BASE = "0.1.0"
-LATEST = 'tag=$(gh release view -R "$repo" --json tagName --jq .tagName)'
 
 
 def version(tag):
@@ -43,7 +42,7 @@ def stamp(root, v):
     composer = sdk / "php/composer.json"
     composer.write_text(json.dumps({**json.loads(composer.read_text()), "version": v}, indent=4))
     for guide in sdk.glob("*/README.md"):
-        text = guide.read_text().replace(BASE, v).replace(LATEST, f"tag=v{v}")
+        text = re.sub(r"(?m)^tag=v[0-9]+\.[0-9]+\.[0-9]+$", f"tag=v{v}", guide.read_text().replace(BASE, v))
         guide.write_text(text)
 
 

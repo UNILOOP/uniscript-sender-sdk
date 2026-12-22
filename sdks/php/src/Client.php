@@ -24,7 +24,7 @@ final readonly class Client
     public WebhookEvents $webhookEvents;
 
     public function __construct(
-        string $origin,
+        ?string $origin = null,
         ?string $keyIdentifier = null,
         #[\SensitiveParameter] ?string $secret = null,
         string $environment = 'sandbox',
@@ -32,6 +32,13 @@ final readonly class Client
         #[\SensitiveParameter] ?string $clientSecret = null,
         Transport $transport = new CurlTransport(),
     ) {
+        $hosts = ['sandbox' => 'dev.uniscript.com', 'production' => 'app.uniscript.com'];
+        $hosted = $hosts[$environment] ?? throw new \InvalidArgumentException('Expected sandbox or production.');
+        $origin ??= 'https://' . $hosted;
+        $normalized = strtolower((string) parse_url($origin, PHP_URL_HOST));
+        if (in_array($normalized, $hosts, true) && $normalized !== $hosted) {
+            throw new \InvalidArgumentException('Uniscript host does not match environment.');
+        }
         $http = new Http($origin, $keyIdentifier, $secret, $environment, $clientId, $clientSecret, $transport);
         $this->oauth = new OAuth($http);
         $this->senderRegistrations = new SenderRegistrations($http);

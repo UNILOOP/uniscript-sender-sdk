@@ -206,3 +206,15 @@ class LocalTests(unittest.TestCase):
         workflows.provision(Client(self.origin, key_identifier="uniemr", secret="fixture-uniemr"),
                             secrets.__setitem__)
         self.assertEqual(secrets[uid()], "fixture-hook")
+
+
+class HostedTest(unittest.TestCase):
+    def test_hosted_consent(self):
+        for env, host in (("sandbox", "dev.uniscript.com"), ("production", "app.uniscript.com")):
+            options = {} if env == "sandbox" else {"environment": env}
+            app = Client(client_id="test", **options)
+            url = urlsplit(app.authorize("https://client.example.test/callback", ["auth:test"]).url)
+            self.assertEqual((url.scheme, url.hostname), ("https", host))
+            self.assertEqual(parse_qs(url.query)["environment"], [env])
+        with self.assertRaises(ValueError):
+            Client("https://app.uniscript.com", environment="sandbox")

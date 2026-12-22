@@ -9,7 +9,8 @@ export type Credentials = {
 };
 export type App = { client_id: string; client_secret: string };
 export interface Config {
-  origin: string;
+  origin?: string;
+  environment?: Credentials["environment"];
   credentials?: Credentials;
   app?: App;
   timeoutMs?: number;
@@ -77,7 +78,17 @@ export class Transport {
   readonly origin: string;
   #config: Config;
   constructor(config: Config) {
-    const url = new URL(config.origin);
+    const environment = config.environment ?? config.credentials?.environment ?? 'sandbox';
+    if (!['sandbox', 'production'].includes(environment) ||
+        (config.credentials && config.credentials.environment !== environment)) {
+      throw new TypeError('Invalid or conflicting environment');
+    }
+    const hosted = environment === 'production' ? 'https://app.uniscript.com' : 'https://dev.uniscript.com';
+    const url = new URL(config.origin ?? hosted);
+    if (['app.uniscript.com', 'dev.uniscript.com'].includes(url.hostname) &&
+        url.hostname !== new URL(hosted).hostname && (config.credentials || config.environment)) {
+      throw new TypeError('Uniscript host does not match environment');
+    }
     const local = url.protocol === 'http:' && ['127.0.0.1', '[::1]', 'localhost'].includes(url.hostname);
     if ((!local && url.protocol !== 'https:') || url.href !== url.origin + '/') {
       throw new TypeError('Use an HTTPS origin without a path or credentials, or HTTP on loopback');

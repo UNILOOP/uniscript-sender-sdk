@@ -186,3 +186,21 @@ test('order validation returns a list of field issues', async () => {
     return true;
   });
 });
+
+test('hosted OAuth and signed credentials select the same environment', async () => {
+  for (const environment of ['sandbox', 'production'] as const) {
+    const host = environment === 'sandbox' ? 'https://dev.uniscript.com' : 'https://app.uniscript.com';
+    const client = new Uniscript(environment === 'sandbox' ? {app} : {app, environment});
+    const {url} = client.oauth.authorize({redirect_uri: origin, scope:'auth:test'});
+    assert.equal(url.origin, host);
+    assert.equal(url.searchParams.get('environment'), environment);
+    const signed = new Uniscript({credentials: {...credentials, environment}, fetch: async (input, init) => {
+      const request = new Request(input, init);
+      assert.equal(new URL(request.url).origin, host);
+      assert.equal(request.headers.get('X-Uniscript-Environment'), environment);
+      return Response.json({data:{}});
+    }});
+    await signed.auth.test();
+  }
+  assert.throws(() => new Uniscript({origin:'https://app.uniscript.com', credentials}), TypeError);
+});

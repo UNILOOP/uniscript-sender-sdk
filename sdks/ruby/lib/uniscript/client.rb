@@ -2,9 +2,17 @@ module Uniscript
   class Client
     attr_reader :origin, :environment, :client_id
 
-    def initialize(origin:, key_identifier: nil, secret: nil, environment: "sandbox",
+    HOSTS = { "sandbox" => "dev.uniscript.com".freeze, "production" => "app.uniscript.com".freeze }.freeze
+
+    def initialize(origin: nil, key_identifier: nil, secret: nil, environment: "sandbox",
                    client_id: nil, client_secret: nil, timeout: 30, max_retries: 0)
+      hosted = HOSTS.fetch(environment) { raise ArgumentError, "Expected sandbox or production" }
+      origin ||= "https://#{hosted}"
       @uri = URI.parse(origin)
+      host = @uri.hostname&.downcase
+      if HOSTS.value?(host) && host != hosted
+        raise ArgumentError, "Uniscript host does not match environment"
+      end
       local = @uri.is_a?(URI::HTTP) && %w[localhost 127.0.0.1 ::1].include?(@uri.hostname)
       unless (@uri.is_a?(URI::HTTPS) || local) && @uri.host && !@uri.userinfo &&
              !@uri.query && !@uri.fragment && ["", "/"].include?(@uri.path)

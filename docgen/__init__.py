@@ -95,6 +95,11 @@ def pages(lang, examples):
     for key, (title, body) in GUIDES.items():
         parts = [("p", body)] + example(key)
         if key == "oauth.authorize":
+            parts[:0] = [
+                ("p", "Ask a Uniscript administrator to register your OAuth app and issue a client ID and client secret. Include the app and publisher names, exact callback URLs, requested environments, minimum scopes, medication modes, installation requirements and webhook domains."),
+                ("p", "Example request — Please register Example Clinic Connector by Example Health in sandbox with auth:test and pharmacies:read. Our callback is https://integrations.example.com/uniscript/callback. Please send the credentials through a secure channel."),
+                ("p", "Use HTTPS for callbacks. HTTP is allowed only on localhost or 127.0.0.1. Store UNISCRIPT_CLIENT_ID and UNISCRIPT_CLIENT_SECRET on your server. The full secret is shown once. Ask the administrator to rotate a lost secret. Use the sender installation credentials returned after consent to sign API calls."),
+            ]
             parts.append(
                 ("schema", pretty(SPEC["components"]["schemas"]["SenderAuthorization"]))
             )
@@ -295,6 +300,11 @@ def build(lang="reference", base=ROOT, languages=None):
                 prose.append("<p>" + escape(note.replace("`", "")) + "</p>")
                 side.append(panel("Install from GitHub Releases", commands))
                 md.extend([note.strip(), "```sh\n" + commands + "\n```"])
+                hosted = guide.split("## Hosted environments\n\n", 1)[1].split("\n## ", 1)[0].strip()
+                prose.append("<h2>Hosted environments</h2>" + "".join(
+                    "<p>" + escape(line) + "</p>" for line in hosted.split("\n\n")
+                ))
+                md.append(hosted)
                 if lang == "java":
                     dependency = guide.split("```xml\n", 1)[1].split("```", 1)[0].strip()
                     side.append(panel("Maven dependency · match the downloaded version", dependency))

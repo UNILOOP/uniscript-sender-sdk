@@ -7,24 +7,23 @@ import java.util.*;
 /** Independent cookbook snippets. Method arguments are supplied by the host application. */
 public final class Guide {
     public SenderClient setup() {
-        // @uniscript setup | After installation, configure a trusted service origin without /api.
-        URI origin = URI.create(System.getenv("UNISCRIPT_ORIGIN"));
-        SenderClient registration = SenderClient.publicClient(origin);
+        // @uniscript setup | Start in the hosted sandbox using development credentials.
+        SenderClient registration = SenderClient.publicClient();
         // @uniscript end
         return registration;
     }
 
-    public SenderClient connect(URI origin) {
+    public SenderClient connect() {
         // @uniscript credentials | Read a direct sandbox credential from your server environment.
-        SenderClient client = SenderClient.signed(origin, System.getenv("UNISCRIPT_KEY"),
+        SenderClient client = SenderClient.signed(System.getenv("UNISCRIPT_KEY"),
                 System.getenv("UNISCRIPT_SECRET"), "sandbox");
         // @uniscript end
         return client;
     }
 
-    public Authorization begin(URI origin, URI redirect) {
+    public Authorization begin(URI redirect) {
         // @uniscript oauth.authorize | Store pending in the initiating session before redirecting the browser to consent.
-        SenderClient application = SenderClient.application(origin,
+        SenderClient application = SenderClient.application(
                 System.getenv("UNISCRIPT_CLIENT_ID"), System.getenv("UNISCRIPT_CLIENT_SECRET"), "sandbox");
         Authorization pending = application.authorize(redirect,
                 List.of("auth:test", "pharmacies:read"), Map.of());
@@ -33,10 +32,10 @@ public final class Guide {
         return pending;
     }
 
-    public SenderClient finish(Authorization pending, URI origin, String state, String code, String error) {
+    public SenderClient finish(Authorization pending, String state, String code, String error) {
         // @uniscript oauth.callback | Remove pending from the session and pass the callback values once. Store the grant securely.
         Response grant = pending.complete(state, code, error);
-        SenderClient client = SenderClient.fromGrant(origin, grant.body());
+        SenderClient client = SenderClient.fromGrant(grant.body());
         // @uniscript end
         return client;
     }
@@ -118,9 +117,9 @@ public final class Guide {
         // @uniscript end
     }
 
-    public void disconnect(URI origin, SenderClient application, Response grant) {
+    public void disconnect(SenderClient application, Response grant) {
         // @uniscript flow.connect-and-revoke | Test the delegated connection, then revoke it only on explicit disconnect.
-        SenderClient delegated = SenderClient.fromGrant(origin, grant.body());
+        SenderClient delegated = SenderClient.fromGrant(grant.body());
         delegated.auth().test();
         String connection = grant.body().get("connection_id").getAsString();
         application.oauth().revoke(Params.empty().body(Map.of("connection_id", connection)));

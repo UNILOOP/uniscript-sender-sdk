@@ -4,7 +4,7 @@ Choose a server SDK to connect a sender, preview a prescription, submit an order
 
 ## Installation
 
-Choose a guide and run its install block from your application directory. The commands use GitHub CLI with repository read access and select the latest stable release. To pin a version, replace the `tag=$(...)` line with the desired tag, for example `tag=v1.2.3`. If you prefer the browser, download the matching files from Releases, set `v=1.2.3` to match your download, and run the commands after `gh release download`.
+Choose a language and run its installation block in your application directory. The commands use curl to download a pinned public release. No GitHub login or Uniscript server installation is required. To install a different release, change the `tag` value in the example.
 
 | Installation guide | Runtime | Download |
 |---|---|---|
@@ -17,6 +17,34 @@ Choose a guide and run its install block from your application directory. The co
 | [.NET](sdks/dotnet/README.md#install-from-github-releases) | .NET 8+ | NuGet package |
 
 For offline help, extract the full docs ZIP and open `reference/index.html`. Use the language selector to switch SDKs. To verify a downloaded asset on Linux, download `SHA256SUMS` alongside it and run `sha256sum --check --ignore-missing SHA256SUMS`.
+
+## Hosted environments
+
+| Use | Service origin | SDK environment |
+|---|---|---|
+| Development and testing (default) | https://dev.uniscript.com | `sandbox` |
+| Live transactions | https://app.uniscript.com | `production` |
+
+Start with synthetic data and credentials issued in development. Choose the environment when constructing the client. The SDK selects the service URL for API requests and OAuth. Register your own callback URL and store each environment’s keys, grants and webhook secrets separately. Switch to production only when ready to make live requests. Keep secrets in your server application.
+
+## Request OAuth app credentials
+
+If your application connects other sender organizations, ask your Uniscript contact to have a **Uniscript administrator register an OAuth application** and issue a client ID and client secret. Start with the sandbox. For direct access to your own organization, use the sender portal’s Developer credentials instead.
+
+Include the following details in your request.
+
+- Application name, publisher name and a brief description of the integration.
+- Requested environments (`sandbox` or `production`) and the minimum permissions you need. For example, request `auth:test` and `pharmacies:read` for the connection test.
+- Exact callback URLs for each deployment, including the port and path. Use HTTPS without fragments or embedded credentials. Only `localhost` and `127.0.0.1` may use HTTP. For the SDK test listener, register `http://localhost:8899/callback`.
+- Any medication mode requirements (`standard` or `otc_only`), installation ID requirements, multiple installations per sender, and webhook domains. You can also provide HTTPS links for your homepage, logo and privacy policy.
+
+### Example request
+
+> Please register **Example Clinic Connector** by **Example Health** as a sandbox OAuth app. We need to verify connections and list pharmacies using `auth:test` and `pharmacies:read`. Our callback is `https://integrations.example.com/uniscript/callback`. Please enable standard medication mode and send the client ID and one-time client secret through a secure channel.
+
+The administrator sees the full secret only when it is issued. Store it immediately in a server-side secret manager. Configure `UNISCRIPT_CLIENT_ID` and `UNISCRIPT_CLIENT_SECRET` for the examples. If the secret is lost, ask the administrator to rotate it. Never include secrets in the request or browser code.
+
+Use these app credentials for OAuth. After a sender consents, store the returned signing credentials separately for that installation and use them for API requests.
 
 ## Develop from source
 
@@ -32,7 +60,7 @@ For offline help, extract the full docs ZIP and open `reference/index.html`. Use
 
 ## Integrate a sender
 
-1. Configure a trusted service origin and a sandbox key identifier and secret on the server, then test the credentials. For a hosted connection, redirect the user to Uniscript through the OAuth helper. Bind state and the PKCE verifier to the browser session, consume the callback once and store the issued credentials securely.
+1. Configure a sandbox key identifier and secret on the server, then test the credentials. For a hosted connection, redirect the user to Uniscript through the OAuth helper. Bind state and the PKCE verifier to the browser session, consume the callback once and store the issued credentials securely.
 2. Search the catalog and inspect offering settings. Preview the quantity or dose, review eligible pharmacy options, pricing and blockers, and use the returned identifiers in the order. Uniscript performs the calculations.
 3. Submit the patient, prescriber and medications together. Persist the external order ID and reuse the same idempotency key for retries of the same submission. Follow the draft until the order is available.
 4. Use the order and fulfillment resources for status, documents, reroutes and cancellation. Webhook management requires an active installation. Verify each delivery against its raw bytes before parsing it, deduplicate events and acknowledge promptly.
@@ -61,13 +89,13 @@ Open [Sender lab](http://127.0.0.1:8731/) or [the HTTP reference](http://127.0.0
 
 `make conformance` runs the reference driver. Use `make conformance SDK=go` or `make app SDK=go PORT=0` with an installed native driver. Run a single operation with `python -m conformance.runner --sdk go --only v1.auth.test`. Use `--json` for machine-readable results. Reports contain case status, never credentials. `make verify SDK=go` also checks the contract, generates the Go reference and tests the sample app over HTTP. `make verify-all` compares seven prebuilt drivers in parallel with the reference, tests their apps and generates the combined docs. Use `make native-all` to build and run native tests first.
 
-## Test OAuth against a local Uniscript server
+## Test OAuth with hosted development
 
-Use a disposable Uniscript instance at `http://127.0.0.1:8000` with synthetic data. Register `http://localhost:8899/callback` on a sandbox application that allows standard medication mode, multiple installations, `auth:test` and `pharmacies:read`. Set `UNISCRIPT_CLIENT_ID` and `UNISCRIPT_CLIENT_SECRET` in the test environment. Build the drivers with `make native SDK=<language>`.
+Use a disposable sandbox installation at https://dev.uniscript.com with synthetic data. Only the callback listener runs on your machine. Register `http://localhost:8899/callback` on a sandbox application that allows standard medication mode, multiple installations, `auth:test` and `pharmacies:read`. Set `UNISCRIPT_CLIENT_ID` and `UNISCRIPT_CLIENT_SECRET` in the test environment. Build the drivers with `make native SDK=<language>`.
 
 Run `python3 -m conformance.local_oauth`, open [the callback app](http://localhost:8899/) and select a language. Sign in to Uniscript and choose a test organization. The harness holds a single pending PKCE request in memory. The selected native driver exchanges the code, signs two requests, revokes the installation and verifies that the old key returns HTTP 401. A denial ends the flow without exchanging a code.
 
-Run `python3 -m conformance.local_oauth --reuse` separately to check code reuse. This deliberately exchanges the same code twice and expects Uniscript to reject the second exchange and invalidate the first grant. Use a new disposable installation for each test. Both modes create local audit records. Stop the process when finished.
+Run `python3 -m conformance.local_oauth --reuse` separately to check code reuse. This deliberately exchanges the same code twice and expects Uniscript to reject the second exchange and invalidate the first grant. Use a new disposable installation for each test. Both modes affect the hosted sandbox and revoke the test installation. Stop the process when finished.
 
 ## Build local packages
 

@@ -19,7 +19,7 @@ import (
 )
 
 // Config supports direct machine keys, OAuth app credentials, or both.
-// Origin is an HTTPS origin without /api. HTTP is accepted on loopback only.
+// Leave Origin empty to use the hosted service for Environment (default sandbox).
 type Config struct {
 	Origin           string
 	KeyIdentifier    string
@@ -110,11 +110,22 @@ type transport struct {
 type service struct{ t *transport }
 
 func NewClient(cfg Config) (*Client, error) {
+	const dev, prod = "dev.uniscript.com", "app.uniscript.com"
+	hosted := dev
+	if cfg.Environment == "production" {
+		hosted = prod
+	}
+	if cfg.Origin == "" {
+		cfg.Origin = "https://" + hosted
+	}
 	u, err := url.Parse(cfg.Origin)
 	if err != nil || u.Hostname() == "" || u.User != nil || u.RawQuery != "" || u.ForceQuery || u.Fragment != "" || (u.Path != "" && u.Path != "/") || (u.Scheme != "https" && !(u.Scheme == "http" && (u.Hostname() == "localhost" || net.ParseIP(u.Hostname()).IsLoopback()))) {
 		return nil, errors.New("uniscript: supply an HTTPS origin without a path")
 	}
 	cfg.Origin = u.Scheme + "://" + u.Host
+	if host := strings.ToLower(u.Hostname()); (host == dev || host == prod) && host != hosted {
+		return nil, errors.New("uniscript: host does not match environment")
+	}
 	if cfg.Environment == "" {
 		cfg.Environment = "sandbox"
 	}

@@ -108,4 +108,13 @@ $fake->responses = [
 ];
 check($client->orders->track($draft, 2, 0)->data()->status === 'submitted');
 check(str_ends_with(end($fake->requests)['url'], '/orders/confirmed'));
+
+foreach (['sandbox' => 'dev.uniscript.com', 'production' => 'app.uniscript.com'] as $env => $host) {
+    $app = $env === 'sandbox' ? new Client(clientId: 'test') : new Client(environment: $env, clientId: 'test');
+    $url = $app->oauth->authorize('https://client.example.test/callback', ['auth:test'])->url;
+    check(str_starts_with($url, "https://$host/oauth/authorize?"));
+    parse_str(parse_url($url, PHP_URL_QUERY), $query);
+    check($query['environment'] === $env);
+}
+raises(InvalidArgumentException::class, fn () => new Client('https://app.uniscript.com', environment: 'sandbox'));
 echo "PHP unit tests passed.\n";

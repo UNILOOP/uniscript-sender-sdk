@@ -4,19 +4,31 @@ Use PHP 8.2 or newer with ext-curl and Composer. The library has no runtime pack
 
 ## Install from GitHub Releases
 
-Sign in with `gh auth login` using an account with repository access. Run alongside composer.json. Keep the extracted directory available for future installs.
+Run alongside composer.json. Keep the extracted directory available for future installs.
 
 ```sh
-repo=UNILOOP/uniscript-sender-sdk
-tag=$(gh release view -R "$repo" --json tagName --jq .tagName)
+tag=v1.1.0
 v=${tag#v}
-gh release download "$tag" -R "$repo" -p "uniscript-sender-php-$v.zip"
+base="https://github.com/UNILOOP/uniscript-sender-sdk/releases/download/$tag"
+curl -fsSLO "$base/uniscript-sender-php-$v.zip"
 dir="third_party/uniscript-$v"
 mkdir -p "$dir"
 unzip -q "uniscript-sender-php-$v.zip" -d "$dir"
 composer config repositories.uniscript path "$dir"
 composer require "uniscript/sender:$v"
 ```
+
+## Hosted environments
+
+Development uses https://dev.uniscript.com (sandbox) by default. Use synthetic data and sandbox credentials. No local Uniscript server is needed.
+
+Production uses https://app.uniscript.com and requires separate live credentials. Set environment: 'production' on Client for direct keys and OAuth.
+
+## Request OAuth app credentials
+
+Ask a Uniscript administrator to register your application and issue a client ID and client secret. Include the app and publisher names, exact HTTPS callback URLs, requested environment, minimum scopes and any webhook domains or installation requirements. See the [example request](https://github.com/UNILOOP/uniscript-sender-sdk#request-oauth-app-credentials).
+
+Store the one-time secret on your server. Use `UNISCRIPT_CLIENT_ID` and `UNISCRIPT_CLIENT_SECRET` for the examples. Ask the administrator to rotate a lost secret. After consent, sign API calls with the credentials returned for that sender installation.
 
 ## Install and make a request
 
@@ -36,7 +48,6 @@ require __DIR__ . '/vendor/autoload.php';
 use Uniscript\Sender\{Client, Pagination, Terms};
 
 $client = new Client(
-    origin: getenv('UNISCRIPT_ORIGIN'),
     keyIdentifier: getenv('UNISCRIPT_KEY'),
     secret: getenv('UNISCRIPT_SECRET'),
     environment: 'sandbox',

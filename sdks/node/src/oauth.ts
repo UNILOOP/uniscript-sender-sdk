@@ -20,8 +20,13 @@ export function oauthHelpers(origin: string, app: App | undefined,
       const verifier = randomBytes(48).toString('base64url');
       const state = randomBytes(32).toString('base64url');
       const url = new URL('/oauth/authorize', origin);
+      const hosted = url.hostname === 'app.uniscript.com' ? 'production'
+        : url.hostname === 'dev.uniscript.com' ? 'sandbox' : undefined;
+      if (hosted && input.environment && input.environment !== hosted) {
+        throw new TypeError('Uniscript host does not match environment');
+      }
       const params: SenderAuthorization = {
-        redirect_uri: input.redirect_uri, scope: input.scope, environment: input.environment,
+        redirect_uri: input.redirect_uri, scope: input.scope, environment: input.environment ?? hosted,
         installation_id: input.installation_id, medication_mode: input.medication_mode,
         organization_hint: input.organization_hint, client_id: app.client_id,
         response_type: 'code', state, code_challenge_method: 'S256',

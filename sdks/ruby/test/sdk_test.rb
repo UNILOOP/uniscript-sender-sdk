@@ -208,3 +208,15 @@ class SDKTest < Minitest::Test
     Workflows.uniemr(@client) { |secret| assert_equal "hook", secret }
   end
 end
+
+class HostedTest < Minitest::Test
+  def test_hosted_consent
+    [{}, { environment: "production" }].each do |options|
+      client = Uniscript::Client.new(client_id: "test", **options)
+      url = URI(client.oauth.authorize(redirect_uri: "https://client.example.test/callback", scopes: ["auth:test"]).url)
+      assert_equal options.empty? ? "dev.uniscript.com" : "app.uniscript.com", url.host
+      assert_equal options.fetch(:environment, "sandbox"), URI.decode_www_form(url.query).to_h["environment"]
+    end
+    assert_raises(ArgumentError) { Uniscript::Client.new(origin: "https://app.uniscript.com", environment: "sandbox") }
+  end
+end

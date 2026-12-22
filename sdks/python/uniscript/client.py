@@ -39,7 +39,7 @@ class Authorization:
 class Client(Resources):
     """Use a separate client per sender, environment and installation."""
 
-    def __init__(self, origin: str, *, key_identifier=None, secret=None, environment="sandbox",
+    def __init__(self, origin: str | None = None, *, key_identifier=None, secret=None, environment="sandbox",
                  client_id=None, client_secret=None, timeout=15, read_retries=0):
         self._http = Transport(origin, key_identifier=key_identifier, secret=secret,
                                environment=environment, client_id=client_id,

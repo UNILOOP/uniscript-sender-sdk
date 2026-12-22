@@ -4,15 +4,27 @@ Use Ruby 3.1 or later. The gem uses Net::HTTP and OpenSSL and includes the resou
 
 ## Install from GitHub Releases
 
-Sign in with `gh auth login` using an account with repository access. RubyGems resolves the base64 dependency.
+RubyGems resolves the base64 dependency.
 
 ```sh
-repo=UNILOOP/uniscript-sender-sdk
-tag=$(gh release view -R "$repo" --json tagName --jq .tagName)
+tag=v1.1.0
 v=${tag#v}
-gh release download "$tag" -R "$repo" -p "uniscript-sender-$v.gem"
+base="https://github.com/UNILOOP/uniscript-sender-sdk/releases/download/$tag"
+curl -fsSLO "$base/uniscript-sender-$v.gem"
 gem install --no-document "./uniscript-sender-$v.gem"
 ```
+
+## Hosted environments
+
+Development uses https://dev.uniscript.com (sandbox) by default. Use synthetic data and sandbox credentials. No local Uniscript server is needed.
+
+Production uses https://app.uniscript.com and requires separate live credentials. Set environment: "production" on Client for direct keys and OAuth.
+
+## Request OAuth app credentials
+
+Ask a Uniscript administrator to register your application and issue a client ID and client secret. Include the app and publisher names, exact HTTPS callback URLs, requested environment, minimum scopes and any webhook domains or installation requirements. See the [example request](https://github.com/UNILOOP/uniscript-sender-sdk#request-oauth-app-credentials).
+
+Store the one-time secret on your server. Use `UNISCRIPT_CLIENT_ID` and `UNISCRIPT_CLIENT_SECRET` for the examples. Ask the administrator to rotate a lost secret. After consent, sign API calls with the credentials returned for that sender installation.
 
 ## Install locally
 
@@ -33,7 +45,6 @@ Create sandbox credentials with `auth:test` and the scopes needed for your queri
 require "uniscript"
 
 client = Uniscript::Client.new(
-  origin: ENV.fetch("UNISCRIPT_ORIGIN"),
   key_identifier: ENV.fetch("UNISCRIPT_KEY"),
   secret: ENV.fetch("UNISCRIPT_SECRET"),
   environment: "sandbox"
@@ -52,7 +63,7 @@ Resource methods accept positional path IDs and optional `query:`, `body:`, `ide
 Use the application secret only on your server. Keep the pending authorization in a server-side object store bound to the initiating session. The object includes a mutex and must stay in memory. In distributed applications persist state, expiry, redirect URI and a PKCE verifier in your own store, consume state atomically, then call `app.oauth.exchange(code:, redirect_uri:, code_verifier:)`.
 
 ```ruby
-app = Uniscript::Client.new(origin: ENV.fetch("UNISCRIPT_ORIGIN"),
+app = Uniscript::Client.new(environment: "sandbox",
                              client_id: ENV.fetch("UNISCRIPT_CLIENT_ID"),
                              client_secret: ENV.fetch("UNISCRIPT_CLIENT_SECRET"))
 pending = app.oauth.authorize(redirect_uri: "https://client.example.test/callback",

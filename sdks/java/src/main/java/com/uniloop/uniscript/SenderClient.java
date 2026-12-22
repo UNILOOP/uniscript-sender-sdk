@@ -11,6 +11,27 @@ import static java.nio.charset.StandardCharsets.UTF_8;
 
 /** Reusable client bound to a single sender credential or OAuth application. */
 public final class SenderClient extends Resources {
+    public static final URI SANDBOX = URI.create("https://dev.uniscript.com");
+    public static final URI PRODUCTION = URI.create("https://app.uniscript.com");
+
+    private static URI hosted(String environment) {
+        return switch (environment) {
+            case "sandbox" -> SANDBOX;
+            case "production" -> PRODUCTION;
+            default -> throw new IllegalArgumentException("Expected sandbox or production");
+        };
+    }
+
+    public static SenderClient signed(String key, String secret, String environment) {
+        return signed(hosted(environment), key, secret, environment);
+    }
+    public static SenderClient signed(String key, String secret) { return signed(key, secret, "sandbox"); }
+    public static SenderClient application(String id, String secret, String environment) {
+        return application(hosted(environment), id, secret, environment);
+    }
+    public static SenderClient application(String id, String secret) { return application(id, secret, "sandbox"); }
+    public static SenderClient publicClient() { return publicClient(SANDBOX); }
+
     private static final HttpClient HTTP = HttpClient.newBuilder().followRedirects(HttpClient.Redirect.NEVER)
             .connectTimeout(Duration.ofSeconds(10)).version(HttpClient.Version.HTTP_1_1).build();
     private final URI origin;
@@ -31,6 +52,9 @@ public final class SenderClient extends Resources {
         if (key.isBlank() || secret.isBlank() || !Set.of("sandbox","production").contains(environment))
             throw new IllegalArgumentException("Invalid credential configuration");
         if (timeout.isZero() || timeout.isNegative()) throw new IllegalArgumentException("Invalid timeout");
+        if ((SANDBOX.getHost().equalsIgnoreCase(host) || PRODUCTION.getHost().equalsIgnoreCase(host))
+                && !hosted(environment).getHost().equalsIgnoreCase(host))
+            throw new IllegalArgumentException("Uniscript host does not match environment");
         this.origin=origin;
         this.key=key;
         this.secret=secret;
@@ -46,7 +70,10 @@ public final class SenderClient extends Resources {
         return new SenderClient(origin,id,secret,environment,"app",Duration.ofSeconds(30));
     }
     public static SenderClient publicClient(URI origin) {
-        return new SenderClient(origin,"unused","unused","sandbox","public",Duration.ofSeconds(30));
+        return new SenderClient(origin,"unused","unused",PRODUCTION.getHost().equalsIgnoreCase(origin.getHost()) ? "production" : "sandbox","public",Duration.ofSeconds(30));
+    }
+    public static SenderClient fromGrant(JsonObject grant) {
+        return fromGrant(hosted(Response.string(grant,"environment")), grant);
     }
     public static SenderClient fromGrant(URI origin, JsonObject grant) {
         if (!"uniscript_hmac".equals(Response.string(grant,"token_type"))) throw new IllegalArgumentException("Invalid grant type");

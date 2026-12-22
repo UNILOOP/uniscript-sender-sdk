@@ -1,4 +1,4 @@
-# @uniscript setup | After installation, configure a trusted service origin without /api.
+# @uniscript setup | Start in the hosted sandbox using development credentials.
 require "uniscript"
 # @uniscript end
 
@@ -7,7 +7,7 @@ module Guides
 
   def credentials(env = ENV)
     # @uniscript credentials | Read a sandbox signing key from server-side configuration.
-    Uniscript::Client.new(origin: env.fetch("UNISCRIPT_ORIGIN"),
+    Uniscript::Client.new(origin: env["UNISCRIPT_ORIGIN"],
                           key_identifier: env.fetch("UNISCRIPT_KEY"),
                           secret: env.fetch("UNISCRIPT_SECRET"), environment: "sandbox")
     # @uniscript end
@@ -15,7 +15,7 @@ module Guides
 
   def authorize(env = ENV)
     # @uniscript oauth.authorize | Save pending in the initiating server session and redirect to pending.url.
-    app = Uniscript::Client.new(origin: env.fetch("UNISCRIPT_ORIGIN"),
+    app = Uniscript::Client.new(origin: env["UNISCRIPT_ORIGIN"],
                                 client_id: env.fetch("UNISCRIPT_CLIENT_ID"),
                                 client_secret: env.fetch("UNISCRIPT_CLIENT_SECRET"))
     pending = app.oauth.authorize(redirect_uri: "https://client.example.test/callback",

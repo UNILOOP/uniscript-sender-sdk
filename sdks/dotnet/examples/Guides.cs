@@ -1,23 +1,23 @@
 using System.Text;
 using System.Text.Json.Nodes;
-// @uniscript setup | After installation, configure a trusted service origin without /api.
+// @uniscript setup | Start in the hosted sandbox using development credentials.
 using Uniscript.Sender;
 // @uniscript end
 
 public static class Guides
 {
-    public static SenderClient Connect(string origin, string keyId, string secret)
+    public static SenderClient Connect(string keyId, string secret)
     {
         // @uniscript credentials | Read keyId and secret from your server’s secret store. Sandbox is the default.
-        var sender = new SenderClient(origin, new Credentials(keyId, secret));
+        var sender = new SenderClient(credentials: new Credentials(keyId, secret));
         return sender;
         // @uniscript end
     }
 
-    public static PendingAuthorization Begin(string origin, string clientId, string clientSecret)
+    public static PendingAuthorization Begin(string clientId, string clientSecret)
     {
         // @uniscript oauth.authorize | Save the pending request in the user's server session and redirect to pending.Url.
-        var app = new SenderClient(origin, application: new OAuthApplication(clientId, clientSecret));
+        var app = new SenderClient(application: new OAuthApplication(clientId, clientSecret));
         var pending = app.OAuth.Begin("https://client.example.test/callback",
             ["auth:test", "pharmacies:read", "orders:create", "orders:read"]);
         return pending;

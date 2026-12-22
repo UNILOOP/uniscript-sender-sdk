@@ -56,10 +56,15 @@ public sealed class PendingAuthorization
 
 public sealed partial class OAuthService
 {
-    public PendingAuthorization Begin(string redirectUri, IEnumerable<string> scopes, string environment = "sandbox",
-        Guid? installationId = null, string? medicationMode = null, string? organizationHint = null) =>
-        new(client.Origin, client.Application ?? throw new InvalidOperationException("OAuth application required."),
+    public PendingAuthorization Begin(string redirectUri, IEnumerable<string> scopes, string? environment = null,
+        Guid? installationId = null, string? medicationMode = null, string? organizationHint = null)
+    {
+        environment ??= client.HostedEnvironment ?? "sandbox";
+        if (client.HostedEnvironment != null && environment != client.HostedEnvironment)
+            throw new ArgumentException("Uniscript host does not match environment.");
+        return new(client.Origin, client.Application ?? throw new InvalidOperationException("OAuth application required."),
             redirectUri, scopes, environment, installationId, medicationMode, organizationHint);
+    }
 
     public Task<SenderResponse> CompleteAsync(PendingAuthorization pending, string state, string? code, string? error = null,
         CancellationToken cancellationToken = default)

@@ -2,16 +2,16 @@
 
 declare(strict_types=1);
 
-// @uniscript setup | After installation, configure a trusted service origin without /api.
+// @uniscript setup | Start in the hosted sandbox using development credentials.
 require_once __DIR__ . '/../vendor/autoload.php';
 
 use Uniscript\Sender\{ApiException, Client, Orders, Pagination, Signer, Terms, Webhooks};
 // @uniscript end
 
-function sender(string $origin, string $key, string $secret): Client
+function sender(?string $origin, string $key, string $secret): Client
 {
     // @uniscript credentials | Load the key identifier and one-time secret from server-side configuration.
-    $client = new Client($origin, $key, $secret, environment: 'sandbox');
+    $client = new Client(origin: $origin ?? null, keyIdentifier: $key, secret: $secret, environment: 'sandbox');
     $identity = $client->auth->test()->data();
     // @uniscript end
     return $client;
@@ -20,7 +20,7 @@ function sender(string $origin, string $key, string $secret): Client
 function startConsent(string $origin, string $appId, string $appSecret, array &$session): string
 {
     // @uniscript oauth.authorize | Store the verifier and state in the sender’s server-side session before redirecting.
-    $app = new Client($origin, clientId: $appId, clientSecret: $appSecret);
+    $app = new Client(origin: $origin ?? null, clientId: $appId, clientSecret: $appSecret);
     $pending = $app->oauth->authorize('https://client.example.test/callback', ['auth:test']);
     $session['consent'] = $pending;
     $redirectTo = $pending->url;

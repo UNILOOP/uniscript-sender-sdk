@@ -1,4 +1,4 @@
-"""Interactive integration test for an isolated Uniscript development server."""
+"""Interactive integration test for the hosted Uniscript sandbox."""
 
 import argparse
 import os
@@ -12,7 +12,7 @@ from urllib.parse import parse_qs, urlencode, urlsplit
 from .common import challenge
 from .runner import LANGUAGES, Driver, command
 
-ORIGIN = "http://127.0.0.1:8000"
+ORIGIN = "https://dev.uniscript.com"
 CALLBACK = "http://localhost:8899/callback"
 
 

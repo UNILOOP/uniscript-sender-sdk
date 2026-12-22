@@ -23,6 +23,21 @@ from docgen import EXT, FEATURES, build, snippets
 
 
 class Contract(unittest.TestCase):
+    def test_hosted_environments(self):
+        hosts = ["https://dev.uniscript.com", "https://app.uniscript.com"]
+        self.assertEqual([server["url"] for server in SPEC["servers"]], hosts)
+        for lang in ("reference", *LANGUAGES):
+            with self.subTest(lang=lang):
+                html, md = build(lang)
+                self.assertIn("Uniscript administrator", html)
+                self.assertIn("UNISCRIPT_CLIENT_SECRET", md)
+                for host in hosts:
+                    self.assertIn(host, html)
+                    self.assertIn(host, md)
+                if lang != "reference":
+                    self.assertIn("curl -fsSLO", md)
+                    self.assertNotIn("gh auth login", md)
+
     def test_inventory(self):
         self.assertEqual(set(CASES), set(OPS))
         self.assertEqual(len(OPS), 73)

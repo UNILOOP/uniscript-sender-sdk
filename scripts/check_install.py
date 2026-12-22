@@ -1,5 +1,5 @@
-"""Run the install commands from the guides with local assets in place of gh downloads."""
-import shlex
+"""Run the install commands from the guides with local assets in place of public downloads."""
+import re
 import subprocess
 import sys
 import tempfile
@@ -27,11 +27,14 @@ def check(tag):
     for lang, (setup, verify) in CHECKS.items():
         guide = (ROOT / "sdks" / lang / "README.md").read_text()
         snippet = guide.split("```sh\n", 1)[1].split("```", 1)[0]
-        download, install = snippet.split("gh release download ", 1)[1].split("\n", 1)
+        downloads = re.findall(r'^curl -fsSLO "\$base/([^"/]+)"$', snippet, re.M)
+        if not downloads:
+            raise ValueError(f"No release downloads for {lang}")
+        install = snippet.rsplit('curl -fsSLO ', 1)[1].split("\n", 1)[1]
         print(f"Checking {lang}", flush=True)
         with tempfile.TemporaryDirectory() as tmp:
-            for pattern in download.split(" -p ")[1:]:
-                name, = shlex.split(pattern.replace("$v", v))
+            for pattern in downloads:
+                name = pattern.replace("$v", v)
                 (Path(tmp) / name).write_bytes((assets / name).read_bytes())
             subprocess.run(["bash", "-euc", f"v={v}\n{setup}\n{install}\n{verify}"], cwd=tmp, check=True)
 
