@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  />
+  <title>Uniscript · Sender lab</title
+  ><link rel="stylesheet" href="/style.css" />
+  <header>
+    <div class="brand"><b>U</b> Uniscript <span>/</span> Sender lab</div>
+    <div class="actions">
+      <small id="sdk"></small><a id="connect" href="/start">Connect via OAuth</a
+      ><button id="all">Run all checks</button>
+    </div>
+  </header>
+  <main>
+    <aside>
+      <nav>
+        <button>API</button><button>Flows</button><button>Events</button>
+      </nav>
+      <input
+        id="filter"
+        type="search"
+        aria-label="Search"
+        placeholder="Search operations"
+      />
+      <div id="list"></div>
+    </aside>
+    <section>
+      <div id="notice" role="status" hidden></div>
+      <div class="eyebrow" id="group"></div>
+      <h1 id="title"></h1>
+      <div id="route"></div>
+      <div class="toolbar">
+        <span id="scope"></span
+        ><select aria-label="Credentials" id="account">
+          <option value="">Suggested credentials</option>
+          <option value="direct">Direct</option>
+          <option value="installation">Installation</option>
+          <option value="limited">No scopes</option>
+          <option value="uniemr">UniEMR</option>
+        </select>
+      </div>
+      <div class="panels">
+        <article>
+          <div class="bar">
+            <strong id="label">Request</strong><button id="reset">Reset</button
+            ><button id="run">Send request</button>
+          </div>
+          <textarea
+            spellcheck="false"
+            id="input"
+            aria-label="Request JSON"
+          ></textarea>
+          <div id="steps"></div>
+        </article>
+        <article>
+          <div class="bar">
+            <strong>Response</strong><small id="status" role="status"></small>
+          </div>
+          <pre id="output"></pre>
+        </article>
+      </div>
+      <footer>
+        Loopback only · Use synthetic data. Every run starts a fresh fixture.
+        Prices and pharmacy options are illustrative.
+      </footer>
+    </section>
+  </main>
+  <script src="/app.js"></script>
+</html>
