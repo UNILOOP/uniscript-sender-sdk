@@ -1,0 +1,7 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")"
+dotnet build app -c Release
+dotnet run --project tests -c Release
+dotnet run --project examples -c Release
+dotnet pack src -c Release -o artifacts

@@ -1,0 +1,5 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")/../../.."
+dotnet build sdks/dotnet/app -c Release --nologo
+exec python3 -m playground --sdk dotnet "$@"
