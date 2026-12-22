@@ -1,0 +1,5 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")"
+test -e target/tools/Driver.class || ./build >&2
+exec "${JAVA_HOME:+$JAVA_HOME/bin/}java" -cp target/tools:target/uniscript-sender-0.1.0.jar:target/gson.jar Driver

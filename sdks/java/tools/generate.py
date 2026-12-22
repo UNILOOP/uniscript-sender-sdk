@@ -1,0 +1,125 @@
+"""Refresh named Java resources and the runnable operation cookbook from the contract."""
+from pathlib import Path
+import json
+import re
+
+SDK=Path(__file__).resolve().parents[1]
+ROOT=SDK.parents[1]
+main=SDK/'src/main/java/com/uniloop/uniscript'
+def read(file): return json.loads((ROOT/file).read_text())
+ops=read('contract/operations.json')
+titles=read('contract/titles.json')
+cases=read('conformance/cases.json')
+
+resources={
+    'oauth':('oauth','revoke exchange'),
+    'sender-registrations':('registrations','create'),
+    'auth':('auth','test'),
+    'controlled-substance':('attestations','check'),
+    'drugs':('drugs','alternatives availability search'),
+    'erx':('erx','submitInbound retrieveMessage createMessage capabilities routingProfile retrieveTransaction'),
+    'fulfillment-requests':('fulfillmentRequests','acceptQuote cancel downloadEvidence list preview reroute retrieve create updateEvidence'),
+    'integrations':('integrations','configureUniemrWebhook'),
+    'order-drafts':('drafts','list retrieve'),
+    'order-selection':('selection','getDose resolveDose fulfillmentOptions searchDrugs listOfferings getOfferingResolution resolveOffering getSettings updateSettings locationCatalog listLocations'),
+    'orders':('orders','listAmendments amend removeAttachment expireAttachment replaceAttachment addAttachment cancel expireDocument listDocuments addDocument fulfillment eligibility list updateSchedule reroute listReroutes retrieve create'),
+    'pharmacies':('pharmacies','capabilities list retrieve'),
+    'sender':('catalog','search'),
+    'webhook-deliveries':('deliveries','replay'),
+    'webhook-endpoints':('webhookEndpoints','deliveries delete disable enable health list rotateSecret retrieve create subscribe test update'),
+    'webhook-events':('webhookEvents','list')
+}
+def literal(o):
+    if isinstance(o,dict):
+        if len(o)>10:
+            return "Map.ofEntries("+", ".join("Map.entry("+literal(k)+", "+literal(v)+")" for k,v in o.items())+")"
+        return "Map.of("+", ".join(literal(k)+", "+literal(v) for k,v in o.items())+")"
+    if isinstance(o,list):return "List.of("+", ".join(map(literal,o))+")"
+    return json.dumps(o)
+def camel(name):return re.sub(r'_(.)',lambda m:m[1].upper(),name)
+def comma(items):return ', '.join(items)
+methods=[]
+dispatch=[]
+examples=[]
+invoke=[]
+for prefix,(resource,verbs) in resources.items():
+    keys=sorted(k for k in ops if k.removeprefix('v1.').split('.')[0]==prefix)
+    cls=resource[0].upper()+resource[1:]
+    methods.append(f"""
+    private final {cls} {resource} = new {cls}();
+    public final {cls} {resource}() {{ return {resource}; }}
+
+    public final class {cls} {{
+        private {cls}() {{}}""")
+    for key,verb in zip(keys,verbs.split(),strict=True):
+        meta=ops[key]
+        sample=cases[key]
+        ids=re.findall(r'{(\w+)}',meta['path'])
+        path=re.sub(r'{(\w+)}',lambda m:'" + Signing.segment('+camel(m[1])+') + "',meta['path'])
+        path=('"'+path+'"').removesuffix(' + ""')
+        kind=meta['access'] if meta['access'] in ('public','app') else 'signed'
+        params=['String '+camel(i) for i in ids]
+        methods.append(f"""
+        /** {titles[key]}. */
+        public Response {verb}({comma(params+['Params params'])}) {{
+            return send("{meta['method']}", {path}, "{kind}", params);
+        }}""")
+        if meta['idempotency']!='required' and not sample.get('body') and not sample['query']:
+            methods.append(f"""        public Response {verb}({comma(params)}) {{
+            return {verb}({comma([camel(i) for i in ids]+['Params.empty()'])});
+        }}""")
+        call=f'{resource}().{verb}'
+        arguments=[f'path.get("{i}")' for i in ids]+['params']
+        dispatch.append(f'            case "{key}" -> {call}({comma(arguments)});')
+        args=[literal(sample['path'][i]) for i in ids]
+        p="Params.empty()"
+        if sample['query']:p+='\n                .query('+literal(sample['query'])+')'
+        if 'body' in sample:p+='\n                .body('+literal(sample['body'])+')'
+        if sample['headers']:p+='\n                .idempotencyKey('+literal(sample["headers"]["Idempotency-Key"])+')'
+        if p!="Params.empty()":args.append(p)
+        client={'public':'publicClient','app':'application'}.get(kind,'client')
+        suffix=' Use an active installation.' if meta['access']=='installation' else ''
+        method=resource+verb[0].upper()+verb[1:]
+        examples.append(f"""
+    public static Response {method}(SenderClient {client}) {{
+        // @uniscript {key} | {titles[key]}.{suffix}
+        Response result = {client}.{call}({comma(args)});
+        // @uniscript end
+        return result;
+    }}""")
+        invoke.append(f'            case "{key}" -> {method}(client);')
+    methods.append('    }')
+assert len(dispatch)==len(ops)
+(main/'Resources.java').write_text('''package com.uniloop.uniscript;
+
+import java.util.Map;
+
+/** Generated by tools/generate.py from the sender contract. */
+public abstract class Resources {
+    Resources() {}
+    abstract Response send(String method, String path, String access, Params params);
+'''+'\n'.join(methods)+'''
+
+    /** Generic dispatch for operation-driven integrations. Calls the same public resource methods. */
+    public final Response request(String operation, Map<String,String> path, Params params) {
+        return switch (operation) {
+'''+'\n'.join(dispatch)+'''
+            default -> throw new IllegalArgumentException("Unsupported sender operation");
+        };
+    }
+}
+''')
+(SDK/'examples/Operations.java').write_text('''import com.uniloop.uniscript.*;
+import java.util.*;
+
+/** Synthetic examples generated from the shared cases. Supply sandbox data in real applications. */
+public final class Operations {
+'''+'\n'.join(examples)+'''
+    public static Response run(String id, SenderClient client) {
+        return switch (id) {
+'''+'\n'.join(invoke)+'''
+            default -> throw new IllegalArgumentException("Unknown example");
+        };
+    }
+}
+''')

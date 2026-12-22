@@ -1,0 +1,18 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")"
+mkdir -p target
+bin=${JAVA_HOME:+$JAVA_HOME/bin/}
+if [ -n "${GSON_JAR:-}" ]; then
+  cp "$GSON_JAR" target/gson.jar
+elif [ ! -f target/gson.jar ]; then
+  curl -fLsS https://repo.maven.apache.org/maven2/com/google/code/gson/gson/2.13.2/gson-2.13.2.jar -o target/gson.jar
+fi
+printf '%s\n' 'dd0ce1b55a3ed2080cb70f9c655850cda86c206862310009dcb5e5c95265a5e0  target/gson.jar' | sha256sum -c - >/dev/null
+classes=$(mktemp -d target/classes.XXXXXX)
+trap 'rm -rf "$classes"' EXIT
+"${bin}javac" --release 17 -encoding UTF-8 -d "$classes" -cp target/gson.jar src/main/java/com/uniloop/uniscript/*.java
+"${bin}jar" --create --file target/uniscript-sender-0.1.0.jar -C "$classes" .
+cp=target/uniscript-sender-0.1.0.jar:target/gson.jar
+"${bin}javac" --release 17 -encoding UTF-8 -d target/tools -cp "$cp" app/*.java examples/*.java src/test/java/com/uniloop/uniscript/*.java
+"${bin}java" -ea -cp "$cp":target/tools com.uniloop.uniscript.SdkTest

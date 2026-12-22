@@ -1,0 +1,5 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")/../../.."
+sdks/java/build
+exec python3 -m playground --sdk java --port "${PORT:-0}"
