@@ -1,0 +1,817 @@
+{
+  "oauth.revoke": {
+    "access": "app",
+    "handler": "OAuthRevocationController",
+    "idempotency": "unspecified",
+    "method": "POST",
+    "path": "/api/oauth/revoke",
+    "scope": null,
+    "statuses": [
+      200
+    ]
+  },
+  "oauth.token": {
+    "access": "app",
+    "handler": "OAuthTokenController",
+    "idempotency": "unspecified",
+    "method": "POST",
+    "path": "/api/oauth/token",
+    "scope": null,
+    "statuses": [
+      200
+    ]
+  },
+  "sender-registrations.store": {
+    "access": "public",
+    "handler": "SenderRegistrationController@store",
+    "idempotency": "unspecified",
+    "method": "POST",
+    "path": "/api/sender-registrations",
+    "scope": null,
+    "statuses": [
+      201
+    ]
+  },
+  "v1.auth.test": {
+    "access": "signed",
+    "handler": "ApiV1AuthTestController@store",
+    "idempotency": "unspecified",
+    "method": "POST",
+    "path": "/api/v1/auth/test",
+    "scope": "auth:test",
+    "statuses": [
+      200
+    ]
+  },
+  "v1.controlled-substance.attestation-gate.store": {
+    "access": "signed",
+    "handler": "ControlledSubstanceAttestationGateController@store",
+    "idempotency": "unspecified",
+    "method": "POST",
+    "path": "/api/v1/controlled-substance/attestation-gate",
+    "scope": "",
+    "statuses": [
+      200
+    ]
+  },
+  "v1.drugs.alternatives.index": {
+    "access": "signed",
+    "handler": "DrugAlternativesController@index",
+    "idempotency": "unspecified",
+    "method": "GET",
+    "path": "/api/v1/drugs/{drug}/alternatives",
+    "scope": "pharmacies:read",
+    "statuses": [
+      200
+    ]
+  },
+  "v1.drugs.availability.index": {
+    "access": "signed",
+    "handler": "DrugAvailabilityController@index",
+    "idempotency": "unspecified",
+    "method": "GET",
+    "path": "/api/v1/drugs/{drug_uuid}/availability",
+    "scope": "pharmacies:read",
+    "statuses": [
+      200
+    ]
+  },
+  "v1.drugs.search": {
+    "access": "signed",
+    "handler": "DrugSearchController@index",
+    "idempotency": "unspecified",
+    "method": "GET",
+    "path": "/api/v1/drugs/search",
+    "scope": "pharmacies:read",
+    "statuses": [
+      200
+    ]
+  },
+  "v1.erx.inbound.store": {
+    "access": "signed",
+    "handler": "InboundErxAcceptanceController@store",
+    "idempotency": "unspecified",
+    "method": "POST",
+    "path": "/api/v1/erx/inbound",
+    "scope": "",
+    "statuses": [
+      202,
+      200
+    ]
+  },
+  "v1.erx.messages.show": {
+    "access": "signed",
+    "handler": "ErxMessageStatusController@show",
+    "idempotency": "unspecified",
+    "method": "GET",
+    "path": "/api/v1/erx/messages/{message_uuid}",
+    "scope": "erx.messages:view",
+    "statuses": [
+      200
+    ]
+  },
+  "v1.erx.messages.store": {
+    "access": "signed",
+    "handler": "ErxMessageIntakeController@store",
+    "idempotency": "unspecified",
+    "method": "POST",
+    "path": "/api/v1/erx/messages",
+    "scope": "erx.messages:create",
+    "statuses": [
+      202,
+      200
+    ]
+  },
+  "v1.erx.pharmacies.capabilities.show": {
+    "access": "signed",
+    "handler": "ErxPharmacyCapabilityController@show",
+    "idempotency": "unspecified",
+    "method": "GET",
+    "path": "/api/v1/erx/pharmacies/{identifier}/capabilities",
+    "scope": "pharmacies:read",
+    "statuses": [
+      200
+    ]
+  },
+  "v1.erx.pharmacies.routing-profile.show": {
+    "access": "signed",
+    "handler": "PharmacyLookupController@routingProfile",
+    "idempotency": "unspecified",
+    "method": "GET",
+    "path": "/api/v1/erx/pharmacies/{identifier}/routing-profile",
+    "scope": "pharmacies:read",
+    "statuses": [
+      200
+    ]
+  },
+  "v1.erx.transactions.show": {
+    "access": "signed",
+    "handler": "ErxTransactionStatusController@show",
+    "idempotency": "unspecified",
+    "method": "GET",
+    "path": "/api/v1/erx/transactions/{transaction_uuid}",
+    "scope": "erx.transactions:view",
+    "statuses": [
+      200
+    ]
+  },
+  "v1.fulfillment-requests.accept-quote": {
+    "access": "signed",
+    "handler": "OrderFulfillmentRequestController@acceptQuote",
+    "idempotency": "unspecified",
+    "method": "POST",
+    "path": "/api/v1/fulfillment-requests/{fulfillment}/accept-quote",
+    "scope": "orders:create",
+    "statuses": [
+      200
+    ]
+  },
+  "v1.fulfillment-requests.cancel": {
+    "access": "signed",
+    "handler": "OrderFulfillmentRequestController@cancel",
+    "idempotency": "unspecified",
+    "method": "POST",
+    "path": "/api/v1/fulfillment-requests/{fulfillment}/cancel",
+    "scope": "orders:cancel",
+    "statuses": [
+      200
+    ]
+  },
+  "v1.fulfillment-requests.evidence": {
+    "access": "signed",
+    "handler": "OrderFulfillmentRequestController@evidence",
+    "idempotency": "unspecified",
+    "method": "GET",
+    "path": "/api/v1/fulfillment-requests/{fulfillment}/evidence/{attachment}",
+    "scope": "orders:fulfillment-evidence.read",
+    "statuses": [
+      200
+    ]
+  },
+  "v1.fulfillment-requests.index": {
+    "access": "signed",
+    "handler": "OrderFulfillmentRequestController@index",
+    "idempotency": "unspecified",
+    "method": "GET",
+    "path": "/api/v1/fulfillment-requests",
+    "scope": "orders:read",
+    "statuses": [
+      200
+    ]
+  },
+  "v1.fulfillment-requests.preview": {
+    "access": "signed",
+    "handler": "OrderFulfillmentRequestController@preview",
+    "idempotency": "unspecified",
+    "method": "POST",
+    "path": "/api/v1/fulfillment-requests/preview",
+    "scope": "orders:create",
+    "statuses": [
+      200
+    ]
+  },
+  "v1.fulfillment-requests.reroute": {
+    "access": "signed",
+    "handler": "OrderFulfillmentRequestController@reroute",
+    "idempotency": "unspecified",
+    "method": "POST",
+    "path": "/api/v1/fulfillment-requests/{fulfillment}/reroute",
+    "scope": "orders:reroute",
+    "statuses": [
+      200
+    ]
+  },
+  "v1.fulfillment-requests.show": {
+    "access": "signed",
+    "handler": "OrderFulfillmentRequestController@show",
+    "idempotency": "unspecified",
+    "method": "GET",
+    "path": "/api/v1/fulfillment-requests/{fulfillment}",
+    "scope": "orders:read",
+    "statuses": [
+      200
+    ]
+  },
+  "v1.fulfillment-requests.store": {
+    "access": "signed",
+    "handler": "OrderFulfillmentRequestController@store",
+    "idempotency": "required",
+    "method": "POST",
+    "path": "/api/v1/fulfillment-requests",
+    "scope": "orders:create",
+    "statuses": [
+      201,
+      200
+    ]
+  },
+  "v1.fulfillment-requests.update-evidence": {
+    "access": "signed",
+    "handler": "OrderFulfillmentRequestController@updateEvidence",
+    "idempotency": "unspecified",
+    "method": "POST",
+    "path": "/api/v1/fulfillment-requests/{fulfillment}/evidence",
+    "scope": "orders:create",
+    "statuses": [
+      200
+    ]
+  },
+  "v1.integrations.uniemr.webhook.update": {
+    "access": "uniemr",
+    "handler": "UniemrWebhookController@update",
+    "idempotency": "unspecified",
+    "method": "PUT",
+    "path": "/api/v1/integrations/uniemr/webhook",
+    "scope": "webhooks:manage",
+    "statuses": [
+      201,
+      200
+    ]
+  },
+  "v1.order-drafts.index": {
+    "access": "signed",
+    "handler": "OrderDraftStatusController@index",
+    "idempotency": "unspecified",
+    "method": "GET",
+    "path": "/api/v1/order-drafts",
+    "scope": "orders:read",
+    "statuses": [
+      200
+    ]
+  },
+  "v1.order-drafts.show": {
+    "access": "signed",
+    "handler": "OrderDraftStatusController@show",
+    "idempotency": "unspecified",
+    "method": "GET",
+    "path": "/api/v1/order-drafts/{draft}",
+    "scope": "orders:read",
+    "statuses": [
+      200
+    ]
+  },
+  "v1.order-selection.dose-resolution.show.get": {
+    "access": "signed",
+    "handler": "OrderSelectionDoseResolutionController@show",
+    "idempotency": "unspecified",
+    "method": "GET",
+    "path": "/api/v1/order-selection/dose-resolution",
+    "scope": "pharmacies:read",
+    "statuses": [
+      200
+    ]
+  },
+  "v1.order-selection.dose-resolution.show.post": {
+    "access": "signed",
+    "handler": "OrderSelectionDoseResolutionController@show",
+    "idempotency": "unspecified",
+    "method": "POST",
+    "path": "/api/v1/order-selection/dose-resolution",
+    "scope": "pharmacies:read",
+    "statuses": [
+      200
+    ]
+  },
+  "v1.order-selection.drugs.fulfillment-options.index": {
+    "access": "signed",
+    "handler": "OrderSelectionFulfillmentOptionController@index",
+    "idempotency": "unspecified",
+    "method": "GET",
+    "path": "/api/v1/order-selection/drugs/{type}/{uuid}/fulfillment-options",
+    "scope": "pharmacies:read",
+    "statuses": [
+      200
+    ]
+  },
+  "v1.order-selection.drugs.search": {
+    "access": "signed",
+    "handler": "OrderSelectionDrugSearchController@index",
+    "idempotency": "unspecified",
+    "method": "GET",
+    "path": "/api/v1/order-selection/drugs/search",
+    "scope": "pharmacies:read",
+    "statuses": [
+      200
+    ]
+  },
+  "v1.order-selection.offering-catalogs.index": {
+    "access": "signed",
+    "handler": "OrderSelectionOfferingCatalogController@index",
+    "idempotency": "unspecified",
+    "method": "GET",
+    "path": "/api/v1/order-selection/offering-catalogs",
+    "scope": "pharmacies:read",
+    "statuses": [
+      200
+    ]
+  },
+  "v1.order-selection.offering-entries.resolution.show.get": {
+    "access": "signed",
+    "handler": "OrderSelectionOfferingCatalogController@resolution",
+    "idempotency": "unspecified",
+    "method": "GET",
+    "path": "/api/v1/order-selection/offering-entries/{entry}/resolution",
+    "scope": "pharmacies:read",
+    "statuses": [
+      200
+    ]
+  },
+  "v1.order-selection.offering-entries.resolution.show.post": {
+    "access": "signed",
+    "handler": "OrderSelectionOfferingCatalogController@resolution",
+    "idempotency": "unspecified",
+    "method": "POST",
+    "path": "/api/v1/order-selection/offering-entries/{entry}/resolution",
+    "scope": "pharmacies:read",
+    "statuses": [
+      200
+    ]
+  },
+  "v1.order-selection.offering-resolution-settings.show": {
+    "access": "signed",
+    "handler": "SenderOfferingResolutionSettingController@show",
+    "idempotency": "unspecified",
+    "method": "GET",
+    "path": "/api/v1/order-selection/offering-resolution-settings",
+    "scope": "pharmacies:read",
+    "statuses": [
+      200
+    ]
+  },
+  "v1.order-selection.offering-resolution-settings.update": {
+    "access": "signed",
+    "handler": "SenderOfferingResolutionSettingController@update",
+    "idempotency": "unspecified",
+    "method": "PUT",
+    "path": "/api/v1/order-selection/offering-resolution-settings",
+    "scope": "orders:create",
+    "statuses": [
+      200
+    ]
+  },
+  "v1.order-selection.pharmacy-locations.catalog.index": {
+    "access": "signed",
+    "handler": "OrderSelectionLocationCatalogController@index",
+    "idempotency": "unspecified",
+    "method": "GET",
+    "path": "/api/v1/order-selection/pharmacy-locations/{location}/catalog",
+    "scope": "pharmacies:read",
+    "statuses": [
+      200
+    ]
+  },
+  "v1.order-selection.pharmacy-locations.index": {
+    "access": "signed",
+    "handler": "OrderSelectionPharmacyLocationController@index",
+    "idempotency": "unspecified",
+    "method": "GET",
+    "path": "/api/v1/order-selection/pharmacy-locations",
+    "scope": "pharmacies:read",
+    "statuses": [
+      200
+    ]
+  },
+  "v1.orders.amendments.index": {
+    "access": "signed",
+    "handler": "OrderAmendmentController@index",
+    "idempotency": "unspecified",
+    "method": "GET",
+    "path": "/api/v1/orders/{order}/amendments",
+    "scope": "orders:amendments.manage",
+    "statuses": [
+      200
+    ]
+  },
+  "v1.orders.amendments.store": {
+    "access": "signed",
+    "handler": "OrderAmendmentController@store",
+    "idempotency": "unspecified",
+    "method": "POST",
+    "path": "/api/v1/orders/{order}/amendments",
+    "scope": "orders:amendments.manage",
+    "statuses": [
+      201,
+      200
+    ]
+  },
+  "v1.orders.attachments.destroy": {
+    "access": "signed",
+    "handler": "OrderAttachmentLifecycleController@destroy",
+    "idempotency": "unspecified",
+    "method": "DELETE",
+    "path": "/api/v1/orders/{order}/attachments/{attachment}",
+    "scope": "orders:attachments.manage",
+    "statuses": [
+      200
+    ]
+  },
+  "v1.orders.attachments.expire-access": {
+    "access": "signed",
+    "handler": "OrderAttachmentLifecycleController@expireAccess",
+    "idempotency": "unspecified",
+    "method": "POST",
+    "path": "/api/v1/orders/{order}/attachments/{attachment}/expire-access",
+    "scope": "orders:attachments.manage",
+    "statuses": [
+      200
+    ]
+  },
+  "v1.orders.attachments.replace": {
+    "access": "signed",
+    "handler": "OrderAttachmentLifecycleController@replace",
+    "idempotency": "unspecified",
+    "method": "POST",
+    "path": "/api/v1/orders/{order}/attachments/{attachment}/replace",
+    "scope": "orders:attachments.manage",
+    "statuses": [
+      201,
+      200
+    ]
+  },
+  "v1.orders.attachments.store": {
+    "access": "signed",
+    "handler": "OrderAttachmentLifecycleController@store",
+    "idempotency": "unspecified",
+    "method": "POST",
+    "path": "/api/v1/orders/{order}/attachments",
+    "scope": "orders:attachments.manage",
+    "statuses": [
+      201,
+      200
+    ]
+  },
+  "v1.orders.cancel": {
+    "access": "signed",
+    "handler": "OrderCancellationController@store",
+    "idempotency": "unspecified",
+    "method": "POST",
+    "path": "/api/v1/orders/{order}/cancel",
+    "scope": "orders:cancel",
+    "statuses": [
+      201,
+      200
+    ]
+  },
+  "v1.orders.document-references.expire": {
+    "access": "signed",
+    "handler": "OrderDocumentReferenceLifecycleController@expire",
+    "idempotency": "unspecified",
+    "method": "POST",
+    "path": "/api/v1/orders/{order}/document-references/{documentReference}/expire",
+    "scope": "orders:document_references.manage",
+    "statuses": [
+      200
+    ]
+  },
+  "v1.orders.document-references.index": {
+    "access": "signed",
+    "handler": "OrderDocumentReferenceLifecycleController@index",
+    "idempotency": "unspecified",
+    "method": "GET",
+    "path": "/api/v1/orders/{order}/document-references",
+    "scope": "orders:document_references.manage",
+    "statuses": [
+      200
+    ]
+  },
+  "v1.orders.document-references.store": {
+    "access": "signed",
+    "handler": "OrderDocumentReferenceLifecycleController@store",
+    "idempotency": "unspecified",
+    "method": "POST",
+    "path": "/api/v1/orders/{order}/document-references",
+    "scope": "orders:document_references.manage",
+    "statuses": [
+      201,
+      200
+    ]
+  },
+  "v1.orders.fulfillment": {
+    "access": "signed",
+    "handler": "OrderFulfillmentController",
+    "idempotency": "unspecified",
+    "method": "GET",
+    "path": "/api/v1/orders/{order}/fulfillment",
+    "scope": "orders:read",
+    "statuses": [
+      200
+    ]
+  },
+  "v1.orders.fulfillment-eligibility": {
+    "access": "signed",
+    "handler": "OrderFulfillmentRequestController@eligibility",
+    "idempotency": "unspecified",
+    "method": "GET",
+    "path": "/api/v1/orders/{order}/fulfillment-eligibility",
+    "scope": "orders:read",
+    "statuses": [
+      200
+    ]
+  },
+  "v1.orders.index": {
+    "access": "signed",
+    "handler": "OrderController@index",
+    "idempotency": "unspecified",
+    "method": "GET",
+    "path": "/api/v1/orders",
+    "scope": "orders:read",
+    "statuses": [
+      200
+    ]
+  },
+  "v1.orders.prescription-schedule.update": {
+    "access": "signed",
+    "handler": "PrescriptionCycleScheduleController",
+    "idempotency": "unspecified",
+    "method": "PATCH",
+    "path": "/api/v1/orders/{order}/prescription-schedule",
+    "scope": "orders:create",
+    "statuses": [
+      200
+    ]
+  },
+  "v1.orders.reroute": {
+    "access": "signed",
+    "handler": "OrderRerouteController@store",
+    "idempotency": "unspecified",
+    "method": "POST",
+    "path": "/api/v1/orders/{order}/reroute",
+    "scope": "orders:reroute",
+    "statuses": [
+      201,
+      202
+    ]
+  },
+  "v1.orders.reroutes.index": {
+    "access": "signed",
+    "handler": "OrderRerouteController@index",
+    "idempotency": "unspecified",
+    "method": "GET",
+    "path": "/api/v1/orders/{order}/reroutes",
+    "scope": "orders:reroute",
+    "statuses": [
+      200
+    ]
+  },
+  "v1.orders.show": {
+    "access": "signed",
+    "handler": "OrderController@show",
+    "idempotency": "unspecified",
+    "method": "GET",
+    "path": "/api/v1/orders/{order}",
+    "scope": "orders:read",
+    "statuses": [
+      200
+    ]
+  },
+  "v1.orders.store": {
+    "access": "signed",
+    "handler": "OrderIntakeController@store",
+    "idempotency": "optional",
+    "method": "POST",
+    "path": "/api/v1/orders",
+    "scope": "orders:create",
+    "statuses": [
+      202,
+      200
+    ]
+  },
+  "v1.pharmacies.capabilities.index": {
+    "access": "signed",
+    "handler": "PharmacyLookupController@capabilities",
+    "idempotency": "unspecified",
+    "method": "GET",
+    "path": "/api/v1/pharmacies/{identifier}/capabilities",
+    "scope": "pharmacies:read",
+    "statuses": [
+      200
+    ]
+  },
+  "v1.pharmacies.index": {
+    "access": "signed",
+    "handler": "PharmacyLookupController@index",
+    "idempotency": "unspecified",
+    "method": "GET",
+    "path": "/api/v1/pharmacies",
+    "scope": "pharmacies:read",
+    "statuses": [
+      200
+    ]
+  },
+  "v1.pharmacies.show": {
+    "access": "signed",
+    "handler": "PharmacyLookupController@show",
+    "idempotency": "unspecified",
+    "method": "GET",
+    "path": "/api/v1/pharmacies/{identifier}",
+    "scope": "pharmacies:read",
+    "statuses": [
+      200
+    ]
+  },
+  "v1.sender.pharmacy-catalog.search": {
+    "access": "signed",
+    "handler": "SenderPharmacyCatalogSearchController@index",
+    "idempotency": "unspecified",
+    "method": "GET",
+    "path": "/api/v1/sender/pharmacy-catalog/search",
+    "scope": "pharmacies:read",
+    "statuses": [
+      200
+    ]
+  },
+  "v1.webhook-deliveries.replay": {
+    "access": "installation",
+    "handler": "InstallationWebhookController@replay",
+    "idempotency": "unspecified",
+    "method": "POST",
+    "path": "/api/v1/webhook-deliveries/{delivery}/replay",
+    "scope": "webhooks:manage",
+    "statuses": [
+      202
+    ]
+  },
+  "v1.webhook-endpoints.deliveries": {
+    "access": "installation",
+    "handler": "InstallationWebhookController@deliveries",
+    "idempotency": "unspecified",
+    "method": "GET",
+    "path": "/api/v1/webhook-endpoints/{endpoint}/deliveries",
+    "scope": "webhooks:manage",
+    "statuses": [
+      200
+    ]
+  },
+  "v1.webhook-endpoints.destroy": {
+    "access": "installation",
+    "handler": "InstallationWebhookController@destroy",
+    "idempotency": "unspecified",
+    "method": "DELETE",
+    "path": "/api/v1/webhook-endpoints/{endpoint}",
+    "scope": "webhooks:manage",
+    "statuses": [
+      200
+    ]
+  },
+  "v1.webhook-endpoints.disable": {
+    "access": "installation",
+    "handler": "InstallationWebhookController@mutate",
+    "idempotency": "unspecified",
+    "method": "POST",
+    "path": "/api/v1/webhook-endpoints/{endpoint}/disable",
+    "scope": "webhooks:manage",
+    "statuses": [
+      200
+    ]
+  },
+  "v1.webhook-endpoints.enable": {
+    "access": "installation",
+    "handler": "InstallationWebhookController@mutate",
+    "idempotency": "unspecified",
+    "method": "POST",
+    "path": "/api/v1/webhook-endpoints/{endpoint}/enable",
+    "scope": "webhooks:manage",
+    "statuses": [
+      200
+    ]
+  },
+  "v1.webhook-endpoints.health": {
+    "access": "installation",
+    "handler": "InstallationWebhookController@show",
+    "idempotency": "unspecified",
+    "method": "GET",
+    "path": "/api/v1/webhook-endpoints/{endpoint}/health",
+    "scope": "webhooks:manage",
+    "statuses": [
+      200
+    ]
+  },
+  "v1.webhook-endpoints.index": {
+    "access": "installation",
+    "handler": "InstallationWebhookController@index",
+    "idempotency": "unspecified",
+    "method": "GET",
+    "path": "/api/v1/webhook-endpoints",
+    "scope": "webhooks:manage",
+    "statuses": [
+      200
+    ]
+  },
+  "v1.webhook-endpoints.rotate-secret": {
+    "access": "installation",
+    "handler": "InstallationWebhookController@mutate",
+    "idempotency": "unspecified",
+    "method": "POST",
+    "path": "/api/v1/webhook-endpoints/{endpoint}/rotate-secret",
+    "scope": "webhooks:manage",
+    "statuses": [
+      200
+    ]
+  },
+  "v1.webhook-endpoints.show": {
+    "access": "installation",
+    "handler": "InstallationWebhookController@show",
+    "idempotency": "unspecified",
+    "method": "GET",
+    "path": "/api/v1/webhook-endpoints/{endpoint}",
+    "scope": "webhooks:manage",
+    "statuses": [
+      200
+    ]
+  },
+  "v1.webhook-endpoints.store": {
+    "access": "installation",
+    "handler": "InstallationWebhookController@store",
+    "idempotency": "unspecified",
+    "method": "POST",
+    "path": "/api/v1/webhook-endpoints",
+    "scope": "webhooks:manage",
+    "statuses": [
+      201,
+      200
+    ]
+  },
+  "v1.webhook-endpoints.subscriptions": {
+    "access": "installation",
+    "handler": "InstallationWebhookController@mutate",
+    "idempotency": "unspecified",
+    "method": "PUT",
+    "path": "/api/v1/webhook-endpoints/{endpoint}/subscriptions",
+    "scope": "webhooks:manage",
+    "statuses": [
+      200
+    ]
+  },
+  "v1.webhook-endpoints.test": {
+    "access": "installation",
+    "handler": "InstallationWebhookController@test",
+    "idempotency": "unspecified",
+    "method": "POST",
+    "path": "/api/v1/webhook-endpoints/{endpoint}/test",
+    "scope": "webhooks:manage",
+    "statuses": [
+      202
+    ]
+  },
+  "v1.webhook-endpoints.update": {
+    "access": "installation",
+    "handler": "InstallationWebhookController@mutate",
+    "idempotency": "unspecified",
+    "method": "PATCH",
+    "path": "/api/v1/webhook-endpoints/{endpoint}",
+    "scope": "webhooks:manage",
+    "statuses": [
+      200
+    ]
+  },
+  "v1.webhook-events.index": {
+    "access": "installation",
+    "handler": "InstallationWebhookController@events",
+    "idempotency": "unspecified",
+    "method": "GET",
+    "path": "/api/v1/webhook-events",
+    "scope": "webhooks:manage",
+    "statuses": [
+      200
+    ]
+  }
+}
