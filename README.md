@@ -43,6 +43,14 @@ Open [Sender lab](http://127.0.0.1:8731/) or [the HTTP reference](http://127.0.0
 
 `make conformance` runs the reference driver. Use `make conformance SDK=go` or `make app SDK=go PORT=0` with an installed native driver. Run a single operation with `python -m conformance.runner --sdk go --only v1.auth.test`. Use `--json` for machine-readable results. Reports contain case status, never credentials. `make verify SDK=go` also checks the contract, generates the Go reference and tests the sample app over HTTP. `make verify-all` compares seven prebuilt drivers in parallel with the reference, tests their apps and generates the combined docs. Use `make native-all` to build and run native tests first.
 
+## Test OAuth against a local Uniscript server
+
+Use a disposable Uniscript instance at `http://127.0.0.1:8000` with synthetic data. Register `http://localhost:8899/callback` on a sandbox application that allows standard medication mode, multiple installations, `auth:test` and `pharmacies:read`. Set `UNISCRIPT_CLIENT_ID` and `UNISCRIPT_CLIENT_SECRET` in the test environment. Build the drivers with `make native SDK=<language>`.
+
+Run `python3 -m conformance.local_oauth`, open [the callback app](http://localhost:8899/) and select a language. Sign in to Uniscript and choose a test organization. The harness holds a single pending PKCE request in memory. The selected native driver exchanges the code, signs two requests, revokes the installation and verifies that the old key returns HTTP 401. A denial ends the flow without exchanging a code.
+
+Run `python3 -m conformance.local_oauth --reuse` separately to check code reuse. This deliberately exchanges the same code twice and expects Uniscript to reject the second exchange and invalidate the first grant. Use a new disposable installation for each test. Both modes create local audit records. Stop the process when finished.
+
 ## Build local packages
 
 Run `make packages` with all seven toolchains installed. It runs the native suites, compares the drivers and tests the sample apps before writing the gem, wheel, Go source archive, JAR, npm tarball, Composer ZIP and NuGet package to `build/packages/`. The Java JAR needs Gson on the classpath. For Go, extract the archive into a module directory and use the local replacement described in the Go guide. The packages contain the SDK libraries. Run the sample apps from the repository checkout.
