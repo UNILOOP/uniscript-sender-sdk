@@ -121,6 +121,19 @@ class LocalTests(unittest.TestCase):
                 self.assertEqual(example(client).status, spec["operation"]["statuses"][0])
                 self.assertEqual(len(self.server.state.calls), 1)
 
+    def test_oauth_options(self):
+        app = Client(self.origin, client_id="fixture-app", client_secret="fixture-secret")
+        callback = "https://client.example.test/callback"
+        options = dict(installation_id=uid(2), organization_hint=uid(1), medication_mode="otc_only")
+        url = app.authorize(callback, ["auth:test"], **options).url
+        params = parse_qs(urlsplit(url).query)
+        for key, value in options.items():
+            self.assertEqual(params[key], [value])
+        with self.assertRaises(ValueError):
+            app.authorize(callback, [])
+        with self.assertRaises(ValueError):
+            app.authorize(callback, ["auth:test"], medication_mode="unknown")
+
     def test_oauth(self):
         app, pending, query = self.consent()
         with self.assertRaises(ConsentError):

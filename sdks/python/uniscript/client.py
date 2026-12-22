@@ -47,11 +47,15 @@ class Client(Resources):
                                read_retries=read_retries)
         super().__init__(self._http)
 
-    def authorize(self, redirect_uri: str, scopes: list[str], *, installation_uuid=None,
-                  medication_mode=None, ttl=300) -> Authorization:
+    def authorize(self, redirect_uri: str, scopes: list[str], *, installation_id=None,
+                  medication_mode=None, organization_hint=None, ttl=300) -> Authorization:
         """Save the result server-side, bound to the initiating browser session."""
         if not self._http.client_id or not redirect_uri or ttl <= 0:
             raise ValueError("Set client_id, redirect_uri and a positive lifetime")
+        if not " ".join(scopes).strip():
+            raise ValueError("Select at least one scope")
+        if medication_mode not in (None, "standard", "otc_only"):
+            raise ValueError("Invalid medication mode")
         verifier = secrets.token_urlsafe(48)
         challenge = base64.urlsafe_b64encode(hashlib.sha256(verifier.encode()).digest())
         state = secrets.token_urlsafe(32)
@@ -59,8 +63,10 @@ class Client(Resources):
                       environment=self._http.environment, redirect_uri=redirect_uri,
                       scope=" ".join(scopes), state=state, code_challenge_method="S256",
                       code_challenge=challenge.decode().rstrip("="))
-        if installation_uuid:
-            params["installation_uuid"] = installation_uuid
+        if installation_id:
+            params["installation_id"] = installation_id
+        if organization_hint:
+            params["organization_hint"] = organization_hint
         if medication_mode:
             params["medication_mode"] = medication_mode
         url = self._http.origin + "/oauth/authorize?" + urlencode(params)

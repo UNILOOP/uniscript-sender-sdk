@@ -36,6 +36,7 @@ Responses expose `status`, lowercase `headers`, full `body`, `data` and `meta`. 
 ```python
 app = Client(os.environ["UNISCRIPT_ORIGIN"], client_id=os.environ["UNISCRIPT_CLIENT_ID"],
              client_secret=os.environ["UNISCRIPT_CLIENT_SECRET"])
+# Optional keyword arguments include installation_id, organization_hint and medication_mode.
 pending = app.authorize("https://client.example.test/callback", ["auth:test"])
 # Store pending server-side and redirect the browser to pending.url.
 # In the callback, atomically remove pending from that user's session.
