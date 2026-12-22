@@ -95,7 +95,12 @@ module Workflows
     client.erx.pharmacy_capabilities(pharmacy_id)
     client.erx.pharmacy_routing_profile(pharmacy_id)
     accepted = client.erx.create_message(body: { script_version: "2017071", transaction_type: "new_rx",
-                                                 message_correlation_id: "demo-001" })
+                                                 message_correlation_id: "demo-001",
+                                                 canonical_order: {
+                                                   external_order_id: "demo-001", order_kind: "new",
+                                                   pharmacy: { identifier_type: "ncpdp", identifier_value: "1234567" },
+                                                   medication_lines: [{ line_number: 1, concept_present: true, quantity_present: true }]
+                                                 } })
     client.erx.retrieve_transaction(accepted.data.fetch("transaction_uuid"))
     # @uniscript end
   end

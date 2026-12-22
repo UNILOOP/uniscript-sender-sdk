@@ -13,6 +13,26 @@ string = {"type": "string"}
 uuid = dict(string, format="uuid")
 
 
+def sender_constraints(name, schema):
+    """Laravel's accepted and required_without rules are missing from the export."""
+    accepted = {
+        "v1.fulfillment-requests.accept-quote": ["confirmed"],
+        "v1.erx.inbound.store": ["no_phi_attestation", "no_licensed_content_attestation"],
+        "v1.controlled-substance.attestation-gate.store": [
+            "controlled_substance", "no_phi_attestation", "no_raw_epcs_signature_attestation",
+            "no_identity_factor_secret_attestation", "no_raw_pdmp_results_attestation",
+        ],
+    }
+    for field in accepted.get(name, []):
+        schema["properties"][field] = {"type": "boolean", "const": True}
+        if field not in schema["required"]:
+            schema["required"].append(field)
+    if name == "v1.fulfillment-requests.update-evidence":
+        schema["anyOf"] = [
+            {"required": ["remove_uuids"]}, {"required": ["evidence_attachments"]}
+        ]
+
+
 def obj(props, required=()):
     return {"type": "object", "properties": props, "required": list(required)}
 
@@ -478,6 +498,8 @@ for route in routes:
                 else ["source_order_uuid", "type", "items"]
             ):
                 schema["properties"].pop(field, None)
+        if schema:
+            sender_constraints(name, schema)
         # Laravel prohibited fields are emitted as ordinary properties by Scramble.
         if name.startswith("v1.orders."):
             excluded = set(

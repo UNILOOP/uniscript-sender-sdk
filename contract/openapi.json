@@ -1759,7 +1759,8 @@
                     "type": "string"
                   },
                   "controlled_substance": {
-                    "type": "string"
+                    "const": true,
+                    "type": "boolean"
                   },
                   "dea": {
                     "type": "string"
@@ -1961,16 +1962,20 @@
                     "type": "string"
                   },
                   "no_identity_factor_secret_attestation": {
-                    "type": "string"
+                    "const": true,
+                    "type": "boolean"
                   },
                   "no_phi_attestation": {
-                    "type": "string"
+                    "const": true,
+                    "type": "boolean"
                   },
                   "no_raw_epcs_signature_attestation": {
-                    "type": "string"
+                    "const": true,
+                    "type": "boolean"
                   },
                   "no_raw_pdmp_results_attestation": {
-                    "type": "string"
+                    "const": true,
+                    "type": "boolean"
                   },
                   "order_correlation_id": {
                     "maxLength": 120,
@@ -1994,7 +1999,12 @@
                   }
                 },
                 "required": [
-                  "order_correlation_id"
+                  "order_correlation_id",
+                  "controlled_substance",
+                  "no_phi_attestation",
+                  "no_raw_epcs_signature_attestation",
+                  "no_identity_factor_secret_attestation",
+                  "no_raw_pdmp_results_attestation"
                 ],
                 "title": "ControlledSubstanceOrderEnvelopeRequest",
                 "type": "object"
@@ -2974,10 +2984,12 @@
                     "type": "string"
                   },
                   "no_licensed_content_attestation": {
-                    "type": "string"
+                    "const": true,
+                    "type": "boolean"
                   },
                   "no_phi_attestation": {
-                    "type": "string"
+                    "const": true,
+                    "type": "boolean"
                   },
                   "patient": {
                     "type": "string"
@@ -3050,7 +3062,9 @@
                   "transaction_key",
                   "message_correlation_id",
                   "idempotency_key",
-                  "payload_reference_present"
+                  "payload_reference_present",
+                  "no_phi_attestation",
+                  "no_licensed_content_attestation"
                 ],
                 "title": "InboundErxEnvelopeRequest",
                 "type": "object"
@@ -4946,7 +4960,8 @@
                     "type": "boolean"
                   },
                   "confirmed": {
-                    "type": "string"
+                    "const": true,
+                    "type": "boolean"
                   },
                   "decision_note": {
                     "maxLength": 500,
@@ -5085,7 +5100,8 @@
                 },
                 "required": [
                   "expected_version",
-                  "quote_id"
+                  "quote_id",
+                  "confirmed"
                 ],
                 "title": "SaveFulfillmentRequest",
                 "type": "object"
@@ -5417,6 +5433,18 @@
           "content": {
             "application/json": {
               "schema": {
+                "anyOf": [
+                  {
+                    "required": [
+                      "remove_uuids"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "evidence_attachments"
+                    ]
+                  }
+                ],
                 "properties": {
                   "evidence_attachments": {
                     "items": {

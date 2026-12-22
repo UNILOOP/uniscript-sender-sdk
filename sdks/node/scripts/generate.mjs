@@ -15,7 +15,17 @@ function type(schema = {}, level = 0) {
   if (schema.$ref) return schema.$ref.split('/').at(-1);
   if ('const' in schema) return json(schema.const);
   if (schema.enum) return schema.enum.map(x => json(x)).join(' | ');
-  if (schema.oneOf || schema.anyOf) return (schema.oneOf ?? schema.anyOf).map(nested).join(' | ');
+  const variants = schema.oneOf ?? schema.anyOf;
+  if (variants) {
+    // Laravel emits required-only branches that inherit the enclosing fields.
+    if (schema.properties && variants.every(v => Object.keys(v).every(k => k === 'required'))) {
+      const { oneOf, anyOf, ...base } = schema;
+      return variants.map(v => type({
+        ...base, required: [...(base.required ?? []), ...(v.required ?? [])]
+      }, level)).join(' | ');
+    }
+    return variants.map(nested).join(' | ');
+  }
   if (schema.allOf) return schema.allOf.map(nested).join(' & ');
   if (Array.isArray(schema.type)) return schema.type.map(t => type({...schema,type:t},level)).join(' | ');
   switch (schema.type) {

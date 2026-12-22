@@ -23,7 +23,7 @@ public final class Operations {
     public static Response registrationsCreate(SenderClient publicClient) {
         // @uniscript sender-registrations.store | Register a sender organization.
         Response result = publicClient.registrations().create(Params.empty()
-                .body(Map.of("organization_name", "Fixture", "legal_name", "Fixture", "admin_name", "Demo Admin", "admin_email", "admin@example.test", "sender_type", "clinic", "legal_contact_name", "Demo Contact", "legal_contact_email", "legal@example.test")));
+                .body(Map.of("organization_name", "Fixture", "legal_name", "Fixture", "admin_name", "Demo Admin", "admin_email", "admin@example.test", "sender_type", "clinic", "legal_contact_name", "Demo Contact", "legal_contact_email", "legal@example.test", "npi", "1234567893")));
         // @uniscript end
         return result;
     }
@@ -38,7 +38,7 @@ public final class Operations {
     public static Response attestationsCheck(SenderClient client) {
         // @uniscript v1.controlled-substance.attestation-gate.store | Check controlled substance attestation.
         Response result = client.attestations().check(Params.empty()
-                .body(Map.of("order_correlation_id", "demo-001")));
+                .body(Map.of("order_correlation_id", "demo-001", "controlled_substance", true, "no_phi_attestation", true, "no_raw_epcs_signature_attestation", true, "no_identity_factor_secret_attestation", true, "no_raw_pdmp_results_attestation", true)));
         // @uniscript end
         return result;
     }
@@ -68,7 +68,7 @@ public final class Operations {
     public static Response erxSubmitInbound(SenderClient client) {
         // @uniscript v1.erx.inbound.store | Submit an inbound eRx envelope.
         Response result = client.erx().submitInbound(Params.empty()
-                .body(Map.of("version_label", "2017071", "transaction_key", "new_rx", "message_correlation_id", "demo-001", "idempotency_key", "demo-001", "payload_reference_present", true)));
+                .body(Map.of("version_label", "2017071", "transaction_key", "new_rx", "message_correlation_id", "demo-001", "idempotency_key", "demo-001", "payload_reference_present", true, "no_phi_attestation", true, "no_licensed_content_attestation", true)));
         // @uniscript end
         return result;
     }
@@ -83,7 +83,7 @@ public final class Operations {
     public static Response erxCreateMessage(SenderClient client) {
         // @uniscript v1.erx.messages.store | Submit an eRx message.
         Response result = client.erx().createMessage(Params.empty()
-                .body(Map.of("script_version", "2017071", "transaction_type", "new_rx", "message_correlation_id", "demo-001")));
+                .body(Map.of("script_version", "2017071", "transaction_type", "new_rx", "message_correlation_id", "demo-001", "payload_reference", "opaque_demo", "canonical_order", Map.of("external_order_id", "demo-001", "order_kind", "new", "pharmacy", Map.of("identifier_type", "ncpdp", "identifier_value", "1234567"), "medication_lines", List.of(Map.of("line_number", 1, "concept_present", true, "quantity_present", true))))));
         // @uniscript end
         return result;
     }
@@ -112,7 +112,7 @@ public final class Operations {
     public static Response fulfillmentRequestsAcceptQuote(SenderClient client) {
         // @uniscript v1.fulfillment-requests.accept-quote | Accept a fulfillment quote.
         Response result = client.fulfillmentRequests().acceptQuote("00000000-0000-4000-8000-000000000001", Params.empty()
-                .body(Map.of("expected_version", 1, "quote_id", "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa")));
+                .body(Map.of("expected_version", 1, "quote_id", "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "confirmed", true)));
         // @uniscript end
         return result;
     }
@@ -174,7 +174,7 @@ public final class Operations {
     public static Response fulfillmentRequestsUpdateEvidence(SenderClient client) {
         // @uniscript v1.fulfillment-requests.update-evidence | Update evidence.
         Response result = client.fulfillmentRequests().updateEvidence("00000000-0000-4000-8000-000000000001", Params.empty()
-                .body(Map.of("expected_version", 1)));
+                .body(Map.of("expected_version", 1, "remove_uuids", List.of("00000000-0000-4000-8000-000000000002"))));
         // @uniscript end
         return result;
     }

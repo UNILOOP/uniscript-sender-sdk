@@ -29,7 +29,8 @@
       "admin_email": "admin@example.test",
       "sender_type": "clinic",
       "legal_contact_name": "Demo Contact",
-      "legal_contact_email": "legal@example.test"
+      "legal_contact_email": "legal@example.test",
+      "npi": "1234567893"
     }
   },
   "v1.auth.test": {
@@ -42,7 +43,12 @@
     "query": {},
     "headers": {},
     "body": {
-      "order_correlation_id": "demo-001"
+      "order_correlation_id": "demo-001",
+      "controlled_substance": true,
+      "no_phi_attestation": true,
+      "no_raw_epcs_signature_attestation": true,
+      "no_identity_factor_secret_attestation": true,
+      "no_raw_pdmp_results_attestation": true
     }
   },
   "v1.drugs.alternatives.index": {
@@ -75,7 +81,9 @@
       "transaction_key": "new_rx",
       "message_correlation_id": "demo-001",
       "idempotency_key": "demo-001",
-      "payload_reference_present": true
+      "payload_reference_present": true,
+      "no_phi_attestation": true,
+      "no_licensed_content_attestation": true
     }
   },
   "v1.erx.messages.show": {
@@ -92,7 +100,23 @@
     "body": {
       "script_version": "2017071",
       "transaction_type": "new_rx",
-      "message_correlation_id": "demo-001"
+      "message_correlation_id": "demo-001",
+      "payload_reference": "opaque_demo",
+      "canonical_order": {
+        "external_order_id": "demo-001",
+        "order_kind": "new",
+        "pharmacy": {
+          "identifier_type": "ncpdp",
+          "identifier_value": "1234567"
+        },
+        "medication_lines": [
+          {
+            "line_number": 1,
+            "concept_present": true,
+            "quantity_present": true
+          }
+        ]
+      }
     }
   },
   "v1.erx.pharmacies.capabilities.show": {
@@ -124,7 +148,8 @@
     "headers": {},
     "body": {
       "expected_version": 1,
-      "quote_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      "quote_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "confirmed": true
     }
   },
   "v1.fulfillment-requests.cancel": {
@@ -210,7 +235,10 @@
     "query": {},
     "headers": {},
     "body": {
-      "expected_version": 1
+      "expected_version": 1,
+      "remove_uuids": [
+        "00000000-0000-4000-8000-000000000002"
+      ]
     }
   },
   "v1.integrations.uniemr.webhook.update": {

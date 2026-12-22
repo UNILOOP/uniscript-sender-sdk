@@ -40,6 +40,7 @@ func SenderRegistrationsCreate(ctx context.Context, client *uniscript.Client) (*
 			"sender_type":         "clinic",
 			"legal_contact_name":  "Demo Contact",
 			"legal_contact_email": "legal@example.test",
+			"npi":                 "1234567893",
 		},
 	})
 	// @uniscript end
@@ -55,7 +56,12 @@ func ControlledSubstancesCheckAttestation(ctx context.Context, client *uniscript
 	// @uniscript v1.controlled-substance.attestation-gate.store | Check controlled substance attestation with ControlledSubstances.CheckAttestation. Replace fixture values with your own.
 	return client.ControlledSubstances.CheckAttestation(ctx, uniscript.Params{
 		Body: uniscript.Fields{
-			"order_correlation_id": "demo-001",
+			"order_correlation_id":                  "demo-001",
+			"controlled_substance":                  true,
+			"no_phi_attestation":                    true,
+			"no_raw_epcs_signature_attestation":     true,
+			"no_identity_factor_secret_attestation": true,
+			"no_raw_pdmp_results_attestation":       true,
 		},
 	})
 	// @uniscript end
@@ -87,11 +93,13 @@ func ERxCreateInbound(ctx context.Context, client *uniscript.Client) (*uniscript
 	// @uniscript v1.erx.inbound.store | Submit an inbound eRx envelope with ERx.CreateInbound. Replace fixture values with your own.
 	return client.ERx.CreateInbound(ctx, uniscript.Params{
 		Body: uniscript.Fields{
-			"version_label":             "2017071",
-			"transaction_key":           "new_rx",
-			"message_correlation_id":    "demo-001",
-			"idempotency_key":           "demo-001",
-			"payload_reference_present": true,
+			"version_label":                   "2017071",
+			"transaction_key":                 "new_rx",
+			"message_correlation_id":          "demo-001",
+			"idempotency_key":                 "demo-001",
+			"payload_reference_present":       true,
+			"no_phi_attestation":              true,
+			"no_licensed_content_attestation": true,
 		},
 	})
 	// @uniscript end
@@ -110,6 +118,20 @@ func ERxCreateMessage(ctx context.Context, client *uniscript.Client) (*uniscript
 			"script_version":         "2017071",
 			"transaction_type":       "new_rx",
 			"message_correlation_id": "demo-001",
+			"payload_reference":      "opaque_demo",
+			"canonical_order": uniscript.Fields{
+				"external_order_id": "demo-001",
+				"order_kind":        "new",
+				"pharmacy": uniscript.Fields{
+					"identifier_type":  "ncpdp",
+					"identifier_value": "1234567",
+				},
+				"medication_lines": []any{uniscript.Fields{
+					"line_number":      1,
+					"concept_present":  true,
+					"quantity_present": true,
+				}},
+			},
 		},
 	})
 	// @uniscript end
@@ -139,6 +161,7 @@ func FulfillmentRequestsAcceptQuote(ctx context.Context, client *uniscript.Clien
 		Body: uniscript.Fields{
 			"expected_version": 1,
 			"quote_id":         "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+			"confirmed":        true,
 		},
 	})
 	// @uniscript end
@@ -222,6 +245,7 @@ func FulfillmentRequestsUpdateEvidence(ctx context.Context, client *uniscript.Cl
 	return client.FulfillmentRequests.UpdateEvidence(ctx, "00000000-0000-4000-8000-000000000001", uniscript.Params{
 		Body: uniscript.Fields{
 			"expected_version": 1,
+			"remove_uuids":     []any{"00000000-0000-4000-8000-000000000002"},
 		},
 	})
 	// @uniscript end

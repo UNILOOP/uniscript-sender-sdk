@@ -35,6 +35,7 @@ def sender_registrations_create(client):
             'sender_type': 'clinic',
             'legal_contact_name': 'Demo Contact',
             'legal_contact_email': 'legal@example.test',
+            'npi': '1234567893',
         },
     )
     # @uniscript end
@@ -51,7 +52,14 @@ def auth_test(client):
 def controlled_substance_create_attestation_gate(client):
     # @uniscript v1.controlled-substance.attestation-gate.store | Check controlled substance attestation.
     response = client.controlled_substance.create_attestation_gate(
-        body={'order_correlation_id': 'demo-001'},
+        body={
+            'order_correlation_id': 'demo-001',
+            'controlled_substance': True,
+            'no_phi_attestation': True,
+            'no_raw_epcs_signature_attestation': True,
+            'no_identity_factor_secret_attestation': True,
+            'no_raw_pdmp_results_attestation': True,
+        },
     )
     # @uniscript end
     return response
@@ -93,6 +101,8 @@ def erx_create_inbound(client):
             'message_correlation_id': 'demo-001',
             'idempotency_key': 'demo-001',
             'payload_reference_present': True,
+            'no_phi_attestation': True,
+            'no_licensed_content_attestation': True,
         },
     )
     # @uniscript end
@@ -115,6 +125,19 @@ def erx_create_message(client):
             'script_version': '2017071',
             'transaction_type': 'new_rx',
             'message_correlation_id': 'demo-001',
+            'payload_reference': 'opaque_demo',
+            'canonical_order': {
+                'external_order_id': 'demo-001',
+                'order_kind': 'new',
+                'pharmacy': {'identifier_type': 'ncpdp', 'identifier_value': '1234567'},
+                'medication_lines': [
+                    {
+                        'line_number': 1,
+                        'concept_present': True,
+                        'quantity_present': True,
+                    },
+                ],
+            },
         },
     )
     # @uniscript end
@@ -155,6 +178,7 @@ def fulfillment_requests_accept_quote(client):
         body={
             'expected_version': 1,
             'quote_id': 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa',
+            'confirmed': True,
         },
     )
     # @uniscript end
@@ -254,7 +278,10 @@ def fulfillment_requests_update_evidence(client):
     # @uniscript v1.fulfillment-requests.update-evidence | Update evidence.
     response = client.fulfillment_requests.update_evidence(
         '00000000-0000-4000-8000-000000000001',
-        body={'expected_version': 1},
+        body={
+            'expected_version': 1,
+            'remove_uuids': ['00000000-0000-4000-8000-000000000002'],
+        },
     )
     # @uniscript end
     return response

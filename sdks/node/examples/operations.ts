@@ -29,7 +29,8 @@ export async function SenderRegistrationsCreate(client: Uniscript) {
     "admin_email": "admin@example.test",
     "sender_type": "clinic",
     "legal_contact_name": "Demo Contact",
-    "legal_contact_email": "legal@example.test"
+    "legal_contact_email": "legal@example.test",
+    "npi": "1234567893"
   });
   // @uniscript end
 }
@@ -43,7 +44,12 @@ export async function AuthTest(client: Uniscript) {
 export async function ControlledSubstanceAttestationGateCreate(client: Uniscript) {
   // @uniscript v1.controlled-substance.attestation-gate.store | Check controlled substance attestation.
   return await client.controlledSubstance.attestationGate.create({
-    "order_correlation_id": "demo-001"
+    "order_correlation_id": "demo-001",
+    "controlled_substance": true,
+    "no_phi_attestation": true,
+    "no_raw_epcs_signature_attestation": true,
+    "no_identity_factor_secret_attestation": true,
+    "no_raw_pdmp_results_attestation": true
   });
   // @uniscript end
 }
@@ -75,7 +81,9 @@ export async function ErxInboundCreate(client: Uniscript) {
     "transaction_key": "new_rx",
     "message_correlation_id": "demo-001",
     "idempotency_key": "demo-001",
-    "payload_reference_present": true
+    "payload_reference_present": true,
+    "no_phi_attestation": true,
+    "no_licensed_content_attestation": true
   });
   // @uniscript end
 }
@@ -91,7 +99,23 @@ export async function ErxMessagesCreate(client: Uniscript) {
   return await client.erx.messages.create({
     "script_version": "2017071",
     "transaction_type": "new_rx",
-    "message_correlation_id": "demo-001"
+    "message_correlation_id": "demo-001",
+    "payload_reference": "opaque_demo",
+    "canonical_order": {
+      "external_order_id": "demo-001",
+      "order_kind": "new",
+      "pharmacy": {
+        "identifier_type": "ncpdp",
+        "identifier_value": "1234567"
+      },
+      "medication_lines": [
+        {
+          "line_number": 1,
+          "concept_present": true,
+          "quantity_present": true
+        }
+      ]
+    }
   });
   // @uniscript end
 }
@@ -118,7 +142,8 @@ export async function FulfillmentRequestsAcceptQuote(client: Uniscript) {
   // @uniscript v1.fulfillment-requests.accept-quote | Accept a fulfillment quote.
   return await client.fulfillmentRequests.acceptQuote("00000000-0000-4000-8000-000000000001", {
     "expected_version": 1,
-    "quote_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    "quote_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "confirmed": true
   });
   // @uniscript end
 }
@@ -196,7 +221,10 @@ export async function FulfillmentRequestsCreate(client: Uniscript) {
 export async function FulfillmentRequestsUpdateEvidence(client: Uniscript) {
   // @uniscript v1.fulfillment-requests.update-evidence | Update evidence.
   return await client.fulfillmentRequests.updateEvidence("00000000-0000-4000-8000-000000000001", {
-    "expected_version": 1
+    "expected_version": 1,
+    "remove_uuids": [
+      "00000000-0000-4000-8000-000000000002"
+    ]
   });
   // @uniscript end
 }

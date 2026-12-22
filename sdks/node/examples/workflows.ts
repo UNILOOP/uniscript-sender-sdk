@@ -81,6 +81,9 @@ export async function erx(client: Uniscript, pharmacy: string, correlation: stri
   await client.erx.pharmacies.routingProfile.retrieve(pharmacy);
   const {body} = await client.erx.messages.create({
     script_version: '2017071', transaction_type: 'new_rx', message_correlation_id: correlation,
+    canonical_order: { external_order_id: correlation, order_kind: 'new',
+      pharmacy: { identifier_type: 'ncpdp', identifier_value: '1234567' },
+      medication_lines: [{ line_number: 1, concept_present: true, quantity_present: true }] },
   });
   const id = body.data.message_uuid ?? body.data.uuid;
   if (!id) throw new Error('Missing message ID');

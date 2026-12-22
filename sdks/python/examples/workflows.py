@@ -103,6 +103,11 @@ def erx(client):
     message = client.erx.create_message(body={
         "script_version": "2017071", "transaction_type": "new_rx",
         "message_correlation_id": "demo-001",
+        "canonical_order": {
+            "external_order_id": "demo-001", "order_kind": "new",
+            "pharmacy": {"identifier_type": "ncpdp", "identifier_value": "1234567"},
+            "medication_lines": [{"line_number": 1, "concept_present": True, "quantity_present": True}],
+        },
     })
     status = client.erx.retrieve_message(message.data["message_uuid"])
     # @uniscript end

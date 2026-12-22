@@ -33,7 +33,8 @@ module Operations
         admin_email: "admin@example.test",
         sender_type: "clinic",
         legal_contact_name: "Demo Contact",
-        legal_contact_email: "legal@example.test"
+        legal_contact_email: "legal@example.test",
+        npi: "1234567893"
       }
     )
     # @uniscript end
@@ -47,7 +48,14 @@ module Operations
 
   def v1_controlled_substance_attestation_gate_store(client)
     # @uniscript v1.controlled-substance.attestation-gate.store | Check controlled substance attestation using synthetic inputs.
-    client.controlled_substance.attest(body: { order_correlation_id: "demo-001" })
+    client.controlled_substance.attest(body: {
+        order_correlation_id: "demo-001",
+        controlled_substance: true,
+        no_phi_attestation: true,
+        no_raw_epcs_signature_attestation: true,
+        no_identity_factor_secret_attestation: true,
+        no_raw_pdmp_results_attestation: true
+      })
     # @uniscript end
   end
 
@@ -77,7 +85,9 @@ module Operations
         transaction_key: "new_rx",
         message_correlation_id: "demo-001",
         idempotency_key: "demo-001",
-        payload_reference_present: true
+        payload_reference_present: true,
+        no_phi_attestation: true,
+        no_licensed_content_attestation: true
       }
     )
     # @uniscript end
@@ -95,7 +105,21 @@ module Operations
       body: {
         script_version: "2017071",
         transaction_type: "new_rx",
-        message_correlation_id: "demo-001"
+        message_correlation_id: "demo-001",
+        payload_reference: "opaque_demo",
+        canonical_order: {
+          external_order_id: "demo-001",
+          order_kind: "new",
+          pharmacy: {
+            identifier_type: "ncpdp",
+            identifier_value: "1234567"
+          },
+          medication_lines: [{
+            line_number: 1,
+            concept_present: true,
+            quantity_present: true
+          }]
+        }
       }
     )
     # @uniscript end
@@ -125,7 +149,8 @@ module Operations
       "00000000-0000-4000-8000-000000000001",
       body: {
         expected_version: 1,
-        quote_id: "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        quote_id: "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        confirmed: true
       }
     )
     # @uniscript end
@@ -211,7 +236,10 @@ module Operations
     # @uniscript v1.fulfillment-requests.update-evidence | Update evidence using synthetic inputs.
     client.fulfillment_requests.update_evidence(
       "00000000-0000-4000-8000-000000000001",
-      body: { expected_version: 1 }
+      body: {
+        expected_version: 1,
+        remove_uuids: ["00000000-0000-4000-8000-000000000002"]
+      }
     )
     # @uniscript end
   end

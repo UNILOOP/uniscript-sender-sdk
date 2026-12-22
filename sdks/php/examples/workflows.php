@@ -84,12 +84,13 @@ return static function (string $workflow, Client $client, string $origin, array 
             $attachmentId = $uuid;
             $previewInput = $inputs['v1.fulfillment-requests.preview']['body'];
             $request = $inputs['v1.fulfillment-requests.store']['body'];
-            // @uniscript flow.fulfillment-and-evidence | Preview the request and send the latest expected version when updating evidence.
+            $request['type'] = $previewInput['type'] = 'reshipment';
+            $request['reason_code'] = $previewInput['reason_code'] = 'missing_quantity';
+            // @uniscript flow.fulfillment-and-evidence | Preview a reshipment and download an existing evidence attachment by its UUID.
             $requests = $client->fulfillmentRequests;
             $preview = $requests->preview($previewInput)->data();
             if ($preview->blocker === null) {
                 $created = $requests->create($request, $key)->data();
-                $updated = $requests->updateEvidence($created->uuid, ['expected_version' => $created->version]);
                 $bytes = $requests->evidence($created->uuid, $attachmentId)->body;
             }
             // @uniscript end
@@ -114,10 +115,7 @@ return static function (string $workflow, Client $client, string $origin, array 
             // @uniscript flow.erx-acceptance | Check pharmacy capabilities and use correlation identifiers to follow an accepted message.
             $client->erx->retrievePharmacyCapabilities($uuid);
             $client->erx->retrievePharmacyRoutingProfile($uuid);
-            $client->controlledSubstance->attest(['order_correlation_id' => 'demo-001']);
-            $message = $client->erx->createMessage([
-                'script_version' => '2017071', 'transaction_type' => 'new_rx', 'message_correlation_id' => 'demo-001',
-            ], $key)->data();
+            $message = $client->erx->createMessage($inputs['v1.erx.messages.store']['body'], $key)->data();
             $transaction = $client->erx->retrieveTransaction($message->transaction_uuid)->data();
             // @uniscript end
             return $transaction->status;

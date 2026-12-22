@@ -365,7 +365,7 @@ export type AuthTestResponse = {
 export type ControlledSubstanceAttestationGateCreateParams = {
   "authentication_factor"?: string;
   "claims"?: string;
-  "controlled_substance"?: string;
+  "controlled_substance": true;
   "dea"?: string;
   "dispensing"?: string;
   "epcs_attestation"?: {
@@ -403,10 +403,10 @@ export type ControlledSubstanceAttestationGateCreateParams = {
     [key: string]: unknown;
   };
   "epcs_signature"?: string;
-  "no_identity_factor_secret_attestation"?: string;
-  "no_phi_attestation"?: string;
-  "no_raw_epcs_signature_attestation"?: string;
-  "no_raw_pdmp_results_attestation"?: string;
+  "no_identity_factor_secret_attestation": true;
+  "no_phi_attestation": true;
+  "no_raw_epcs_signature_attestation": true;
+  "no_raw_pdmp_results_attestation": true;
   "order_correlation_id": string;
   "patient"?: string;
   "pdmp_results"?: string;
@@ -544,8 +544,8 @@ export type ErxInboundCreateParams = {
   "idempotency_key": string;
   "message_correlation_id": string;
   "ncpdp_payload"?: string;
-  "no_licensed_content_attestation"?: string;
-  "no_phi_attestation"?: string;
+  "no_licensed_content_attestation": true;
+  "no_phi_attestation": true;
   "patient"?: string;
   "payload_reference_present": boolean;
   "raw_payload"?: string;
@@ -715,7 +715,7 @@ export type FulfillmentRequestsAcceptQuoteParams = {
   "address_scope"?: string;
   "address_version"?: string;
   "allow_reroute"?: boolean;
-  "confirmed"?: string;
+  "confirmed": true;
   "decision_note"?: string;
   "delivery_address"?: {
     "city": string;
@@ -949,6 +949,15 @@ export type FulfillmentRequestsCreateResponse = {
 
 export type FulfillmentRequestsUpdateEvidenceParams = {
   "evidence_attachments"?: Array<{
+      "content_base64": string;
+      "file_name": string | null;
+      [key: string]: unknown;
+    }>;
+  "expected_version": number;
+  "remove_uuids": Array<string>;
+  [key: string]: unknown;
+} | {
+  "evidence_attachments": Array<{
       "content_base64": string;
       "file_name": string | null;
       [key: string]: unknown;
@@ -1606,7 +1615,39 @@ export type OrdersPrescriptionScheduleUpdateResponse = {
   [key: string]: unknown;
 };
 
-export type OrdersRerouteParams = unknown | unknown;
+export type OrdersRerouteParams = {
+  "correlation_id"?: string | null;
+  "expected_route_version": number;
+  "reason"?: string | null;
+  "reason_code"?: OrderRerouteReasonCode;
+  "reason_text"?: string | null;
+  "target_identifier_type"?: PharmacyIdentifierType;
+  "target_identifier_value"?: string;
+  "target_label"?: string | null;
+  "target_pharmacy": {
+    "identifier": string;
+    "identifier_type": PharmacyIdentifierType;
+    "label"?: string | null;
+    [key: string]: unknown;
+  };
+  [key: string]: unknown;
+} | {
+  "correlation_id"?: string | null;
+  "expected_route_version": number;
+  "reason"?: string | null;
+  "reason_code"?: OrderRerouteReasonCode;
+  "reason_text"?: string | null;
+  "target_identifier_type": PharmacyIdentifierType;
+  "target_identifier_value": string;
+  "target_label"?: string | null;
+  "target_pharmacy"?: {
+    "identifier": string;
+    "identifier_type": PharmacyIdentifierType;
+    "label"?: string | null;
+    [key: string]: unknown;
+  };
+  [key: string]: unknown;
+};
 export type OrdersRerouteResponse = {
   "data": {
     "allowed"?: boolean | null;
