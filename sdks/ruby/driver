@@ -1,0 +1,184 @@
+#!/usr/bin/env ruby
+require_relative "lib/uniscript"
+
+def dispatch(client, id, input)
+  options = { query: input.fetch("query", {}), headers: input.fetch("headers", {}) }
+  options[:body] = input["body"] if input.key?("body")
+  path = input["path"]
+  case id
+  when "oauth.revoke"
+    client.oauth.revoke(**options)
+  when "oauth.token"
+    client.oauth.token(**options)
+  when "sender-registrations.store"
+    client.sender_registrations.create(**options)
+  when "v1.auth.test"
+    client.auth.test(**options)
+  when "v1.controlled-substance.attestation-gate.store"
+    client.controlled_substance.attest(**options)
+  when "v1.drugs.alternatives.index"
+    client.drugs.list_alternatives(path.fetch("drug"), **options)
+  when "v1.drugs.availability.index"
+    client.drugs.list_availability(path.fetch("drug_uuid"), **options)
+  when "v1.drugs.search"
+    client.drugs.search(**options)
+  when "v1.erx.inbound.store"
+    client.erx.create_inbound(**options)
+  when "v1.erx.messages.show"
+    client.erx.retrieve_message(path.fetch("message_uuid"), **options)
+  when "v1.erx.messages.store"
+    client.erx.create_message(**options)
+  when "v1.erx.pharmacies.capabilities.show"
+    client.erx.pharmacy_capabilities(path.fetch("identifier"), **options)
+  when "v1.erx.pharmacies.routing-profile.show"
+    client.erx.pharmacy_routing_profile(path.fetch("identifier"), **options)
+  when "v1.erx.transactions.show"
+    client.erx.retrieve_transaction(path.fetch("transaction_uuid"), **options)
+  when "v1.fulfillment-requests.accept-quote"
+    client.fulfillment_requests.accept_quote(path.fetch("fulfillment"), **options)
+  when "v1.fulfillment-requests.cancel"
+    client.fulfillment_requests.cancel(path.fetch("fulfillment"), **options)
+  when "v1.fulfillment-requests.evidence"
+    client.fulfillment_requests.evidence(path.fetch("fulfillment"), path.fetch("attachment"), **options)
+  when "v1.fulfillment-requests.index"
+    client.fulfillment_requests.list(**options)
+  when "v1.fulfillment-requests.preview"
+    client.fulfillment_requests.preview(**options)
+  when "v1.fulfillment-requests.reroute"
+    client.fulfillment_requests.reroute(path.fetch("fulfillment"), **options)
+  when "v1.fulfillment-requests.show"
+    client.fulfillment_requests.retrieve(path.fetch("fulfillment"), **options)
+  when "v1.fulfillment-requests.store"
+    client.fulfillment_requests.create(**options)
+  when "v1.fulfillment-requests.update-evidence"
+    client.fulfillment_requests.update_evidence(path.fetch("fulfillment"), **options)
+  when "v1.integrations.uniemr.webhook.update"
+    client.integrations.update_uniemr_webhook(**options)
+  when "v1.order-drafts.index"
+    client.order_drafts.list(**options)
+  when "v1.order-drafts.show"
+    client.order_drafts.retrieve(path.fetch("draft"), **options)
+  when "v1.order-selection.dose-resolution.show.get"
+    client.order_selection.preview_dose(**options)
+  when "v1.order-selection.dose-resolution.show.post"
+    client.order_selection.resolve_dose(**options)
+  when "v1.order-selection.drugs.fulfillment-options.index"
+    client.order_selection.fulfillment_options(path.fetch("type"), path.fetch("uuid"), **options)
+  when "v1.order-selection.drugs.search"
+    client.order_selection.search_drugs(**options)
+  when "v1.order-selection.offering-catalogs.index"
+    client.order_selection.list_offering_catalogs(**options)
+  when "v1.order-selection.offering-entries.resolution.show.get"
+    client.order_selection.preview_offering(path.fetch("entry"), **options)
+  when "v1.order-selection.offering-entries.resolution.show.post"
+    client.order_selection.resolve_offering(path.fetch("entry"), **options)
+  when "v1.order-selection.offering-resolution-settings.show"
+    client.order_selection.offering_resolution_settings(**options)
+  when "v1.order-selection.offering-resolution-settings.update"
+    client.order_selection.update_offering_resolution_settings(**options)
+  when "v1.order-selection.pharmacy-locations.catalog.index"
+    client.order_selection.location_catalog(path.fetch("location"), **options)
+  when "v1.order-selection.pharmacy-locations.index"
+    client.order_selection.list_pharmacy_locations(**options)
+  when "v1.orders.amendments.index"
+    client.orders.list_amendments(path.fetch("order"), **options)
+  when "v1.orders.amendments.store"
+    client.orders.create_amendment(path.fetch("order"), **options)
+  when "v1.orders.attachments.destroy"
+    client.orders.delete_attachment(path.fetch("order"), path.fetch("attachment"), **options)
+  when "v1.orders.attachments.expire-access"
+    client.orders.expire_attachment_access(path.fetch("order"), path.fetch("attachment"), **options)
+  when "v1.orders.attachments.replace"
+    client.orders.replace_attachment(path.fetch("order"), path.fetch("attachment"), **options)
+  when "v1.orders.attachments.store"
+    client.orders.create_attachment(path.fetch("order"), **options)
+  when "v1.orders.cancel"
+    client.orders.cancel(path.fetch("order"), **options)
+  when "v1.orders.document-references.expire"
+    client.orders.expire_document_reference(path.fetch("order"), path.fetch("documentReference"), **options)
+  when "v1.orders.document-references.index"
+    client.orders.list_document_references(path.fetch("order"), **options)
+  when "v1.orders.document-references.store"
+    client.orders.create_document_reference(path.fetch("order"), **options)
+  when "v1.orders.fulfillment"
+    client.orders.fulfillment(path.fetch("order"), **options)
+  when "v1.orders.fulfillment-eligibility"
+    client.orders.fulfillment_eligibility(path.fetch("order"), **options)
+  when "v1.orders.index"
+    client.orders.list(**options)
+  when "v1.orders.prescription-schedule.update"
+    client.orders.update_prescription_schedule(path.fetch("order"), **options)
+  when "v1.orders.reroute"
+    client.orders.reroute(path.fetch("order"), **options)
+  when "v1.orders.reroutes.index"
+    client.orders.list_reroutes(path.fetch("order"), **options)
+  when "v1.orders.show"
+    client.orders.retrieve(path.fetch("order"), **options)
+  when "v1.orders.store"
+    client.orders.create(**options)
+  when "v1.pharmacies.capabilities.index"
+    client.pharmacies.list_capabilities(path.fetch("identifier"), **options)
+  when "v1.pharmacies.index"
+    client.pharmacies.list(**options)
+  when "v1.pharmacies.show"
+    client.pharmacies.retrieve(path.fetch("identifier"), **options)
+  when "v1.sender.pharmacy-catalog.search"
+    client.sender.search_pharmacy_catalog(**options)
+  when "v1.webhook-deliveries.replay"
+    client.webhook_deliveries.replay(path.fetch("delivery"), **options)
+  when "v1.webhook-endpoints.deliveries"
+    client.webhook_endpoints.deliveries(path.fetch("endpoint"), **options)
+  when "v1.webhook-endpoints.destroy"
+    client.webhook_endpoints.delete(path.fetch("endpoint"), **options)
+  when "v1.webhook-endpoints.disable"
+    client.webhook_endpoints.disable(path.fetch("endpoint"), **options)
+  when "v1.webhook-endpoints.enable"
+    client.webhook_endpoints.enable(path.fetch("endpoint"), **options)
+  when "v1.webhook-endpoints.health"
+    client.webhook_endpoints.health(path.fetch("endpoint"), **options)
+  when "v1.webhook-endpoints.index"
+    client.webhook_endpoints.list(**options)
+  when "v1.webhook-endpoints.rotate-secret"
+    client.webhook_endpoints.rotate_secret(path.fetch("endpoint"), **options)
+  when "v1.webhook-endpoints.show"
+    client.webhook_endpoints.retrieve(path.fetch("endpoint"), **options)
+  when "v1.webhook-endpoints.store"
+    client.webhook_endpoints.create(**options)
+  when "v1.webhook-endpoints.subscriptions"
+    client.webhook_endpoints.subscriptions(path.fetch("endpoint"), **options)
+  when "v1.webhook-endpoints.test"
+    client.webhook_endpoints.test(path.fetch("endpoint"), **options)
+  when "v1.webhook-endpoints.update"
+    client.webhook_endpoints.update(path.fetch("endpoint"), **options)
+  when "v1.webhook-events.index"
+    client.webhook_events.list(**options)
+  else
+    raise ArgumentError, "Unknown operation"
+  end
+end
+
+def run(command)
+  credentials = command.fetch("credentials").transform_keys(&:to_sym)
+  input = command.fetch("input")
+  if command["id"] == "webhooks.verify"
+    return { valid: Uniscript::Webhooks.verify(raw: input["raw"], headers: input["headers"],
+                                               secret: credentials[:secret]) }
+  end
+
+  client = Uniscript::Client.new(origin: command.fetch("origin"), timeout: 4, **credentials)
+  begin
+    response = dispatch(client, command.fetch("id"), input)
+  rescue Uniscript::APIError => e
+    response = e.response
+  end
+  body = response.binary? ? { base64: Base64.strict_encode64(response.body) } : response.body
+  { status: response.status, body: body }
+end
+
+STDOUT.sync = true
+STDIN.each_line do |line|
+  puts JSON.generate(run(JSON.parse(line)))
+rescue StandardError => e
+  warn "Ruby driver failed (#{e.class})"
+  puts JSON.generate(error: "driver_error")
+end
