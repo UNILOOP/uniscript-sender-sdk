@@ -1,0 +1,19 @@
+{
+  "name": "@uniscript/sender",
+  "version": "0.1.0",
+  "description": "Server-side Node.js client for Uniscript Sender",
+  "type": "module",
+  "exports": { ".": { "types": "./dist/index.d.ts", "default": "./dist/index.js" } },
+  "files": ["dist", "examples"],
+  "engines": { "node": ">=22.6" },
+  "scripts": {
+    "generate": "node scripts/generate.mjs",
+    "build": "tsc",
+    "prepack": "npm run build",
+    "test": "npm run build && tsc -p tsconfig.tests.json && node --experimental-strip-types --test test/*.test.ts"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.8",
+    "typescript": "5.9.3"
+  }
+}

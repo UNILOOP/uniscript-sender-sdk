@@ -1,0 +1,725 @@
+{
+  "oauth.revoke": [
+    [
+      "oauth",
+      "revoke"
+    ],
+    [],
+    "body"
+  ],
+  "oauth.token": [
+    [
+      "oauth",
+      "token"
+    ],
+    [],
+    "body"
+  ],
+  "sender-registrations.store": [
+    [
+      "senderRegistrations",
+      "create"
+    ],
+    [],
+    "body"
+  ],
+  "v1.auth.test": [
+    [
+      "auth",
+      "test"
+    ],
+    [],
+    "query"
+  ],
+  "v1.controlled-substance.attestation-gate.store": [
+    [
+      "controlledSubstance",
+      "attestationGate",
+      "create"
+    ],
+    [],
+    "body"
+  ],
+  "v1.drugs.alternatives.index": [
+    [
+      "drugs",
+      "alternatives",
+      "list"
+    ],
+    [
+      "drug"
+    ],
+    "query"
+  ],
+  "v1.drugs.availability.index": [
+    [
+      "drugs",
+      "availability",
+      "list"
+    ],
+    [
+      "drug_uuid"
+    ],
+    "query"
+  ],
+  "v1.drugs.search": [
+    [
+      "drugs",
+      "search"
+    ],
+    [],
+    "query"
+  ],
+  "v1.erx.inbound.store": [
+    [
+      "erx",
+      "inbound",
+      "create"
+    ],
+    [],
+    "body"
+  ],
+  "v1.erx.messages.show": [
+    [
+      "erx",
+      "messages",
+      "retrieve"
+    ],
+    [
+      "message_uuid"
+    ],
+    "query"
+  ],
+  "v1.erx.messages.store": [
+    [
+      "erx",
+      "messages",
+      "create"
+    ],
+    [],
+    "body"
+  ],
+  "v1.erx.pharmacies.capabilities.show": [
+    [
+      "erx",
+      "pharmacies",
+      "capabilities",
+      "retrieve"
+    ],
+    [
+      "identifier"
+    ],
+    "query"
+  ],
+  "v1.erx.pharmacies.routing-profile.show": [
+    [
+      "erx",
+      "pharmacies",
+      "routingProfile",
+      "retrieve"
+    ],
+    [
+      "identifier"
+    ],
+    "query"
+  ],
+  "v1.erx.transactions.show": [
+    [
+      "erx",
+      "transactions",
+      "retrieve"
+    ],
+    [
+      "transaction_uuid"
+    ],
+    "query"
+  ],
+  "v1.fulfillment-requests.accept-quote": [
+    [
+      "fulfillmentRequests",
+      "acceptQuote"
+    ],
+    [
+      "fulfillment"
+    ],
+    "body"
+  ],
+  "v1.fulfillment-requests.cancel": [
+    [
+      "fulfillmentRequests",
+      "cancel"
+    ],
+    [
+      "fulfillment"
+    ],
+    "body"
+  ],
+  "v1.fulfillment-requests.evidence": [
+    [
+      "fulfillmentRequests",
+      "evidence"
+    ],
+    [
+      "fulfillment",
+      "attachment"
+    ],
+    "query"
+  ],
+  "v1.fulfillment-requests.index": [
+    [
+      "fulfillmentRequests",
+      "list"
+    ],
+    [],
+    "query"
+  ],
+  "v1.fulfillment-requests.preview": [
+    [
+      "fulfillmentRequests",
+      "preview"
+    ],
+    [],
+    "body"
+  ],
+  "v1.fulfillment-requests.reroute": [
+    [
+      "fulfillmentRequests",
+      "reroute"
+    ],
+    [
+      "fulfillment"
+    ],
+    "body"
+  ],
+  "v1.fulfillment-requests.show": [
+    [
+      "fulfillmentRequests",
+      "retrieve"
+    ],
+    [
+      "fulfillment"
+    ],
+    "query"
+  ],
+  "v1.fulfillment-requests.store": [
+    [
+      "fulfillmentRequests",
+      "create"
+    ],
+    [],
+    "body"
+  ],
+  "v1.fulfillment-requests.update-evidence": [
+    [
+      "fulfillmentRequests",
+      "updateEvidence"
+    ],
+    [
+      "fulfillment"
+    ],
+    "body"
+  ],
+  "v1.integrations.uniemr.webhook.update": [
+    [
+      "integrations",
+      "uniemr",
+      "webhook",
+      "update"
+    ],
+    [],
+    "body"
+  ],
+  "v1.order-drafts.index": [
+    [
+      "orderDrafts",
+      "list"
+    ],
+    [],
+    "query"
+  ],
+  "v1.order-drafts.show": [
+    [
+      "orderDrafts",
+      "retrieve"
+    ],
+    [
+      "draft"
+    ],
+    "query"
+  ],
+  "v1.order-selection.dose-resolution.show.get": [
+    [
+      "orderSelection",
+      "doseResolution",
+      "get"
+    ],
+    [],
+    "query"
+  ],
+  "v1.order-selection.dose-resolution.show.post": [
+    [
+      "orderSelection",
+      "doseResolution",
+      "post"
+    ],
+    [],
+    "body"
+  ],
+  "v1.order-selection.drugs.fulfillment-options.index": [
+    [
+      "orderSelection",
+      "drugs",
+      "fulfillmentOptions",
+      "list"
+    ],
+    [
+      "type",
+      "uuid"
+    ],
+    "query"
+  ],
+  "v1.order-selection.drugs.search": [
+    [
+      "orderSelection",
+      "drugs",
+      "search"
+    ],
+    [],
+    "query"
+  ],
+  "v1.order-selection.offering-catalogs.index": [
+    [
+      "orderSelection",
+      "offeringCatalogs",
+      "list"
+    ],
+    [],
+    "query"
+  ],
+  "v1.order-selection.offering-entries.resolution.show.get": [
+    [
+      "orderSelection",
+      "offeringEntries",
+      "resolution",
+      "get"
+    ],
+    [
+      "entry"
+    ],
+    "query"
+  ],
+  "v1.order-selection.offering-entries.resolution.show.post": [
+    [
+      "orderSelection",
+      "offeringEntries",
+      "resolution",
+      "post"
+    ],
+    [
+      "entry"
+    ],
+    "body"
+  ],
+  "v1.order-selection.offering-resolution-settings.show": [
+    [
+      "orderSelection",
+      "offeringResolutionSettings",
+      "retrieve"
+    ],
+    [],
+    "query"
+  ],
+  "v1.order-selection.offering-resolution-settings.update": [
+    [
+      "orderSelection",
+      "offeringResolutionSettings",
+      "update"
+    ],
+    [],
+    "body"
+  ],
+  "v1.order-selection.pharmacy-locations.catalog.index": [
+    [
+      "orderSelection",
+      "pharmacyLocations",
+      "catalog",
+      "list"
+    ],
+    [
+      "location"
+    ],
+    "query"
+  ],
+  "v1.order-selection.pharmacy-locations.index": [
+    [
+      "orderSelection",
+      "pharmacyLocations",
+      "list"
+    ],
+    [],
+    "query"
+  ],
+  "v1.orders.amendments.index": [
+    [
+      "orders",
+      "amendments",
+      "list"
+    ],
+    [
+      "order"
+    ],
+    "query"
+  ],
+  "v1.orders.amendments.store": [
+    [
+      "orders",
+      "amendments",
+      "create"
+    ],
+    [
+      "order"
+    ],
+    "body"
+  ],
+  "v1.orders.attachments.destroy": [
+    [
+      "orders",
+      "attachments",
+      "remove"
+    ],
+    [
+      "order",
+      "attachment"
+    ],
+    "query"
+  ],
+  "v1.orders.attachments.expire-access": [
+    [
+      "orders",
+      "attachments",
+      "expireAccess"
+    ],
+    [
+      "order",
+      "attachment"
+    ],
+    "body"
+  ],
+  "v1.orders.attachments.replace": [
+    [
+      "orders",
+      "attachments",
+      "replace"
+    ],
+    [
+      "order",
+      "attachment"
+    ],
+    "body"
+  ],
+  "v1.orders.attachments.store": [
+    [
+      "orders",
+      "attachments",
+      "create"
+    ],
+    [
+      "order"
+    ],
+    "body"
+  ],
+  "v1.orders.cancel": [
+    [
+      "orders",
+      "cancel"
+    ],
+    [
+      "order"
+    ],
+    "body"
+  ],
+  "v1.orders.document-references.expire": [
+    [
+      "orders",
+      "documentReferences",
+      "expire"
+    ],
+    [
+      "order",
+      "documentReference"
+    ],
+    "body"
+  ],
+  "v1.orders.document-references.index": [
+    [
+      "orders",
+      "documentReferences",
+      "list"
+    ],
+    [
+      "order"
+    ],
+    "query"
+  ],
+  "v1.orders.document-references.store": [
+    [
+      "orders",
+      "documentReferences",
+      "create"
+    ],
+    [
+      "order"
+    ],
+    "body"
+  ],
+  "v1.orders.fulfillment": [
+    [
+      "orders",
+      "fulfillment"
+    ],
+    [
+      "order"
+    ],
+    "query"
+  ],
+  "v1.orders.fulfillment-eligibility": [
+    [
+      "orders",
+      "fulfillmentEligibility"
+    ],
+    [
+      "order"
+    ],
+    "query"
+  ],
+  "v1.orders.index": [
+    [
+      "orders",
+      "list"
+    ],
+    [],
+    "query"
+  ],
+  "v1.orders.prescription-schedule.update": [
+    [
+      "orders",
+      "prescriptionSchedule",
+      "update"
+    ],
+    [
+      "order"
+    ],
+    "body"
+  ],
+  "v1.orders.reroute": [
+    [
+      "orders",
+      "reroute"
+    ],
+    [
+      "order"
+    ],
+    "body"
+  ],
+  "v1.orders.reroutes.index": [
+    [
+      "orders",
+      "reroutes",
+      "list"
+    ],
+    [
+      "order"
+    ],
+    "query"
+  ],
+  "v1.orders.show": [
+    [
+      "orders",
+      "retrieve"
+    ],
+    [
+      "order"
+    ],
+    "query"
+  ],
+  "v1.orders.store": [
+    [
+      "orders",
+      "create"
+    ],
+    [],
+    "body"
+  ],
+  "v1.pharmacies.capabilities.index": [
+    [
+      "pharmacies",
+      "capabilities",
+      "list"
+    ],
+    [
+      "identifier"
+    ],
+    "query"
+  ],
+  "v1.pharmacies.index": [
+    [
+      "pharmacies",
+      "list"
+    ],
+    [],
+    "query"
+  ],
+  "v1.pharmacies.show": [
+    [
+      "pharmacies",
+      "retrieve"
+    ],
+    [
+      "identifier"
+    ],
+    "query"
+  ],
+  "v1.sender.pharmacy-catalog.search": [
+    [
+      "sender",
+      "pharmacyCatalog",
+      "search"
+    ],
+    [],
+    "query"
+  ],
+  "v1.webhook-deliveries.replay": [
+    [
+      "webhookDeliveries",
+      "replay"
+    ],
+    [
+      "delivery"
+    ],
+    "body"
+  ],
+  "v1.webhook-endpoints.deliveries": [
+    [
+      "webhookEndpoints",
+      "deliveries"
+    ],
+    [
+      "endpoint"
+    ],
+    "query"
+  ],
+  "v1.webhook-endpoints.destroy": [
+    [
+      "webhookEndpoints",
+      "remove"
+    ],
+    [
+      "endpoint"
+    ],
+    "query"
+  ],
+  "v1.webhook-endpoints.disable": [
+    [
+      "webhookEndpoints",
+      "disable"
+    ],
+    [
+      "endpoint"
+    ],
+    "body"
+  ],
+  "v1.webhook-endpoints.enable": [
+    [
+      "webhookEndpoints",
+      "enable"
+    ],
+    [
+      "endpoint"
+    ],
+    "body"
+  ],
+  "v1.webhook-endpoints.health": [
+    [
+      "webhookEndpoints",
+      "health"
+    ],
+    [
+      "endpoint"
+    ],
+    "query"
+  ],
+  "v1.webhook-endpoints.index": [
+    [
+      "webhookEndpoints",
+      "list"
+    ],
+    [],
+    "query"
+  ],
+  "v1.webhook-endpoints.rotate-secret": [
+    [
+      "webhookEndpoints",
+      "rotateSecret"
+    ],
+    [
+      "endpoint"
+    ],
+    "body"
+  ],
+  "v1.webhook-endpoints.show": [
+    [
+      "webhookEndpoints",
+      "retrieve"
+    ],
+    [
+      "endpoint"
+    ],
+    "query"
+  ],
+  "v1.webhook-endpoints.store": [
+    [
+      "webhookEndpoints",
+      "create"
+    ],
+    [],
+    "body"
+  ],
+  "v1.webhook-endpoints.subscriptions": [
+    [
+      "webhookEndpoints",
+      "subscriptions"
+    ],
+    [
+      "endpoint"
+    ],
+    "body"
+  ],
+  "v1.webhook-endpoints.test": [
+    [
+      "webhookEndpoints",
+      "test"
+    ],
+    [
+      "endpoint"
+    ],
+    "body"
+  ],
+  "v1.webhook-endpoints.update": [
+    [
+      "webhookEndpoints",
+      "update"
+    ],
+    [
+      "endpoint"
+    ],
+    "body"
+  ],
+  "v1.webhook-events.index": [
+    [
+      "webhookEvents",
+      "list"
+    ],
+    [],
+    "query"
+  ]
+}
