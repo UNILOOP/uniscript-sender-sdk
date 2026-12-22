@@ -212,6 +212,8 @@ def sample_response(key):
         {**case["query"], **case.get("body", {}), **case["path"]},
         {**case["headers"], "X-Uniscript-Key": "example-key"},
     )
+    if status not in OPS[key]["statuses"]:
+        raise ValueError(f"Unexpected example response for {key} (HTTP {status})")
     if isinstance(result, bytes):
         return "HTTP " + str(status) + " · Binary evidence file"
     for part in (result, result.get("data")):

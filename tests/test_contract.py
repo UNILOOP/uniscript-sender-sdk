@@ -139,7 +139,19 @@ class Contract(unittest.TestCase):
                     f"{comment} @uniscript {key} | Example\nclient.call()\n{comment} @uniscript end\n"
                 )
                 source.write_text("".join(marker(k) for k in sorted(FEATURES)))
-                html, md = build(lang, Path(tmp))
+                languages = {key: f"../{key}/index.html" for key in ["reference", *EXT]}
+                html, md = build(lang, Path(tmp), languages)
+                for key, path in languages.items():
+                    selected = " selected" if key == lang else ""
+                    self.assertIn(f'<option value="{path}"{selected}>', html)
+                pages = re.findall(r'<article id="([^"]+)"', html)
+                self.assertCountEqual(
+                    pages,
+                    FEATURES
+                    | {"event." + k for k in SPEC["webhooks"]}
+                    | {"model." + k for k in SPEC["components"]["schemas"]},
+                )
+                self.assertFalse(set(re.findall(r'href="#([^"]+)"', html)) - set(pages))
                 self.assertEqual(html.count("client.call()"), len(FEATURES))
                 self.assertEqual(md.count("client.call()"), len(FEATURES))
                 source.write_text(marker("setup") * 2)
