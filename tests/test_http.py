@@ -60,7 +60,8 @@ class Runner(unittest.TestCase):
                 )
                 res = conn.getresponse()
                 body = res.read()
-                cookie = res.getheader("Set-Cookie", cookie).split(";")[0]
+                if res.getheader("Set-Cookie"):
+                    cookie = res.getheader("Set-Cookie").split(";")[0]
                 conn.close()
                 return res.status, res.getheader("Location"), body
 
@@ -70,6 +71,8 @@ class Runner(unittest.TestCase):
                 self.assertNotIn(b"fixture-secret", fetch("/manifest")[2])
                 for answer in ["no", "yes"]:
                     loc = fetch("/start")[1]
+                    self.assertTrue(cookie.startswith(f"sender_lab_{http.server_port}="))
+                    cookie = "sender_lab_0=other; " + cookie
                     self.assertEqual(fetch(loc)[0], 200)
                     self.assertEqual(fetch("/callback?state=bad")[0], 400)
                     callback = fetch("/decision", "approve=" + answer)[1]

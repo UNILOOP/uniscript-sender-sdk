@@ -52,14 +52,16 @@ class UI(Handler):
         self.send_header("Location", path)
         if cookie:
             self.send_header(
-                "Set-Cookie", "session=" + cookie + "; Path=/; HttpOnly; SameSite=Lax"
+                "Set-Cookie",
+                f"{self.server.cookie_name}={cookie}; Path=/; HttpOnly; SameSite=Lax",
             )
         self.send_header("Cache-Control", "no-store")
         self.end_headers()
 
     def session(self):
         cookies = SimpleCookie(self.headers.get("Cookie", ""))
-        sid = cookies["session"].value if "session" in cookies else ""
+        name = self.server.cookie_name
+        sid = cookies[name].value if name in cookies else ""
         return self.server.sessions.get(sid)
 
     def do_GET(self):
@@ -303,6 +305,8 @@ def start(port, sdk):
     script = (ROOT / "docgen/navigation.js").read_text().encode()
     http.script_digest = base64.b64encode(hashlib.sha256(script).digest()).decode()
     http.sdk = sdk
+    # Browser cookies are shared across ports on the same host.
+    http.cookie_name = f"sender_lab_{http.server_port}"
     http.sessions = {}
     return http
 
