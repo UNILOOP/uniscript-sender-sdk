@@ -1,0 +1,20 @@
+import argparse
+from pathlib import Path
+
+from . import EXT, FEATURES, build
+
+cli = argparse.ArgumentParser()
+cli.add_argument("--sdk", choices=["reference", "all", *EXT], default="reference")
+cli.add_argument("--output", type=Path, default=Path("build/docs"))
+cli.add_argument("--features", action="store_true")
+args = cli.parse_args()
+if args.features:
+    print("\n".join(sorted(FEATURES)))
+else:
+    for lang in EXT if args.sdk == "all" else [args.sdk]:
+        html, md = build(lang)
+        dest = args.output / lang
+        dest.mkdir(parents=True, exist_ok=True)
+        (dest / "index.html").write_text(html)
+        (dest / "reference.md").write_text(md)
+        print(dest)

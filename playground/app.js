@@ -19,7 +19,7 @@ function detail(id) {
     ];
   if (tab === 2) return [id, "Webhook", "HMAC"];
   const keys = id.replace(/^v1\./, "").split(".");
-  return [words(keys.slice(1).join(".") || keys[0]), words(keys[0]), op.method];
+  return [model.titles[id], words(keys[0]), op.method];
 }
 function render() {
   const ids = [

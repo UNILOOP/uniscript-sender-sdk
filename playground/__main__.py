@@ -1,22 +1,27 @@
 """Local synthetic playground. Never forwards browser-supplied origins or credentials."""
 
-import argparse, copy, json, secrets, time, threading
-from http.server import ThreadingHTTPServer
+import argparse
+import copy
+import json
+import secrets
+import time
 from http.cookies import SimpleCookie
-from urllib.parse import urlsplit, parse_qs, urlencode
-from conformance.common import ROOT, SPEC, OPS, challenge, validate
+from http.server import ThreadingHTTPServer
+from urllib.parse import parse_qs, urlencode, urlsplit
+
+from conformance.common import OPS, ROOT, SPEC, challenge, validate
+from conformance.fixture import Fixture
 from conformance.runner import (
-    Driver,
     CASES,
     FLOWS,
-    suite,
-    execute,
+    LANGUAGES,
+    Driver,
     command,
     event_check,
-    LANGUAGES,
+    execute,
+    suite,
 )
 from conformance.server import Handler, serve
-from conformance.fixture import Fixture
 
 
 def redact(data):
@@ -119,11 +124,26 @@ class UI(Handler):
                 auth["credentials"] = grant["body"]
                 session["connected"] = driver(auth)["status"] == 200
             return self.redirect("/")
+        if url.path == "/docs":
+            raw = self.server.docs
+            self.send_response(200)
+            self.send_header("Content-Type", "text/html; charset=utf-8")
+            self.send_header(
+                "Content-Security-Policy",
+                "default-src 'none'; style-src 'unsafe-inline'; frame-ancestors 'none'",
+            )
+            self.send_header("Content-Length", str(len(raw)))
+            self.end_headers()
+            return self.wfile.write(raw)
         if url.path == "/manifest":
             return self.send(
                 200,
                 dict(
                     operations=OPS,
+                    titles={
+                        k: SPEC["paths"][v["path"]][v["method"].lower()]["summary"]
+                        for k, v in OPS.items()
+                    },
                     cases=redact(CASES),
                     flows=FLOWS,
                     events=list(SPEC["webhooks"]),
@@ -217,6 +237,20 @@ class UI(Handler):
                     return self.send(200, redact(results))
                 key = data["id"]
                 arg = data["input"]
+                if data.get("account") not in (
+                    None,
+                    "",
+                    "installation",
+                    "direct",
+                    "limited",
+                    "uniemr",
+                ) or set(arg["headers"]) - {"Idempotency-Key"}:
+                    return self.send(
+                        400,
+                        {
+                            "error": "Use a fixture credential and supported request headers."
+                        },
+                    )
                 if key == "oauth.token":
                     arg["body"]["code_verifier"] = CASES[key]["body"]["code_verifier"]
                 if arg["path"] != CASES[key]["path"] and any(
@@ -247,6 +281,9 @@ def start(port, sdk):
     http = ThreadingHTTPServer(("127.0.0.1", port), UI)
     http.host = "127.0.0.1:" + str(http.server_port)
     http.origin = "http://" + http.host
+    from docgen import build
+
+    http.docs = build()[0].encode()
     http.sdk = sdk
     http.sessions = {}
     return http
