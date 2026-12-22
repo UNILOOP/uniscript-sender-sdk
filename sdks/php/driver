@@ -1,0 +1,115 @@
+#!/usr/bin/env php
+<?php
+
+declare(strict_types=1);
+
+use Uniscript\Sender\{ApiException, Client, Webhooks};
+
+require __DIR__ . '/autoload.php';
+
+function dispatch(object $command): array
+{
+    $c = $command->credentials;
+    $input = $command->input;
+    if ($command->id === 'webhooks.verify') {
+        return ['valid' => Webhooks::verify($input->raw, (array) $input->headers, $c->secret)];
+    }
+    $client = new Client(
+        $command->origin, $c->key_identifier ?? null, $c->secret ?? null,
+        $c->environment ?? 'sandbox', $c->client_id ?? null, $c->client_secret ?? null,
+    );
+    $path = $input->path;
+    $body = $input->body ?? null;
+    $query = (array) $input->query;
+    $key = $input->headers->{'Idempotency-Key'} ?? null;
+    try {
+        $response = match ($command->id) {
+            'oauth.revoke' => $client->oauth->revoke($body),
+            'oauth.token' => $client->oauth->token($body),
+            'sender-registrations.store' => $client->senderRegistrations->create($body),
+            'v1.auth.test' => $client->auth->test(),
+            'v1.controlled-substance.attestation-gate.store' => $client->controlledSubstance->attest($body),
+            'v1.drugs.alternatives.index' => $client->drugs->listAlternatives($path->drug, $query),
+            'v1.drugs.availability.index' => $client->drugs->listAvailability($path->drug_uuid, $query),
+            'v1.drugs.search' => $client->drugs->search($query),
+            'v1.erx.inbound.store' => $client->erx->receiveInbound($body),
+            'v1.erx.messages.show' => $client->erx->retrieveMessage($path->message_uuid, $query),
+            'v1.erx.messages.store' => $client->erx->createMessage($body, $key),
+            'v1.erx.pharmacies.capabilities.show' => $client->erx->retrievePharmacyCapabilities($path->identifier, $query),
+            'v1.erx.pharmacies.routing-profile.show' => $client->erx->retrievePharmacyRoutingProfile($path->identifier, $query),
+            'v1.erx.transactions.show' => $client->erx->retrieveTransaction($path->transaction_uuid, $query),
+            'v1.fulfillment-requests.accept-quote' => $client->fulfillmentRequests->acceptQuote($path->fulfillment, $body),
+            'v1.fulfillment-requests.cancel' => $client->fulfillmentRequests->cancel($path->fulfillment, $body),
+            'v1.fulfillment-requests.evidence' => $client->fulfillmentRequests->evidence($path->fulfillment, $path->attachment, $query),
+            'v1.fulfillment-requests.index' => $client->fulfillmentRequests->all($query),
+            'v1.fulfillment-requests.preview' => $client->fulfillmentRequests->preview($body),
+            'v1.fulfillment-requests.reroute' => $client->fulfillmentRequests->reroute($path->fulfillment, $body),
+            'v1.fulfillment-requests.show' => $client->fulfillmentRequests->retrieve($path->fulfillment, $query),
+            'v1.fulfillment-requests.store' => $client->fulfillmentRequests->create($body, $key),
+            'v1.fulfillment-requests.update-evidence' => $client->fulfillmentRequests->updateEvidence($path->fulfillment, $body),
+            'v1.integrations.uniemr.webhook.update' => $client->integrations->updateUniEmrWebhook($body),
+            'v1.order-drafts.index' => $client->orderDrafts->all($query),
+            'v1.order-drafts.show' => $client->orderDrafts->retrieve($path->draft, $query),
+            'v1.order-selection.dose-resolution.show.get' => $client->orderSelection->getDoseResolution($query),
+            'v1.order-selection.dose-resolution.show.post' => $client->orderSelection->resolveDose($body),
+            'v1.order-selection.drugs.fulfillment-options.index' => $client->orderSelection->listDrugFulfillmentOptions($path->type, $path->uuid, $query),
+            'v1.order-selection.drugs.search' => $client->orderSelection->searchDrugs($query),
+            'v1.order-selection.offering-catalogs.index' => $client->orderSelection->listOfferingCatalogs($query),
+            'v1.order-selection.offering-entries.resolution.show.get' => $client->orderSelection->getOfferingResolution($path->entry, $query),
+            'v1.order-selection.offering-entries.resolution.show.post' => $client->orderSelection->resolveOffering($path->entry, $body),
+            'v1.order-selection.offering-resolution-settings.show' => $client->orderSelection->retrieveOfferingResolutionSettings($query),
+            'v1.order-selection.offering-resolution-settings.update' => $client->orderSelection->updateOfferingResolutionSettings($body),
+            'v1.order-selection.pharmacy-locations.catalog.index' => $client->orderSelection->listPharmacyLocationCatalog($path->location, $query),
+            'v1.order-selection.pharmacy-locations.index' => $client->orderSelection->listPharmacyLocations($query),
+            'v1.orders.amendments.index' => $client->orders->listAmendments($path->order, $query),
+            'v1.orders.amendments.store' => $client->orders->createAmendment($path->order, $body),
+            'v1.orders.attachments.destroy' => $client->orders->deleteAttachment($path->order, $path->attachment, $query),
+            'v1.orders.attachments.expire-access' => $client->orders->expireAccessToAttachment($path->order, $path->attachment, $body),
+            'v1.orders.attachments.replace' => $client->orders->replaceAttachment($path->order, $path->attachment, $body),
+            'v1.orders.attachments.store' => $client->orders->createAttachment($path->order, $body),
+            'v1.orders.cancel' => $client->orders->cancel($path->order, $body, $key),
+            'v1.orders.document-references.expire' => $client->orders->expireDocumentReference($path->order, $path->documentReference, $body),
+            'v1.orders.document-references.index' => $client->orders->listDocumentReferences($path->order, $query),
+            'v1.orders.document-references.store' => $client->orders->createDocumentReference($path->order, $body),
+            'v1.orders.fulfillment' => $client->orders->fulfillment($path->order, $query),
+            'v1.orders.fulfillment-eligibility' => $client->orders->fulfillmentEligibility($path->order, $query),
+            'v1.orders.index' => $client->orders->all($query),
+            'v1.orders.prescription-schedule.update' => $client->orders->updatePrescriptionSchedule($path->order, $body),
+            'v1.orders.reroute' => $client->orders->reroute($path->order, $body, $key),
+            'v1.orders.reroutes.index' => $client->orders->listReroutes($path->order, $query),
+            'v1.orders.show' => $client->orders->retrieve($path->order, $query),
+            'v1.orders.store' => $client->orders->create($body, $key),
+            'v1.pharmacies.capabilities.index' => $client->pharmacies->listCapabilities($path->identifier, $query),
+            'v1.pharmacies.index' => $client->pharmacies->all($query),
+            'v1.pharmacies.show' => $client->pharmacies->retrieve($path->identifier, $query),
+            'v1.sender.pharmacy-catalog.search' => $client->sender->searchPharmacyCatalog($query),
+            'v1.webhook-deliveries.replay' => $client->webhookDeliveries->replay($path->delivery, $body),
+            'v1.webhook-endpoints.deliveries' => $client->webhookEndpoints->deliveries($path->endpoint, $query),
+            'v1.webhook-endpoints.destroy' => $client->webhookEndpoints->delete($path->endpoint),
+            'v1.webhook-endpoints.disable' => $client->webhookEndpoints->disable($path->endpoint, $body),
+            'v1.webhook-endpoints.enable' => $client->webhookEndpoints->enable($path->endpoint, $body),
+            'v1.webhook-endpoints.health' => $client->webhookEndpoints->health($path->endpoint, $query),
+            'v1.webhook-endpoints.index' => $client->webhookEndpoints->all($query),
+            'v1.webhook-endpoints.rotate-secret' => $client->webhookEndpoints->rotateSecret($path->endpoint, $body),
+            'v1.webhook-endpoints.show' => $client->webhookEndpoints->retrieve($path->endpoint, $query),
+            'v1.webhook-endpoints.store' => $client->webhookEndpoints->create($body),
+            'v1.webhook-endpoints.subscriptions' => $client->webhookEndpoints->subscriptions($path->endpoint, $body),
+            'v1.webhook-endpoints.test' => $client->webhookEndpoints->test($path->endpoint, $body),
+            'v1.webhook-endpoints.update' => $client->webhookEndpoints->update($path->endpoint, $body),
+            'v1.webhook-events.index' => $client->webhookEvents->all($query),
+        };
+    } catch (ApiException $exception) {
+        $response = $exception->response;
+    }
+    $value = $response->body;
+    return ['status' => $response->status, 'body' => is_string($value) ? ['base64' => base64_encode($value)] : $value];
+}
+
+while (($line = fgets(STDIN)) !== false) {
+    try {
+        echo json_encode(dispatch(json_decode($line, flags: JSON_THROW_ON_ERROR)), JSON_THROW_ON_ERROR), "\n";
+    } catch (Throwable) {
+        echo '{"error":"driver_failed"}', "\n";
+    }
+    fflush(STDOUT);
+}
