@@ -1,0 +1,38 @@
+#!/usr/bin/env python3
+"""JSONL adapter. Route selection is constrained to generated public methods."""
+
+import base64
+import json
+import sys
+
+from _dispatch import CALLS
+from uniscript import APIError, Client, verify_webhook
+
+
+def dispatch(command):
+    key = command["id"]
+    args = command["input"]
+    credentials = command["credentials"]
+    if key == "webhooks.verify":
+        return {"valid": verify_webhook(args["raw"].encode(), args["headers"], credentials["secret"])}
+    client = Client(command["origin"], timeout=4, **credentials)
+    group, method, params = CALLS[key]
+    call = getattr(getattr(client, group), method)
+    kwargs = {name: args[name] for name in ("query", "body") if name in args}
+    if "Idempotency-Key" in args.get("headers", {}):
+        kwargs["idempotency_key"] = args["headers"]["Idempotency-Key"]
+    try:
+        response = call(*(args["path"][p] for p in params), **kwargs)
+    except APIError as exc:
+        response = exc.response
+    result = response.body
+    if isinstance(result, bytes):
+        result = {"base64": base64.b64encode(result).decode()}
+    return {"status": response.status, "body": result}
+
+
+for line in sys.stdin.buffer:
+    try:
+        print(json.dumps(dispatch(json.loads(line)), default=float), flush=True)
+    except Exception:
+        print('{"error":"Invalid command or failed request"}', flush=True)
