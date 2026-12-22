@@ -2,7 +2,7 @@
 
 Use .NET 8 or later. The NuGet package uses the .NET runtime libraries and has no third-party runtime dependencies.
 
-[Browse the SDK reference and examples](https://uniloop.github.io/uniscript-sender-sdk/dotnet/)
+[Browse the SDK reference and examples](https://docs.uniscript.com/dotnet/)
 
 ## Install from GitHub Releases
 

@@ -163,10 +163,13 @@ class Contract(unittest.TestCase):
                 self.assertCountEqual(
                     pages,
                     FEATURES
+                    | {"methods", "workflows"}
                     | {"event." + k for k in SPEC["webhooks"]}
                     | {"model." + k for k in SPEC["components"]["schemas"]},
                 )
-                self.assertFalse(set(re.findall(r'href="#([^"]+)"', html)) - set(pages))
+                self.assertFalse(
+                    set(re.findall(r'<a [^>]*href="#([^"]+)"', html)) - set(pages)
+                )
                 self.assertEqual(html.count("client.call()"), len(FEATURES))
                 self.assertEqual(md.count("client.call()"), len(FEATURES))
                 source.write_text(marker("setup") * 2)

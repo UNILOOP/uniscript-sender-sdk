@@ -2,7 +2,7 @@
 
 Use the Java 17+ server SDK to connect a sender, resolve a catalog item, submit orders and verify signed events. One client owns one credential and one service origin. The client and immutable request parameters can be reused concurrently.
 
-[Browse the SDK reference and examples](https://uniloop.github.io/uniscript-sender-sdk/java/)
+[Browse the SDK reference and examples](https://docs.uniscript.com/java/)
 
 ## Install from GitHub Releases
 

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 180" fill="none">
+ <defs>
+  <linearGradient id="face" x2="1" y2=".4"><stop stop-color="#eceaff"/><stop offset=".65" stop-color="#fff"/><stop offset="1" stop-color="#f2f0ff"/></linearGradient>
+  <linearGradient id="edge"><stop stop-color="#9485ff"/><stop offset=".55" stop-color="#6850f4"/><stop offset="1" stop-color="#4428d3"/></linearGradient>
+  <linearGradient id="mid" x2=".8" y2=".4"><stop stop-color="#d1caff"/><stop offset="1" stop-color="#937aff"/></linearGradient>
+  <linearGradient id="aqua" x2="1" y2=".8"><stop stop-color="#8df2e7"/><stop offset="1" stop-color="#1db2c9"/></linearGradient>
+  <path id="plate" d="M-85 0 Q-85 -5 -77 -9 L-14 -41 Q0 -48 14 -41 L77 -9 Q93 0 77 9 L14 41 Q0 48 -14 41 L-77 9 Q-85 5 -85 0Z"/>
+  <pattern id="dot" width="15" height="15" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#d0cafa"/></pattern>
+  <radialGradient id="mist"><stop stop-color="#cdc4ff" stop-opacity=".7"/><stop offset="1" stop-color="#eae6ff" stop-opacity="0"/></radialGradient>
+ </defs>
+ <ellipse cx="190" cy="104" rx="168" ry="75" fill="url(#mist)"/>
+ <path fill="url(#dot)" d="M26 29h316v118H26z"/>
+ <g stroke="#afa3ff" stroke-width="1.3" stroke-linejoin="round"><path d="m33 106 58-30 50 25m99 11 47 23 46-24M219 76l77-39 28 14" stroke-dasharray="4 4"/><circle cx="33" cy="106" r="3" fill="white"/><circle cx="333" cy="111" r="3" fill="white"/></g>
+ <g transform="translate(184 113)">
+  <use href="#plate" y="7" fill="url(#edge)"/><use href="#plate" fill="#7965fb" stroke="#9484ff"/>
+  <use href="#plate" y="-15" fill="url(#edge)"/><use href="#plate" y="-21" fill="url(#mid)" stroke="#e3dbff"/>
+  <use href="#plate" y="-38" fill="#b3a7ff" stroke="#998afa"/><use href="#plate" y="-44" fill="url(#face)" stroke="#bdb3ff"/>
+  <g transform="matrix(1 .51 -1 .51 0 -44)" stroke="url(#edge)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+   <path d="m-12 -10 -10 10 10 10M12 -10 22 0 12 10M4 -17 -4 17" stroke="#6947f6"/>
+  </g>
+ </g>
+ <g transform="translate(74 52) scale(.31)"><use href="#plate" y="22" fill="#7051f4"/><use href="#plate" fill="url(#mid)"/><path d="m-21-11 42 22m-42 0 42-22" stroke="white" stroke-width="11" stroke-linecap="round"/></g>
+ <g transform="translate(292 73) scale(.36)"><use href="#plate" y="15" fill="#21aabd"/><use href="#plate" fill="url(#aqua)"/><path d="m-19 1 14 8 25-17" stroke="white" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></g>
+ <g fill="#8874ff"><path d="m255 15 2 7 7 2-7 2-2 7-2-7-7-2 7-2zM92 126l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/></g>
+</svg>

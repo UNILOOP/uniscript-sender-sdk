@@ -87,4 +87,4 @@ jobs:
           test "$(gh api "repos/$GITHUB_REPOSITORY/commits/$TAG" --jq .sha)" = "$GITHUB_SHA"
           gh release create "$TAG" ./* --repo "$GITHUB_REPOSITORY" --verify-tag \
             --title "Uniscript Sender SDKs $TAG" --generate-notes \
-            --notes "See the [installation guides](https://github.com/$GITHUB_REPOSITORY/tree/$TAG#installation). Extract the docs ZIP and open reference/index.html to browse all seven SDKs offline."
+            --notes "See the [installation guides](https://github.com/$GITHUB_REPOSITORY/tree/$TAG#installation). Extract the docs ZIP and open index.html to browse all seven SDKs offline."

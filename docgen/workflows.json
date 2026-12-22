@@ -1,0 +1,288 @@
+{
+  "connect-and-revoke": [
+    [
+      "oauth.authorize",
+      "Start consent",
+      "Use your registered callback. Save the state and PKCE verifier in the initiating browser’s server session."
+    ],
+    [
+      "oauth.callback",
+      "Exchange the code once",
+      "Verify state, then save the grant and connection ID against the correct sender and environment."
+    ],
+    [
+      "v1.auth.test",
+      "Check the connection",
+      "Build a client from the grant and confirm the authenticated identity before enabling orders."
+    ],
+    [
+      "oauth.revoke",
+      "Disconnect on request",
+      "Send the connection ID with the application credentials. Stop using the signing key after revocation."
+    ]
+  ],
+  "catalog-and-pricing": [
+    [
+      "v1.order-selection.offering-catalogs.index",
+      "Choose a catalog entry",
+      "Save the entry UUID from the sender’s catalog. Include dose fulfillment details for dose-based selection."
+    ],
+    [
+      "v1.order-selection.offering-resolution-settings.show",
+      "Read the routing preference",
+      "Use the sender’s default strategy unless this request needs an override."
+    ],
+    [
+      "v1.order-selection.offering-entries.resolution.show.post",
+      "Compare eligible prices",
+      "Send quantity and unit. Check blockers before reading selected_option. Keep pricing.total as a decimal string and handle a missing selection."
+    ],
+    [
+      "orders.build",
+      "Carry the terms into intake",
+      "Reuse the entry and quoted terms. A preview alone does not create an order."
+    ]
+  ],
+  "dose-and-pharmacy-options": [
+    [
+      "v1.order-selection.drugs.search",
+      "Find the drug concept",
+      "Choose the concept matching the prescription and keep its UUID."
+    ],
+    [
+      "v1.order-selection.drugs.fulfillment-options.index",
+      "Inspect fulfillment options",
+      "Check the available forms and units before choosing the dose inputs."
+    ],
+    [
+      "v1.order-selection.dose-resolution.show.post",
+      "Preview the prescribed dose",
+      "Send a variation UUID or a custom amount and unit, plus frequency and days supply. Resolve blockers before showing eligible pharmacy options."
+    ],
+    [
+      "offerings.resolve",
+      "Review the result",
+      "Use the server’s calculated quantities and course total. Keep the original dose terms for submission."
+    ]
+  ],
+  "submit-and-track": [
+    [
+      "orders.build",
+      "Build the order",
+      "Use the selected offering, patient and prescriber. Save the external order ID, payload and an idempotency key together."
+    ],
+    [
+      "v1.orders.store",
+      "Submit once",
+      "Keep the receipt. After a timeout, retry only with the same key and identical body. A conflict requires reconciliation."
+    ],
+    [
+      "orders.track",
+      "Check for patient selection",
+      "When order_uuid is null, follow the pending draft. Wait for an order UUID before requesting the order."
+    ],
+    [
+      "v1.orders.show",
+      "Read the current order",
+      "Use the returned UUID. Follow later status changes through signed webhook events."
+    ],
+    [
+      "v1.orders.fulfillment",
+      "Check fulfillment",
+      "Read shipment and fulfillment updates separately from intake acceptance."
+    ]
+  ],
+  "patient-choice": [
+    [
+      "v1.orders.store",
+      "Request patient choice",
+      "Use patient_selects on the order. Save order_draft.uuid if the response is awaiting_patient_selection."
+    ],
+    [
+      "v1.order-drafts.show",
+      "Follow the invitation",
+      "Read patient_selection.status. While pending, wait for the patient and check again with a bounded delay."
+    ],
+    [
+      "v1.orders.show",
+      "Continue with the confirmed order",
+      "When the draft returns an order, retrieve its UUID. Never create a second order to poll for a choice."
+    ]
+  ],
+  "documents-and-attachments": [
+    [
+      "v1.orders.attachments.store",
+      "Attach a file",
+      "Use a permitted upload reference and retain the attachment identifier."
+    ],
+    [
+      "v1.orders.attachments.replace",
+      "Replace a superseded file",
+      "Use the attachment identifier on the original order when replacing its contents."
+    ],
+    [
+      "v1.orders.document-references.store",
+      "Link an external document",
+      "Use a document reference for material hosted outside Uniscript."
+    ],
+    [
+      "v1.orders.document-references.index",
+      "Check linked documents",
+      "Read the current references and expire access when it is no longer needed."
+    ]
+  ],
+  "fulfillment-and-evidence": [
+    [
+      "v1.orders.fulfillment-eligibility",
+      "Check the source order",
+      "Confirm eligibility and collect the source medication identifiers."
+    ],
+    [
+      "v1.fulfillment-requests.preview",
+      "Preview the request",
+      "Check blockers and quoted terms for the requested fulfillment type."
+    ],
+    [
+      "v1.fulfillment-requests.store",
+      "Submit the request",
+      "Keep the external request ID and idempotency key. Save the returned request UUID and version."
+    ],
+    [
+      "v1.fulfillment-requests.show",
+      "Follow its status",
+      "Fetch the latest state before accepting a quote, changing routing or cancelling."
+    ],
+    [
+      "v1.fulfillment-requests.evidence",
+      "Download reshipment evidence",
+      "For a reshipment with evidence, use its request and attachment IDs. Handle the result as binary content."
+    ]
+  ],
+  "webhook-lifecycle": [
+    [
+      "v1.webhook-events.index",
+      "Choose events",
+      "List events with active installation credentials and select only the events your application handles."
+    ],
+    [
+      "v1.webhook-endpoints.store",
+      "Register your receiver",
+      "Supply the approved HTTPS endpoint and subscriptions. Save the signing secret immediately."
+    ],
+    [
+      "webhooks.verify",
+      "Verify before parsing",
+      "Check the original bytes, signature and timestamp. Deduplicate by installation and event ID."
+    ],
+    [
+      "v1.webhook-endpoints.test",
+      "Send a test event",
+      "An accepted test request queues delivery. Confirm that your receiver processes it."
+    ],
+    [
+      "v1.webhook-endpoints.deliveries",
+      "Inspect deliveries",
+      "Review failed attempts before replaying a delivery."
+    ]
+  ],
+  "erx-acceptance": [
+    [
+      "v1.erx.pharmacies.capabilities.show",
+      "Confirm pharmacy support",
+      "Check that the destination supports the intended message type."
+    ],
+    [
+      "v1.erx.pharmacies.routing-profile.show",
+      "Read routing details",
+      "Use the destination profile and required identifiers for this transaction."
+    ],
+    [
+      "v1.controlled-substance.attestation-gate.store",
+      "Check attestation when applicable",
+      "For controlled substances, stop if the required attestation is missing or rejected."
+    ],
+    [
+      "v1.erx.messages.store",
+      "Submit an approved message",
+      "Save the message UUID and references.transaction_uuid for reconciliation."
+    ],
+    [
+      "v1.erx.transactions.show",
+      "Reconcile the transaction",
+      "Use the transaction status to distinguish submission from downstream acceptance."
+    ]
+  ],
+  "oauth-code-reuse": [
+    [
+      "oauth.authorize",
+      "Create a fresh session",
+      "Generate a unique state and PKCE verifier for each consent attempt."
+    ],
+    [
+      "oauth.callback",
+      "Consume state atomically",
+      "Allow one callback to use the saved verifier. Reject duplicate callbacks before the token exchange."
+    ],
+    [
+      "errors",
+      "Recover from a reused code",
+      "If Uniscript reports invalid_grant, discard the invalidated grant and start a new consent flow."
+    ]
+  ],
+  "direct-access": [
+    [
+      "credentials",
+      "Configure one sender",
+      "Obtain a key identifier and secret from the sender portal. Store the secret server-side."
+    ],
+    [
+      "v1.auth.test",
+      "Verify the key",
+      "Confirm authenticated is true and the environment matches the intended account."
+    ],
+    [
+      "v1.pharmacies.index",
+      "Check access to pharmacies",
+      "Use a key with pharmacies:read. A successful authentication check alone does not grant this permission."
+    ]
+  ],
+  "discovery": [
+    [
+      "v1.pharmacies.index",
+      "Find a pharmacy",
+      "Start with the pharmacies available to this sender."
+    ],
+    [
+      "v1.pharmacies.capabilities.index",
+      "Check capabilities",
+      "Review what the pharmacy supports before choosing a location."
+    ],
+    [
+      "v1.order-selection.pharmacy-locations.index",
+      "Choose a location",
+      "Use the location UUID for the catalog lookup."
+    ],
+    [
+      "v1.order-selection.pharmacy-locations.catalog.index",
+      "Search the catalog",
+      "Filter the catalog and retain the entry identifier for price or dose resolution."
+    ]
+  ],
+  "uniemr": [
+    [
+      "v1.auth.test",
+      "Check the integration identity",
+      "Use a credential provisioned specifically for UniEMR. Ordinary sender credentials can return 403."
+    ],
+    [
+      "v1.integrations.uniemr.webhook.update",
+      "Configure the destination",
+      "Supply your HTTPS webhook URL. Save one_time_secret.plaintext_once if present and retain the existing secret if omitted."
+    ],
+    [
+      "webhooks.verify",
+      "Verify signed deliveries",
+      "Read the raw body and verify the signature before dispatching the event."
+    ]
+  ]
+}

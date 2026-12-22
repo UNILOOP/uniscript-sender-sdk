@@ -2,7 +2,7 @@
 
 Go 1.22+ · standard library only · server-side use
 
-[Browse the SDK reference and examples](https://uniloop.github.io/uniscript-sender-sdk/go/)
+[Browse the SDK reference and examples](https://docs.uniscript.com/go/)
 
 ## Install from GitHub Releases
 

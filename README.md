@@ -2,9 +2,9 @@
 
 Choose a server SDK to connect a sender, preview a prescription, submit an order and handle changes through signed webhooks. Each package exposes the same 73 HTTP operations. Each [GitHub release](https://github.com/UNILOOP/uniscript-sender-sdk/releases) includes installable packages and offline documentation.
 
-**[Browse the developer documentation](https://uniloop.github.io/uniscript-sender-sdk/)** · [OAuth setup](https://uniloop.github.io/uniscript-sender-sdk/#oauth.authorize) · [Order creation](https://uniloop.github.io/uniscript-sender-sdk/#v1.orders.store)
+**[Browse the developer documentation](https://docs.uniscript.com/)** · [OAuth setup](https://docs.uniscript.com/#oauth.authorize) · [Order creation](https://docs.uniscript.com/#client.orders.create)
 
-Use the language selector to switch between the HTTP reference and any SDK while keeping your place. The site updates from `main`. For documentation pinned to an SDK version, use that release’s docs ZIP.
+The quickstart opens in Python. Choose another language to see the same workflow with its SDK methods, usage and response examples. Select HTTP for endpoint details. The site updates from `main`. For documentation pinned to an SDK version, use that release’s docs ZIP.
 
 ## Installation
 
@@ -20,7 +20,7 @@ Choose a language and run its installation block in your application directory. 
 | [PHP](sdks/php/README.md#install-from-github-releases) | PHP 8.2+ with curl | Composer ZIP |
 | [.NET](sdks/dotnet/README.md#install-from-github-releases) | .NET 8+ | NuGet package |
 
-For offline help, extract the full docs ZIP and open `reference/index.html`. Use the language selector to switch SDKs. To verify a downloaded asset on Linux, download `SHA256SUMS` alongside it and run `sha256sum --check --ignore-missing SHA256SUMS`.
+For offline help, extract the full docs ZIP and open `index.html`. Use the language selector to switch SDKs. To verify a downloaded asset on Linux, download `SHA256SUMS` alongside it and run `sha256sum --check --ignore-missing SHA256SUMS`.
 
 ## Hosted environments
 
@@ -133,7 +133,7 @@ client.auth.test()
 
 Use actual native calls in independently tested example files. Keep installation and import instructions in the setup example. `python -m docgen --features` lists every required ID. Each language needs one described block for each guide, workflow and HTTP operation. The generator rejects missing, duplicate, unknown, empty and unterminated blocks. It embeds snippets directly from source, plus shared parameter lists, input examples, response schemas and signed event examples. Event pages share the verifier example. Run native tests to check example behavior. The generator checks coverage and extracts text without executing examples.
 
-`make docs SDK=python` builds one native reference. `make docs-all` requires all seven. Use `make docs-archive` to produce `build/sender-docs.zip`. Extract the entire archive and open `reference/index.html` to switch languages while keeping the current operation. CI uploads the combined reference as the sender-docs artifact. Generated output is ignored by Git.
+`make docs SDK=python` builds one native reference. `make docs-all` requires all seven. Use `make docs-archive` to produce `build/sender-docs.zip`. Extract the entire archive and open `index.html` to switch languages while keeping the current operation. CI uploads the combined reference as the sender-docs artifact. Generated output is ignored by Git.
 
 ## Refresh the contract
 

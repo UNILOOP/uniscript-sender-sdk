@@ -2,7 +2,7 @@
 
 A server-side ESM client for Node 22.6+ with TypeScript declarations and no runtime dependencies. It covers all 73 sender operations. The SDK selects the hosted origin automatically.
 
-[Browse the SDK reference and examples](https://uniloop.github.io/uniscript-sender-sdk/node/)
+[Browse the SDK reference and examples](https://docs.uniscript.com/node/)
 
 ## Install from GitHub Releases
 

@@ -22,7 +22,7 @@ verify-all: test parity-test docs-all
 parity-test:
 	SENDER_COMPARE_NATIVE=1 $(PYTHON) -m unittest discover -s tests -p parallel.py -v
 docs-archive: docs-all
-	cd build/docs && $(PYTHON) -m zipfile -c ../sender-docs.zip reference $(LANGUAGES)
+	cd build/docs && $(PYTHON) -m zipfile -c ../sender-docs.zip index.html reference $(LANGUAGES)
 parallel-test:
 	$(PYTHON) -m unittest discover -s tests -p parallel.py
 .PHONY: app-test
