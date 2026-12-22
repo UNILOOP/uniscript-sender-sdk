@@ -84,6 +84,48 @@
         "title": "PharmacyIdentifierType",
         "type": "string"
       },
+      "SenderAmendment": {
+        "properties": {
+          "amendment_uuid": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "order_uuid": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "reason_code": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "request_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "requested_at": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "status": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [],
+        "type": "object"
+      },
       "SenderAuthorization": {
         "properties": {
           "client_id": {
@@ -175,6 +217,156 @@
         "required": [],
         "type": "object"
       },
+      "SenderCatalogItem": {
+        "properties": {
+          "display_name": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "is_otc": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "pharmacy_drug_item_uuid": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "requires_prescription": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "status": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "type": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "uuid": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [],
+        "type": "object"
+      },
+      "SenderDelivery": {
+        "properties": {
+          "attempt_count": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "created_at": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "delivered_at": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "event_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "event_type": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "http_status": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "is_test": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "status": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "uuid": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [],
+        "type": "object"
+      },
+      "SenderDocument": {
+        "properties": {
+          "document_format": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "mapped_document_type": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "order_uuid": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "source_system": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "status": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "uuid": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [],
+        "type": "object"
+      },
       "SenderDose": {
         "properties": {
           "blockers": {
@@ -198,9 +390,75 @@
           },
           "options": {
             "items": {
-              "type": "object"
+              "$ref": "#/components/schemas/SenderOption"
             },
             "type": "array"
+          }
+        },
+        "required": [],
+        "type": "object"
+      },
+      "SenderEndpoint": {
+        "properties": {
+          "environment": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "external_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "health": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "name": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "secret_version": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "status": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "subscriptions": {
+            "type": [
+              "array",
+              "null"
+            ]
+          },
+          "updated_at": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "url": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "uuid": {
+            "type": [
+              "string",
+              "null"
+            ]
           }
         },
         "required": [],
@@ -220,6 +478,73 @@
           },
           "meta": {
             "$ref": "#/components/schemas/SenderMeta"
+          }
+        },
+        "required": [],
+        "type": "object"
+      },
+      "SenderFulfillment": {
+        "properties": {
+          "actions": {
+            "type": [
+              "array",
+              "null"
+            ]
+          },
+          "evidence": {
+            "type": [
+              "array",
+              "null"
+            ]
+          },
+          "fulfillment_order_uuid": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "items": {
+            "type": [
+              "array",
+              "null"
+            ]
+          },
+          "options": {
+            "type": [
+              "array",
+              "null"
+            ]
+          },
+          "pharmacy_location_uuid": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "quote": {},
+          "source_order_uuid": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "status": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "uuid": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "version": {
+            "type": [
+              "integer",
+              "null"
+            ]
           }
         },
         "required": [],
@@ -345,6 +670,78 @@
           }
         ]
       },
+      "SenderMessage": {
+        "properties": {
+          "current_state": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "environment": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "message_uuid": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "processing_status": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "standard": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "status": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "transaction_type": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "transaction_uuid": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "uuid": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "validation_status": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "version": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [],
+        "type": "object"
+      },
       "SenderMeta": {
         "properties": {
           "idempotency": {
@@ -386,18 +783,188 @@
         "title": "SenderMode",
         "type": "string"
       },
+      "SenderOption": {
+        "properties": {
+          "eligible": {
+            "type": "boolean"
+          },
+          "location": {
+            "properties": {
+              "display_name": {
+                "type": "string"
+              },
+              "uuid": {
+                "format": "uuid",
+                "type": "string"
+              }
+            },
+            "required": [],
+            "type": "object"
+          },
+          "offering_option_uuid": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "option_uuid": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "pharmacy_location_uuid": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "plan": {
+            "type": [
+              "object",
+              "null"
+            ]
+          },
+          "pricing": {
+            "properties": {
+              "currency": {
+                "type": "string"
+              },
+              "shipping_cents": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "total_cents": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "unit_price_cents": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              }
+            },
+            "type": [
+              "object",
+              "null"
+            ]
+          }
+        },
+        "required": [],
+        "type": "object"
+      },
+      "SenderOrder": {
+        "properties": {
+          "external_order_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "links": {
+            "type": [
+              "object",
+              "null"
+            ]
+          },
+          "order_uuid": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "otc_cycle": {
+            "type": [
+              "object",
+              "null"
+            ]
+          },
+          "status": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [],
+        "type": "object"
+      },
+      "SenderPharmacy": {
+        "properties": {
+          "display_name": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "location_key": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "location_uuid": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "organization_uuid": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "pharmacy_profile_uuid": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [],
+        "type": "object"
+      },
+      "SenderReroute": {
+        "properties": {
+          "decision_code": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "order_status": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "order_uuid": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "reroute_request_uuid": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "reroute_status": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [],
+        "type": "object"
+      },
       "SenderResolution": {
         "properties": {
           "candidates": {
             "items": {
-              "properties": {
-                "option_uuid": {
-                  "format": "uuid",
-                  "type": "string"
-                }
-              },
-              "required": [],
-              "type": "object"
+              "$ref": "#/components/schemas/SenderOption"
             },
             "type": "array"
           },
@@ -406,6 +973,19 @@
           },
           "entry": {
             "type": "object"
+          },
+          "resolution_strategy": {
+            "type": "string"
+          },
+          "selected_option": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/SenderOption"
+              },
+              {
+                "type": "null"
+              }
+            ]
           },
           "selected_option_uuid": {
             "type": [
@@ -549,6 +1129,7 @@
           },
           {}
         ],
+        "summary": "Disconnect an OAuth installation",
         "tags": [
           "OAuthRevocation"
         ],
@@ -664,6 +1245,7 @@
           },
           {}
         ],
+        "summary": "Exchange an authorization code",
         "tags": [
           "OAuthToken"
         ],
@@ -1001,11 +1583,34 @@
                 "schema": {
                   "properties": {
                     "data": {
-                      "type": [
-                        "object",
-                        "array",
-                        "null"
-                      ]
+                      "properties": {
+                        "sender_mode": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "sender_type": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "uuid": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "verification_status": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        }
+                      },
+                      "required": [],
+                      "type": "object"
                     },
                     "links": {
                       "type": "object"
@@ -1036,6 +1641,7 @@
           }
         },
         "security": [],
+        "summary": "Register a sender organization",
         "tags": [
           "SenderRegistration"
         ],
@@ -1120,6 +1726,7 @@
             "Timestamp": []
           }
         ],
+        "summary": "Test signed credentials",
         "tags": [
           "ApiV1AuthTest"
         ],
@@ -1403,11 +2010,24 @@
                 "schema": {
                   "properties": {
                     "data": {
-                      "type": [
-                        "object",
-                        "array",
-                        "null"
-                      ]
+                      "properties": {
+                        "accepted": {
+                          "type": [
+                            "boolean",
+                            "null"
+                          ]
+                        },
+                        "domain_processing_deferred": {
+                          "type": [
+                            "boolean",
+                            "null"
+                          ]
+                        },
+                        "envelope": {},
+                        "pdmp_metadata": {}
+                      },
+                      "required": [],
+                      "type": "object"
                     },
                     "links": {
                       "type": "object"
@@ -1446,6 +2066,7 @@
             "Timestamp": []
           }
         ],
+        "summary": "Check controlled substance attestation",
         "tags": [
           "ControlledSubstanceAttestationGate"
         ],
@@ -1709,11 +2330,10 @@
                 "schema": {
                   "properties": {
                     "data": {
-                      "type": [
-                        "object",
-                        "array",
-                        "null"
-                      ]
+                      "items": {
+                        "$ref": "#/components/schemas/SenderCatalogItem"
+                      },
+                      "type": "array"
                     },
                     "links": {
                       "type": "object"
@@ -1752,7 +2372,7 @@
             "Timestamp": []
           }
         ],
-        "summary": "Search sender-visible drug catalog records",
+        "summary": "Search drugs",
         "tags": [
           "DrugSearch"
         ],
@@ -1844,11 +2464,44 @@
                 "schema": {
                   "properties": {
                     "data": {
-                      "type": [
-                        "object",
-                        "array",
-                        "null"
-                      ]
+                      "items": {
+                        "properties": {
+                          "match_type": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "public_quantity": {},
+                          "source": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "status": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "uuid": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "visibility": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          }
+                        },
+                        "required": [],
+                        "type": "object"
+                      },
+                      "type": "array"
                     },
                     "links": {
                       "type": "object"
@@ -1887,7 +2540,7 @@
             "Timestamp": []
           }
         ],
-        "summary": "Return sender-visible pharmacy availability for a drug concept",
+        "summary": "Check drug availability",
         "tags": [
           "DrugAvailability"
         ],
@@ -1966,11 +2619,37 @@
                 "schema": {
                   "properties": {
                     "data": {
-                      "type": [
-                        "object",
-                        "array",
-                        "null"
-                      ]
+                      "items": {
+                        "properties": {
+                          "group_type": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "label": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "mappings": {
+                            "type": [
+                              "array",
+                              "null"
+                            ]
+                          },
+                          "result_count": {
+                            "type": [
+                              "integer",
+                              "null"
+                            ]
+                          }
+                        },
+                        "required": [],
+                        "type": "object"
+                      },
+                      "type": "array"
                     },
                     "links": {
                       "type": "object"
@@ -2009,7 +2688,7 @@
             "Timestamp": []
           }
         ],
-        "summary": "Return sender-visible approved alternatives for a drug concept",
+        "summary": "List drug alternatives",
         "tags": [
           "DrugAlternatives"
         ],
@@ -2387,11 +3066,7 @@
                 "schema": {
                   "properties": {
                     "data": {
-                      "type": [
-                        "object",
-                        "array",
-                        "null"
-                      ]
+                      "$ref": "#/components/schemas/SenderMessage"
                     },
                     "links": {
                       "type": "object"
@@ -2416,11 +3091,7 @@
                 "schema": {
                   "properties": {
                     "data": {
-                      "type": [
-                        "object",
-                        "array",
-                        "null"
-                      ]
+                      "$ref": "#/components/schemas/SenderMessage"
                     },
                     "links": {
                       "type": "object"
@@ -2459,6 +3130,7 @@
             "Timestamp": []
           }
         ],
+        "summary": "Submit an inbound eRx envelope",
         "tags": [
           "InboundErxAcceptance"
         ],
@@ -2479,7 +3151,16 @@
     "/api/v1/erx/messages": {
       "post": {
         "operationId": "v1.erx.messages.store",
-        "parameters": [],
+        "parameters": [
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
         "requestBody": {
           "content": {
             "application/json": {
@@ -2860,11 +3541,7 @@
                 "schema": {
                   "properties": {
                     "data": {
-                      "type": [
-                        "object",
-                        "array",
-                        "null"
-                      ]
+                      "$ref": "#/components/schemas/SenderMessage"
                     },
                     "links": {
                       "type": "object"
@@ -2889,11 +3566,7 @@
                 "schema": {
                   "properties": {
                     "data": {
-                      "type": [
-                        "object",
-                        "array",
-                        "null"
-                      ]
+                      "$ref": "#/components/schemas/SenderMessage"
                     },
                     "links": {
                       "type": "object"
@@ -2932,13 +3605,14 @@
             "Timestamp": []
           }
         ],
+        "summary": "Submit an eRx message",
         "tags": [
           "ErxMessageIntake"
         ],
         "x-sender": {
           "access": "signed",
           "handler": "ErxMessageIntakeController@store",
-          "idempotency": "unspecified",
+          "idempotency": "optional",
           "method": "POST",
           "path": "/api/v1/erx/messages",
           "scope": "erx.messages:create",
@@ -2970,11 +3644,7 @@
                 "schema": {
                   "properties": {
                     "data": {
-                      "type": [
-                        "object",
-                        "array",
-                        "null"
-                      ]
+                      "$ref": "#/components/schemas/SenderMessage"
                     },
                     "links": {
                       "type": "object"
@@ -3013,6 +3683,7 @@
             "Timestamp": []
           }
         ],
+        "summary": "Read eRx message status",
         "tags": [
           "ErxMessageStatus"
         ],
@@ -3175,11 +3846,34 @@
                 "schema": {
                   "properties": {
                     "data": {
-                      "type": [
-                        "object",
-                        "array",
-                        "null"
-                      ]
+                      "properties": {
+                        "environment": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "epcs_ready": {
+                          "type": [
+                            "boolean",
+                            "null"
+                          ]
+                        },
+                        "supported_versions": {
+                          "type": [
+                            "array",
+                            "null"
+                          ]
+                        },
+                        "uuid": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        }
+                      },
+                      "required": [],
+                      "type": "object"
                     },
                     "links": {
                       "type": "object"
@@ -3218,7 +3912,7 @@
             "Timestamp": []
           }
         ],
-        "summary": "Sender-safe resolved eRx capability matrix for a pharmacy location",
+        "summary": "Read eRx pharmacy capabilities",
         "tags": [
           "ErxPharmacyCapability"
         ],
@@ -3380,11 +4074,17 @@
                 "schema": {
                   "properties": {
                     "data": {
-                      "type": [
-                        "object",
-                        "array",
-                        "null"
-                      ]
+                      "properties": {
+                        "pharmacy_uuid": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "routing_profile": {}
+                      },
+                      "required": [],
+                      "type": "object"
                     },
                     "links": {
                       "type": "object"
@@ -3423,6 +4123,7 @@
             "Timestamp": []
           }
         ],
+        "summary": "Read the eRx routing profile",
         "tags": [
           "PharmacyLookup"
         ],
@@ -3460,11 +4161,7 @@
                 "schema": {
                   "properties": {
                     "data": {
-                      "type": [
-                        "object",
-                        "array",
-                        "null"
-                      ]
+                      "$ref": "#/components/schemas/SenderMessage"
                     },
                     "links": {
                       "type": "object"
@@ -3503,6 +4200,7 @@
             "Timestamp": []
           }
         ],
+        "summary": "Read transaction status",
         "tags": [
           "ErxTransactionStatus"
         ],
@@ -3547,11 +4245,10 @@
                 "schema": {
                   "properties": {
                     "data": {
-                      "type": [
-                        "object",
-                        "array",
-                        "null"
-                      ]
+                      "items": {
+                        "$ref": "#/components/schemas/SenderFulfillment"
+                      },
+                      "type": "array"
                     },
                     "links": {
                       "type": "object"
@@ -3590,6 +4287,7 @@
             "Timestamp": []
           }
         ],
+        "summary": "List fulfillment requests",
         "tags": [
           "OrderFulfillmentRequest"
         ],
@@ -3826,11 +4524,7 @@
                 "schema": {
                   "properties": {
                     "data": {
-                      "type": [
-                        "object",
-                        "array",
-                        "null"
-                      ]
+                      "$ref": "#/components/schemas/SenderFulfillment"
                     },
                     "links": {
                       "type": "object"
@@ -3855,11 +4549,7 @@
                 "schema": {
                   "properties": {
                     "data": {
-                      "type": [
-                        "object",
-                        "array",
-                        "null"
-                      ]
+                      "$ref": "#/components/schemas/SenderFulfillment"
                     },
                     "links": {
                       "type": "object"
@@ -3898,6 +4588,7 @@
             "Timestamp": []
           }
         ],
+        "summary": "Create a fulfillment request",
         "tags": [
           "OrderFulfillmentRequest"
         ],
@@ -4127,11 +4818,28 @@
                 "schema": {
                   "properties": {
                     "data": {
-                      "type": [
-                        "object",
-                        "array",
-                        "null"
-                      ]
+                      "properties": {
+                        "blocker": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "options": {
+                          "type": [
+                            "array",
+                            "null"
+                          ]
+                        },
+                        "patient_version": {
+                          "type": [
+                            "integer",
+                            "null"
+                          ]
+                        }
+                      },
+                      "required": [],
+                      "type": "object"
                     },
                     "links": {
                       "type": "object"
@@ -4170,6 +4878,7 @@
             "Timestamp": []
           }
         ],
+        "summary": "Preview fulfillment options",
         "tags": [
           "OrderFulfillmentRequest"
         ],
@@ -4207,11 +4916,7 @@
                 "schema": {
                   "properties": {
                     "data": {
-                      "type": [
-                        "object",
-                        "array",
-                        "null"
-                      ]
+                      "$ref": "#/components/schemas/SenderFulfillment"
                     },
                     "links": {
                       "type": "object"
@@ -4250,6 +4955,7 @@
             "Timestamp": []
           }
         ],
+        "summary": "Read a fulfillment request",
         "tags": [
           "OrderFulfillmentRequest"
         ],
@@ -4453,11 +5159,7 @@
                 "schema": {
                   "properties": {
                     "data": {
-                      "type": [
-                        "object",
-                        "array",
-                        "null"
-                      ]
+                      "$ref": "#/components/schemas/SenderFulfillment"
                     },
                     "links": {
                       "type": "object"
@@ -4496,6 +5198,7 @@
             "Timestamp": []
           }
         ],
+        "summary": "Accept a fulfillment quote",
         "tags": [
           "OrderFulfillmentRequest"
         ],
@@ -4698,11 +5401,7 @@
                 "schema": {
                   "properties": {
                     "data": {
-                      "type": [
-                        "object",
-                        "array",
-                        "null"
-                      ]
+                      "$ref": "#/components/schemas/SenderFulfillment"
                     },
                     "links": {
                       "type": "object"
@@ -4741,6 +5440,7 @@
             "Timestamp": []
           }
         ],
+        "summary": "Cancel a fulfillment request",
         "tags": [
           "OrderFulfillmentRequest"
         ],
@@ -4832,11 +5532,7 @@
                 "schema": {
                   "properties": {
                     "data": {
-                      "type": [
-                        "object",
-                        "array",
-                        "null"
-                      ]
+                      "$ref": "#/components/schemas/SenderFulfillment"
                     },
                     "links": {
                       "type": "object"
@@ -4875,6 +5571,7 @@
             "Timestamp": []
           }
         ],
+        "summary": "Update evidence",
         "tags": [
           "OrderFulfillmentRequest"
         ],
@@ -4965,7 +5662,7 @@
             "Timestamp": []
           }
         ],
-        "summary": "Download one incident evidence file",
+        "summary": "Download evidence",
         "tags": [
           "OrderFulfillmentRequest"
         ],
@@ -5169,11 +5866,7 @@
                 "schema": {
                   "properties": {
                     "data": {
-                      "type": [
-                        "object",
-                        "array",
-                        "null"
-                      ]
+                      "$ref": "#/components/schemas/SenderFulfillment"
                     },
                     "links": {
                       "type": "object"
@@ -5212,6 +5905,7 @@
             "Timestamp": []
           }
         ],
+        "summary": "Reroute a fulfillment request",
         "tags": [
           "OrderFulfillmentRequest"
         ],
@@ -5281,11 +5975,22 @@
                 "schema": {
                   "properties": {
                     "data": {
-                      "type": [
-                        "object",
-                        "array",
-                        "null"
-                      ]
+                      "properties": {
+                        "endpoint": {
+                          "type": [
+                            "object",
+                            "null"
+                          ]
+                        },
+                        "one_time_secret": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        }
+                      },
+                      "required": [],
+                      "type": "object"
                     },
                     "links": {
                       "type": "object"
@@ -5310,11 +6015,22 @@
                 "schema": {
                   "properties": {
                     "data": {
-                      "type": [
-                        "object",
-                        "array",
-                        "null"
-                      ]
+                      "properties": {
+                        "endpoint": {
+                          "type": [
+                            "object",
+                            "null"
+                          ]
+                        },
+                        "one_time_secret": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        }
+                      },
+                      "required": [],
+                      "type": "object"
                     },
                     "links": {
                       "type": "object"
@@ -5353,6 +6069,7 @@
             "Timestamp": []
           }
         ],
+        "summary": "Configure the UniEMR webhook",
         "tags": [
           "UniemrWebhook"
         ],
@@ -5392,11 +6109,37 @@
                 "schema": {
                   "properties": {
                     "data": {
-                      "type": [
-                        "object",
-                        "array",
-                        "null"
-                      ]
+                      "items": {
+                        "properties": {
+                          "created_at": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "external_order_id": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "status": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "uuid": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          }
+                        },
+                        "required": [],
+                        "type": "object"
+                      },
+                      "type": "array"
                     },
                     "links": {
                       "type": "object"
@@ -5435,6 +6178,7 @@
             "Timestamp": []
           }
         ],
+        "summary": "Find drafts by external order ID",
         "tags": [
           "OrderDraftStatus"
         ],
@@ -5529,6 +6273,7 @@
             "Timestamp": []
           }
         ],
+        "summary": "Read draft and patient choice",
         "tags": [
           "OrderDraftStatus"
         ],
@@ -5951,7 +6696,7 @@
             "Timestamp": []
           }
         ],
-        "summary": "Preview dose-aware fulfillment options for a drug concept",
+        "summary": "Preview dose by query",
         "tags": [
           "OrderSelectionDoseResolution"
         ],
@@ -6268,7 +7013,7 @@
             "Timestamp": []
           }
         ],
-        "summary": "Preview dose-aware fulfillment options for a drug concept",
+        "summary": "Preview dose by JSON",
         "tags": [
           "OrderSelectionDoseResolution"
         ],
@@ -6340,11 +7085,10 @@
                 "schema": {
                   "properties": {
                     "data": {
-                      "type": [
-                        "object",
-                        "array",
-                        "null"
-                      ]
+                      "items": {
+                        "$ref": "#/components/schemas/SenderCatalogItem"
+                      },
+                      "type": "array"
                     },
                     "links": {
                       "type": "object"
@@ -6383,7 +7127,7 @@
             "Timestamp": []
           }
         ],
-        "summary": "Search drugs for order selection",
+        "summary": "Find orderable drugs",
         "tags": [
           "OrderSelectionDrugSearch"
         ],
@@ -6460,11 +7204,25 @@
                 "schema": {
                   "properties": {
                     "data": {
-                      "type": [
-                        "object",
-                        "array",
-                        "null"
-                      ]
+                      "items": {
+                        "properties": {
+                          "option": {
+                            "type": [
+                              "object",
+                              "null"
+                            ]
+                          },
+                          "type": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          }
+                        },
+                        "required": [],
+                        "type": "object"
+                      },
+                      "type": "array"
                     },
                     "links": {
                       "type": "object"
@@ -6503,6 +7261,7 @@
             "Timestamp": []
           }
         ],
+        "summary": "List fulfillment options by drug",
         "tags": [
           "OrderSelectionFulfillmentOption"
         ],
@@ -6625,7 +7384,7 @@
             "Timestamp": []
           }
         ],
-        "summary": "List active offering catalogs for order selection",
+        "summary": "Browse offering catalogs",
         "tags": [
           "OrderSelectionOfferingCatalog"
         ],
@@ -7042,7 +7801,7 @@
             "Timestamp": []
           }
         ],
-        "summary": "Preview the fulfillment resolution for an offering entry",
+        "summary": "Resolve an offering by query",
         "tags": [
           "OrderSelectionOfferingCatalog"
         ],
@@ -7362,7 +8121,7 @@
             "Timestamp": []
           }
         ],
-        "summary": "Preview the fulfillment resolution for an offering entry",
+        "summary": "Resolve an offering by JSON",
         "tags": [
           "OrderSelectionOfferingCatalog"
         ],
@@ -7447,6 +8206,7 @@
             "Timestamp": []
           }
         ],
+        "summary": "Read the default routing strategy",
         "tags": [
           "SenderOfferingResolutionSetting"
         ],
@@ -7557,6 +8317,7 @@
             "Timestamp": []
           }
         ],
+        "summary": "Change the default routing strategy",
         "tags": [
           "SenderOfferingResolutionSetting"
         ],
@@ -7627,11 +8388,43 @@
                 "schema": {
                   "properties": {
                     "data": {
-                      "type": [
-                        "object",
-                        "array",
-                        "null"
-                      ]
+                      "items": {
+                        "properties": {
+                          "accepting_orders": {
+                            "type": [
+                              "boolean",
+                              "null"
+                            ]
+                          },
+                          "city": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "display_name": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "state": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "uuid": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          }
+                        },
+                        "required": [],
+                        "type": "object"
+                      },
+                      "type": "array"
                     },
                     "links": {
                       "type": "object"
@@ -7670,6 +8463,7 @@
             "Timestamp": []
           }
         ],
+        "summary": "Find selectable pharmacy locations",
         "tags": [
           "OrderSelectionPharmacyLocation"
         ],
@@ -7750,11 +8544,10 @@
                 "schema": {
                   "properties": {
                     "data": {
-                      "type": [
-                        "object",
-                        "array",
-                        "null"
-                      ]
+                      "items": {
+                        "$ref": "#/components/schemas/SenderCatalogItem"
+                      },
+                      "type": "array"
                     },
                     "links": {
                       "type": "object"
@@ -7793,6 +8586,7 @@
             "Timestamp": []
           }
         ],
+        "summary": "Browse a location catalog",
         "tags": [
           "OrderSelectionLocationCatalog"
         ],
@@ -8076,11 +8870,10 @@
                 "schema": {
                   "properties": {
                     "data": {
-                      "type": [
-                        "object",
-                        "array",
-                        "null"
-                      ]
+                      "items": {
+                        "$ref": "#/components/schemas/SenderOrder"
+                      },
+                      "type": "array"
                     },
                     "links": {
                       "type": "object"
@@ -8119,6 +8912,7 @@
             "Timestamp": []
           }
         ],
+        "summary": "List orders",
         "tags": [
           "Order"
         ],
@@ -10167,6 +10961,7 @@
             "Timestamp": []
           }
         ],
+        "summary": "Submit an order",
         "tags": [
           "OrderIntake"
         ],
@@ -10206,11 +11001,7 @@
                 "schema": {
                   "properties": {
                     "data": {
-                      "type": [
-                        "object",
-                        "array",
-                        "null"
-                      ]
+                      "$ref": "#/components/schemas/SenderOrder"
                     },
                     "links": {
                       "type": "object"
@@ -10249,6 +11040,7 @@
             "Timestamp": []
           }
         ],
+        "summary": "Read an order",
         "tags": [
           "Order"
         ],
@@ -10287,11 +11079,10 @@
                 "schema": {
                   "properties": {
                     "data": {
-                      "type": [
-                        "object",
-                        "array",
-                        "null"
-                      ]
+                      "items": {
+                        "$ref": "#/components/schemas/SenderAmendment"
+                      },
+                      "type": "array"
                     },
                     "links": {
                       "type": "object"
@@ -10330,6 +11121,7 @@
             "Timestamp": []
           }
         ],
+        "summary": "List amendments",
         "tags": [
           "OrderAmendment"
         ],
@@ -10428,11 +11220,7 @@
                 "schema": {
                   "properties": {
                     "data": {
-                      "type": [
-                        "object",
-                        "array",
-                        "null"
-                      ]
+                      "$ref": "#/components/schemas/SenderAmendment"
                     },
                     "links": {
                       "type": "object"
@@ -10457,11 +11245,7 @@
                 "schema": {
                   "properties": {
                     "data": {
-                      "type": [
-                        "object",
-                        "array",
-                        "null"
-                      ]
+                      "$ref": "#/components/schemas/SenderAmendment"
                     },
                     "links": {
                       "type": "object"
@@ -10500,6 +11284,7 @@
             "Timestamp": []
           }
         ],
+        "summary": "Submit an amendment",
         "tags": [
           "OrderAmendment"
         ],
@@ -10832,11 +11617,34 @@
                 "schema": {
                   "properties": {
                     "data": {
-                      "type": [
-                        "object",
-                        "array",
-                        "null"
-                      ]
+                      "properties": {
+                        "document_references": {
+                          "type": [
+                            "array",
+                            "null"
+                          ]
+                        },
+                        "order_uuid": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "restricted": {
+                          "type": [
+                            "boolean",
+                            "null"
+                          ]
+                        },
+                        "uuid": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        }
+                      },
+                      "required": [],
+                      "type": "object"
                     },
                     "links": {
                       "type": "object"
@@ -10861,11 +11669,34 @@
                 "schema": {
                   "properties": {
                     "data": {
-                      "type": [
-                        "object",
-                        "array",
-                        "null"
-                      ]
+                      "properties": {
+                        "document_references": {
+                          "type": [
+                            "array",
+                            "null"
+                          ]
+                        },
+                        "order_uuid": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "restricted": {
+                          "type": [
+                            "boolean",
+                            "null"
+                          ]
+                        },
+                        "uuid": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        }
+                      },
+                      "required": [],
+                      "type": "object"
                     },
                     "links": {
                       "type": "object"
@@ -10904,6 +11735,7 @@
             "Timestamp": []
           }
         ],
+        "summary": "Add an attachment",
         "tags": [
           "OrderAttachmentLifecycle"
         ],
@@ -11120,11 +11952,34 @@
                 "schema": {
                   "properties": {
                     "data": {
-                      "type": [
-                        "object",
-                        "array",
-                        "null"
-                      ]
+                      "properties": {
+                        "document_references": {
+                          "type": [
+                            "array",
+                            "null"
+                          ]
+                        },
+                        "order_uuid": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "restricted": {
+                          "type": [
+                            "boolean",
+                            "null"
+                          ]
+                        },
+                        "uuid": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        }
+                      },
+                      "required": [],
+                      "type": "object"
                     },
                     "links": {
                       "type": "object"
@@ -11163,6 +12018,7 @@
             "Timestamp": []
           }
         ],
+        "summary": "Remove an attachment",
         "tags": [
           "OrderAttachmentLifecycle"
         ],
@@ -11315,11 +12171,34 @@
                 "schema": {
                   "properties": {
                     "data": {
-                      "type": [
-                        "object",
-                        "array",
-                        "null"
-                      ]
+                      "properties": {
+                        "document_references": {
+                          "type": [
+                            "array",
+                            "null"
+                          ]
+                        },
+                        "order_uuid": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "restricted": {
+                          "type": [
+                            "boolean",
+                            "null"
+                          ]
+                        },
+                        "uuid": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        }
+                      },
+                      "required": [],
+                      "type": "object"
                     },
                     "links": {
                       "type": "object"
@@ -11358,6 +12237,7 @@
             "Timestamp": []
           }
         ],
+        "summary": "Expire attachment access",
         "tags": [
           "OrderAttachmentLifecycle"
         ],
@@ -11711,11 +12591,34 @@
                 "schema": {
                   "properties": {
                     "data": {
-                      "type": [
-                        "object",
-                        "array",
-                        "null"
-                      ]
+                      "properties": {
+                        "document_references": {
+                          "type": [
+                            "array",
+                            "null"
+                          ]
+                        },
+                        "order_uuid": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "restricted": {
+                          "type": [
+                            "boolean",
+                            "null"
+                          ]
+                        },
+                        "uuid": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        }
+                      },
+                      "required": [],
+                      "type": "object"
                     },
                     "links": {
                       "type": "object"
@@ -11740,11 +12643,34 @@
                 "schema": {
                   "properties": {
                     "data": {
-                      "type": [
-                        "object",
-                        "array",
-                        "null"
-                      ]
+                      "properties": {
+                        "document_references": {
+                          "type": [
+                            "array",
+                            "null"
+                          ]
+                        },
+                        "order_uuid": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "restricted": {
+                          "type": [
+                            "boolean",
+                            "null"
+                          ]
+                        },
+                        "uuid": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        }
+                      },
+                      "required": [],
+                      "type": "object"
                     },
                     "links": {
                       "type": "object"
@@ -11783,6 +12709,7 @@
             "Timestamp": []
           }
         ],
+        "summary": "Replace an attachment",
         "tags": [
           "OrderAttachmentLifecycle"
         ],
@@ -11811,6 +12738,14 @@
             "required": true,
             "schema": {
               "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": false,
+            "schema": {
               "type": "string"
             }
           }
@@ -12013,11 +12948,40 @@
                 "schema": {
                   "properties": {
                     "data": {
-                      "type": [
-                        "object",
-                        "array",
-                        "null"
-                      ]
+                      "properties": {
+                        "cancellation_request_uuid": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "cancellation_status": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "duplicate": {
+                          "type": [
+                            "boolean",
+                            "null"
+                          ]
+                        },
+                        "order_status": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "order_uuid": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        }
+                      },
+                      "required": [],
+                      "type": "object"
                     },
                     "links": {
                       "type": "object"
@@ -12042,11 +13006,40 @@
                 "schema": {
                   "properties": {
                     "data": {
-                      "type": [
-                        "object",
-                        "array",
-                        "null"
-                      ]
+                      "properties": {
+                        "cancellation_request_uuid": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "cancellation_status": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "duplicate": {
+                          "type": [
+                            "boolean",
+                            "null"
+                          ]
+                        },
+                        "order_status": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "order_uuid": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        }
+                      },
+                      "required": [],
+                      "type": "object"
                     },
                     "links": {
                       "type": "object"
@@ -12085,13 +13078,14 @@
             "Timestamp": []
           }
         ],
+        "summary": "Cancel an order",
         "tags": [
           "OrderCancellation"
         ],
         "x-sender": {
           "access": "signed",
           "handler": "OrderCancellationController@store",
-          "idempotency": "unspecified",
+          "idempotency": "optional",
           "method": "POST",
           "path": "/api/v1/orders/{order}/cancel",
           "scope": "orders:cancel",
@@ -12124,11 +13118,10 @@
                 "schema": {
                   "properties": {
                     "data": {
-                      "type": [
-                        "object",
-                        "array",
-                        "null"
-                      ]
+                      "items": {
+                        "$ref": "#/components/schemas/SenderDocument"
+                      },
+                      "type": "array"
                     },
                     "links": {
                       "type": "object"
@@ -12167,6 +13160,7 @@
             "Timestamp": []
           }
         ],
+        "summary": "List document references",
         "tags": [
           "OrderDocumentReferenceLifecycle"
         ],
@@ -12447,11 +13441,7 @@
                 "schema": {
                   "properties": {
                     "data": {
-                      "type": [
-                        "object",
-                        "array",
-                        "null"
-                      ]
+                      "$ref": "#/components/schemas/SenderDocument"
                     },
                     "links": {
                       "type": "object"
@@ -12476,11 +13466,7 @@
                 "schema": {
                   "properties": {
                     "data": {
-                      "type": [
-                        "object",
-                        "array",
-                        "null"
-                      ]
+                      "$ref": "#/components/schemas/SenderDocument"
                     },
                     "links": {
                       "type": "object"
@@ -12519,6 +13505,7 @@
             "Timestamp": []
           }
         ],
+        "summary": "Add a document reference",
         "tags": [
           "OrderDocumentReferenceLifecycle"
         ],
@@ -12672,11 +13659,7 @@
                 "schema": {
                   "properties": {
                     "data": {
-                      "type": [
-                        "object",
-                        "array",
-                        "null"
-                      ]
+                      "$ref": "#/components/schemas/SenderDocument"
                     },
                     "links": {
                       "type": "object"
@@ -12715,6 +13698,7 @@
             "Timestamp": []
           }
         ],
+        "summary": "Expire a document reference",
         "tags": [
           "OrderDocumentReferenceLifecycle"
         ],
@@ -12769,11 +13753,28 @@
                 "schema": {
                   "properties": {
                     "data": {
-                      "type": [
-                        "object",
-                        "array",
-                        "null"
-                      ]
+                      "properties": {
+                        "history": {
+                          "type": [
+                            "object",
+                            "null"
+                          ]
+                        },
+                        "lifecycle_events": {
+                          "type": [
+                            "array",
+                            "null"
+                          ]
+                        },
+                        "order_uuid": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        }
+                      },
+                      "required": [],
+                      "type": "object"
                     },
                     "links": {
                       "type": "object"
@@ -12812,6 +13813,7 @@
             "Timestamp": []
           }
         ],
+        "summary": "Read fulfillment details",
         "tags": [
           "OrderFulfillment"
         ],
@@ -12850,11 +13852,22 @@
                 "schema": {
                   "properties": {
                     "data": {
-                      "type": [
-                        "object",
-                        "array",
-                        "null"
-                      ]
+                      "properties": {
+                        "eligible": {
+                          "type": [
+                            "boolean",
+                            "null"
+                          ]
+                        },
+                        "options": {
+                          "type": [
+                            "array",
+                            "null"
+                          ]
+                        }
+                      },
+                      "required": [],
+                      "type": "object"
                     },
                     "links": {
                       "type": "object"
@@ -12893,6 +13906,7 @@
             "Timestamp": []
           }
         ],
+        "summary": "Check fulfillment eligibility",
         "tags": [
           "OrderFulfillmentRequest"
         ],
@@ -12962,11 +13976,22 @@
                 "schema": {
                   "properties": {
                     "data": {
-                      "type": [
-                        "object",
-                        "array",
-                        "null"
-                      ]
+                      "properties": {
+                        "revision": {
+                          "type": [
+                            "integer",
+                            "null"
+                          ]
+                        },
+                        "starts_on": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        }
+                      },
+                      "required": [],
+                      "type": "object"
                     },
                     "links": {
                       "type": "object"
@@ -13005,6 +14030,7 @@
             "Timestamp": []
           }
         ],
+        "summary": "Amend a prescription schedule",
         "tags": [
           "PrescriptionCycleSchedule"
         ],
@@ -13032,6 +14058,14 @@
             "required": true,
             "schema": {
               "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": false,
+            "schema": {
               "type": "string"
             }
           }
@@ -13181,11 +14215,30 @@
                 "schema": {
                   "properties": {
                     "data": {
-                      "type": [
-                        "object",
-                        "array",
-                        "null"
-                      ]
+                      "properties": {
+                        "allowed": {
+                          "type": [
+                            "boolean",
+                            "null"
+                          ]
+                        },
+                        "applied": {
+                          "type": [
+                            "boolean",
+                            "null"
+                          ]
+                        },
+                        "pending_support_approval": {
+                          "type": [
+                            "boolean",
+                            "null"
+                          ]
+                        },
+                        "reroute_request": {},
+                        "route": {}
+                      },
+                      "required": [],
+                      "type": "object"
                     },
                     "links": {
                       "type": "object"
@@ -13210,11 +14263,30 @@
                 "schema": {
                   "properties": {
                     "data": {
-                      "type": [
-                        "object",
-                        "array",
-                        "null"
-                      ]
+                      "properties": {
+                        "allowed": {
+                          "type": [
+                            "boolean",
+                            "null"
+                          ]
+                        },
+                        "applied": {
+                          "type": [
+                            "boolean",
+                            "null"
+                          ]
+                        },
+                        "pending_support_approval": {
+                          "type": [
+                            "boolean",
+                            "null"
+                          ]
+                        },
+                        "reroute_request": {},
+                        "route": {}
+                      },
+                      "required": [],
+                      "type": "object"
                     },
                     "links": {
                       "type": "object"
@@ -13253,13 +14325,14 @@
             "Timestamp": []
           }
         ],
+        "summary": "Reroute an order",
         "tags": [
           "OrderReroute"
         ],
         "x-sender": {
           "access": "signed",
           "handler": "OrderRerouteController@store",
-          "idempotency": "unspecified",
+          "idempotency": "optional",
           "method": "POST",
           "path": "/api/v1/orders/{order}/reroute",
           "scope": "orders:reroute",
@@ -13292,11 +14365,10 @@
                 "schema": {
                   "properties": {
                     "data": {
-                      "type": [
-                        "object",
-                        "array",
-                        "null"
-                      ]
+                      "items": {
+                        "$ref": "#/components/schemas/SenderReroute"
+                      },
+                      "type": "array"
                     },
                     "links": {
                       "type": "object"
@@ -13335,6 +14407,7 @@
             "Timestamp": []
           }
         ],
+        "summary": "List reroutes",
         "tags": [
           "OrderReroute"
         ],
@@ -13489,11 +14562,10 @@
                 "schema": {
                   "properties": {
                     "data": {
-                      "type": [
-                        "object",
-                        "array",
-                        "null"
-                      ]
+                      "items": {
+                        "$ref": "#/components/schemas/SenderPharmacy"
+                      },
+                      "type": "array"
                     },
                     "links": {
                       "type": "object"
@@ -13532,7 +14604,7 @@
             "Timestamp": []
           }
         ],
-        "summary": "List discoverable pharmacy locations",
+        "summary": "List pharmacies",
         "tags": [
           "PharmacyLookup"
         ],
@@ -13694,11 +14766,7 @@
                 "schema": {
                   "properties": {
                     "data": {
-                      "type": [
-                        "object",
-                        "array",
-                        "null"
-                      ]
+                      "$ref": "#/components/schemas/SenderPharmacy"
                     },
                     "links": {
                       "type": "object"
@@ -13737,6 +14805,7 @@
             "Timestamp": []
           }
         ],
+        "summary": "Look up a pharmacy",
         "tags": [
           "PharmacyLookup"
         ],
@@ -13899,11 +14968,31 @@
                 "schema": {
                   "properties": {
                     "data": {
-                      "type": [
-                        "object",
-                        "array",
-                        "null"
-                      ]
+                      "items": {
+                        "properties": {
+                          "capability_type": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "is_fulfillment_mode": {
+                            "type": [
+                              "boolean",
+                              "null"
+                            ]
+                          },
+                          "label": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          }
+                        },
+                        "required": [],
+                        "type": "object"
+                      },
+                      "type": "array"
                     },
                     "links": {
                       "type": "object"
@@ -13942,7 +15031,7 @@
             "Timestamp": []
           }
         ],
-        "summary": "List the sender-visible service capabilities of a pharmacy location",
+        "summary": "List pharmacy capabilities",
         "tags": [
           "PharmacyLookup"
         ],
@@ -14202,11 +15291,10 @@
                 "schema": {
                   "properties": {
                     "data": {
-                      "type": [
-                        "object",
-                        "array",
-                        "null"
-                      ]
+                      "items": {
+                        "$ref": "#/components/schemas/SenderCatalogItem"
+                      },
+                      "type": "array"
                     },
                     "links": {
                       "type": "object"
@@ -14245,7 +15333,7 @@
             "Timestamp": []
           }
         ],
-        "summary": "Search sender-visible pharmacy catalog items",
+        "summary": "Search the sender pharmacy catalog",
         "tags": [
           "SenderPharmacyCatalogSearch"
         ],
@@ -14334,11 +15422,7 @@
                 "schema": {
                   "properties": {
                     "data": {
-                      "type": [
-                        "object",
-                        "array",
-                        "null"
-                      ]
+                      "$ref": "#/components/schemas/SenderDelivery"
                     },
                     "links": {
                       "type": "object"
@@ -14377,6 +15461,7 @@
             "Timestamp": []
           }
         ],
+        "summary": "Replay a delivery",
         "tags": [
           "InstallationWebhook"
         ],
@@ -14414,11 +15499,10 @@
                 "schema": {
                   "properties": {
                     "data": {
-                      "type": [
-                        "object",
-                        "array",
-                        "null"
-                      ]
+                      "items": {
+                        "$ref": "#/components/schemas/SenderEndpoint"
+                      },
+                      "type": "array"
                     },
                     "links": {
                       "type": "object"
@@ -14457,6 +15541,7 @@
             "Timestamp": []
           }
         ],
+        "summary": "List webhook endpoints",
         "tags": [
           "InstallationWebhook"
         ],
@@ -14658,6 +15743,7 @@
             "Timestamp": []
           }
         ],
+        "summary": "Register a webhook endpoint",
         "tags": [
           "InstallationWebhook"
         ],
@@ -14771,6 +15857,7 @@
             "Timestamp": []
           }
         ],
+        "summary": "Delete an endpoint",
         "tags": [
           "InstallationWebhook"
         ],
@@ -14873,6 +15960,7 @@
             "Timestamp": []
           }
         ],
+        "summary": "Read a webhook endpoint",
         "tags": [
           "InstallationWebhook"
         ],
@@ -15024,6 +16112,7 @@
             "Timestamp": []
           }
         ],
+        "summary": "Edit a webhook endpoint",
         "tags": [
           "InstallationWebhook"
         ],
@@ -15070,11 +16159,10 @@
                 "schema": {
                   "properties": {
                     "data": {
-                      "type": [
-                        "object",
-                        "array",
-                        "null"
-                      ]
+                      "items": {
+                        "$ref": "#/components/schemas/SenderDelivery"
+                      },
+                      "type": "array"
                     },
                     "links": {
                       "type": "object"
@@ -15113,6 +16201,7 @@
             "Timestamp": []
           }
         ],
+        "summary": "List endpoint deliveries",
         "tags": [
           "InstallationWebhook"
         ],
@@ -15266,6 +16355,7 @@
             "Timestamp": []
           }
         ],
+        "summary": "Disable an endpoint",
         "tags": [
           "InstallationWebhook"
         ],
@@ -15419,6 +16509,7 @@
             "Timestamp": []
           }
         ],
+        "summary": "Enable an endpoint",
         "tags": [
           "InstallationWebhook"
         ],
@@ -15523,6 +16614,7 @@
             "Timestamp": []
           }
         ],
+        "summary": "Check endpoint health",
         "tags": [
           "InstallationWebhook"
         ],
@@ -15676,6 +16768,7 @@
             "Timestamp": []
           }
         ],
+        "summary": "Rotate the signing secret",
         "tags": [
           "InstallationWebhook"
         ],
@@ -15831,6 +16924,7 @@
             "Timestamp": []
           }
         ],
+        "summary": "Replace event subscriptions",
         "tags": [
           "InstallationWebhook"
         ],
@@ -15917,11 +17011,7 @@
                 "schema": {
                   "properties": {
                     "data": {
-                      "type": [
-                        "object",
-                        "array",
-                        "null"
-                      ]
+                      "$ref": "#/components/schemas/SenderDelivery"
                     },
                     "links": {
                       "type": "object"
@@ -15960,6 +17050,7 @@
             "Timestamp": []
           }
         ],
+        "summary": "Send a test event",
         "tags": [
           "InstallationWebhook"
         ],
@@ -15997,11 +17088,25 @@
                 "schema": {
                   "properties": {
                     "data": {
-                      "type": [
-                        "object",
-                        "array",
-                        "null"
-                      ]
+                      "items": {
+                        "properties": {
+                          "contract_version": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "event_type": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          }
+                        },
+                        "required": [],
+                        "type": "object"
+                      },
+                      "type": "array"
                     },
                     "links": {
                       "type": "object"
@@ -16040,6 +17145,7 @@
             "Timestamp": []
           }
         ],
+        "summary": "List available webhook events",
         "tags": [
           "InstallationWebhook"
         ],

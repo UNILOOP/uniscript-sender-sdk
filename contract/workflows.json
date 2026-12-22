@@ -17,7 +17,8 @@
         "asKey": "installation",
         "status": 401
       }
-    ]
+    ],
+    "id": "flow.connect-and-revoke"
   },
   {
     "title": "Catalog and pricing",
@@ -44,18 +45,26 @@
         }
       },
       {
+        "id": "v1.order-selection.offering-resolution-settings.show"
+      },
+      {
+        "id": "v1.order-selection.offering-entries.resolution.show.get"
+      },
+      {
         "id": "v1.order-selection.offering-entries.resolution.show.post",
         "expect": {
           "data.selected_option_uuid": "00000000-0000-4000-8000-000000000001"
         }
       },
       {
-        "id": "v1.order-selection.offering-resolution-settings.update"
+        "id": "v1.order-selection.offering-resolution-settings.update",
+        "expect": {}
       },
       {
         "id": "v1.order-selection.offering-entries.resolution.show.post",
         "expect": {
-          "data.selected_option_uuid": "00000000-0000-4000-8000-000000000002"
+          "data.selected_option_uuid": "00000000-0000-4000-8000-000000000002",
+          "data.selected_option.pricing.total_cents": 1990
         }
       },
       {
@@ -74,7 +83,8 @@
           "default_api_offering_resolution_strategy": null
         }
       }
-    ]
+    ],
+    "id": "flow.catalog-and-pricing"
   },
   {
     "title": "Dose and pharmacy options",
@@ -84,6 +94,9 @@
       },
       {
         "id": "v1.order-selection.drugs.fulfillment-options.index"
+      },
+      {
+        "id": "v1.order-selection.dose-resolution.show.get"
       },
       {
         "id": "v1.order-selection.dose-resolution.show.post",
@@ -124,7 +137,8 @@
           "data.custom_dose": false
         }
       }
-    ]
+    ],
+    "id": "flow.dose-and-pharmacy-options"
   },
   {
     "title": "Submit and track",
@@ -171,6 +185,12 @@
         "id": "v1.orders.reroutes.index"
       },
       {
+        "id": "v1.orders.prescription-schedule.update"
+      },
+      {
+        "id": "v1.orders.fulfillment"
+      },
+      {
         "id": "v1.orders.cancel"
       },
       {
@@ -179,7 +199,8 @@
           "data.status": "cancelled"
         }
       }
-    ]
+    ],
+    "id": "flow.submit-and-track"
   },
   {
     "title": "Patient choice",
@@ -225,7 +246,8 @@
       {
         "id": "v1.orders.show"
       }
-    ]
+    ],
+    "id": "flow.patient-choice"
   },
   {
     "title": "Documents and attachments",
@@ -251,7 +273,8 @@
       {
         "id": "v1.orders.document-references.expire"
       }
-    ]
+    ],
+    "id": "flow.documents-and-attachments"
   },
   {
     "title": "Fulfillment and evidence",
@@ -264,6 +287,9 @@
       },
       {
         "id": "v1.fulfillment-requests.store"
+      },
+      {
+        "id": "v1.fulfillment-requests.index"
       },
       {
         "id": "v1.fulfillment-requests.show"
@@ -296,7 +322,8 @@
           "expected_version": 4
         }
       }
-    ]
+    ],
+    "id": "flow.fulfillment-and-evidence"
   },
   {
     "title": "Webhook lifecycle",
@@ -311,6 +338,15 @@
       },
       {
         "id": "v1.webhook-endpoints.store"
+      },
+      {
+        "id": "v1.webhook-endpoints.index"
+      },
+      {
+        "id": "v1.webhook-endpoints.update"
+      },
+      {
+        "id": "v1.webhook-endpoints.health"
       },
       {
         "id": "v1.webhook-endpoints.show"
@@ -343,7 +379,8 @@
         "id": "v1.webhook-endpoints.show",
         "status": 404
       }
-    ]
+    ],
+    "id": "flow.webhook-lifecycle"
   },
   {
     "title": "eRx acceptance",
@@ -353,6 +390,9 @@
       },
       {
         "id": "v1.erx.pharmacies.routing-profile.show"
+      },
+      {
+        "id": "v1.controlled-substance.attestation-gate.store"
       },
       {
         "id": "v1.erx.messages.store"
@@ -366,7 +406,8 @@
       {
         "id": "v1.erx.inbound.store"
       }
-    ]
+    ],
+    "id": "flow.erx-acceptance"
   },
   {
     "title": "OAuth code reuse",
@@ -382,6 +423,71 @@
         "id": "v1.auth.test",
         "asKey": "installation",
         "status": 401
+      }
+    ],
+    "id": "flow.oauth-code-reuse"
+  },
+  {
+    "title": "Direct sender access",
+    "id": "flow.direct-access",
+    "steps": [
+      {
+        "id": "sender-registrations.store"
+      },
+      {
+        "id": "v1.auth.test"
+      },
+      {
+        "id": "v1.pharmacies.index",
+        "asKey": "limited",
+        "status": 403
+      }
+    ]
+  },
+  {
+    "title": "Find an orderable item",
+    "id": "flow.discovery",
+    "steps": [
+      {
+        "id": "v1.pharmacies.index"
+      },
+      {
+        "id": "v1.pharmacies.show"
+      },
+      {
+        "id": "v1.pharmacies.capabilities.index"
+      },
+      {
+        "id": "v1.drugs.search"
+      },
+      {
+        "id": "v1.drugs.alternatives.index"
+      },
+      {
+        "id": "v1.drugs.availability.index"
+      },
+      {
+        "id": "v1.sender.pharmacy-catalog.search"
+      },
+      {
+        "id": "v1.order-selection.pharmacy-locations.index"
+      },
+      {
+        "id": "v1.order-selection.pharmacy-locations.catalog.index"
+      }
+    ]
+  },
+  {
+    "title": "UniEMR provisioning",
+    "id": "flow.uniemr",
+    "steps": [
+      {
+        "id": "v1.integrations.uniemr.webhook.update",
+        "asKey": "installation",
+        "status": 403
+      },
+      {
+        "id": "v1.integrations.uniemr.webhook.update"
       }
     ]
   }

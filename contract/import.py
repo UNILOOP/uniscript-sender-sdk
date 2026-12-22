@@ -115,7 +115,15 @@ schemas = {
             "organization_hint": string,
             "medication_mode": {"enum": ["standard", "otc_only"]},
         },
-        ["client_id", "response_type", "redirect_uri", "state", "code_challenge_method", "code_challenge", "scope"],
+        [
+            "client_id",
+            "response_type",
+            "redirect_uri",
+            "state",
+            "code_challenge_method",
+            "code_challenge",
+            "scope",
+        ],
     ),
     "SenderCatalog": obj(
         {
@@ -126,12 +134,32 @@ schemas = {
             ),
         }
     ),
+    "SenderOption": obj(
+        {
+            "option_uuid": uuid,
+            "offering_option_uuid": uuid,
+            "pharmacy_location_uuid": uuid,
+            "eligible": {"type": "boolean"},
+            "location": obj({"uuid": uuid, "display_name": string}),
+            "plan": {"type": ["object", "null"]},
+            "pricing": {
+                "type": ["object", "null"],
+                "properties": {
+                    k: {"type": ["integer", "null"]}
+                    for k in ["unit_price_cents", "total_cents", "shipping_cents"]
+                }
+                | {"currency": string},
+            },
+        }
+    ),
     "SenderResolution": obj(
         {
             "entry": {"type": "object"},
             "catalog": {"type": "object"},
             "selected_option_uuid": {"type": ["string", "null"]},
-            "candidates": array(obj({"option_uuid": uuid})),
+            "candidates": array(ref("SenderOption")),
+            "resolution_strategy": string,
+            "selected_option": {"anyOf": [ref("SenderOption"), {"type": "null"}]},
         }
     ),
     "SenderDose": obj(
@@ -139,7 +167,7 @@ schemas = {
             "dose_variations": array({"type": "object"}),
             "dose_variation": {"type": ["object", "null"]},
             "custom_dose": {"type": "boolean"},
-            "options": array({"type": "object"}),
+            "options": array(ref("SenderOption")),
             "blockers": array({}),
         }
     ),
@@ -161,6 +189,119 @@ schemas = {
         ]
     },
 }
+
+
+# Optional fields reflect sender resource serializers. Keep additional fields open.
+def resource(fields):
+    props = {}
+    for token in fields.split():
+        field, _, kind = token.partition(":")
+        props[field] = {"type": [kind or "string", "null"]} if kind != "any" else {}
+    return obj(props)
+
+
+models = {
+    "SenderOrder": "order_uuid external_order_id status links:object otc_cycle:object",
+    "SenderFulfillment": "uuid source_order_uuid fulfillment_order_uuid status version:integer pharmacy_location_uuid items:array quote:any evidence:array options:array actions:array",
+    "SenderEndpoint": "uuid external_id name url environment status subscriptions:array health secret_version:integer updated_at",
+    "SenderDelivery": "uuid event_id event_type status is_test:boolean attempt_count:integer http_status:integer created_at delivered_at",
+    "SenderPharmacy": "location_uuid organization_uuid pharmacy_profile_uuid location_key display_name",
+    "SenderMessage": "message_uuid uuid transaction_uuid standard environment version transaction_type status validation_status processing_status current_state",
+    "SenderAmendment": "order_uuid amendment_uuid reason_code status request_id requested_at",
+    "SenderDocument": "uuid order_uuid status mapped_document_type document_format source_system",
+    "SenderCatalogItem": "uuid display_name type status is_otc:boolean requires_prescription:boolean pharmacy_drug_item_uuid",
+    "SenderReroute": "order_uuid reroute_request_uuid reroute_status order_status decision_code",
+}
+schemas.update({k: resource(fields) for k, fields in models.items()})
+
+
+def response_data(name):
+    k = name.removeprefix("v1.")
+    shared = {
+        "orders": "SenderOrder",
+        "pharmacies": "SenderPharmacy",
+        "orders.amendments": "SenderAmendment",
+        "orders.document-references": "SenderDocument",
+        "fulfillment-requests": "SenderFulfillment",
+    }
+    for prefix, model in shared.items():
+        if k == prefix + ".index":
+            return array(ref(model))
+        if k == prefix + ".show":
+            return ref(model)
+    if k.startswith("fulfillment-requests.") and k != "fulfillment-requests.preview":
+        return ref("SenderFulfillment")
+    if k.startswith("orders.attachments."):
+        return resource("uuid order_uuid restricted:boolean document_references:array")
+    if k.startswith(("erx.messages.", "erx.transactions.", "erx.inbound.")):
+        return ref("SenderMessage")
+    if k in [
+        "drugs.search",
+        "sender.pharmacy-catalog.search",
+        "order-selection.pharmacy-locations.catalog.index",
+        "order-selection.drugs.search",
+    ]:
+        return array(ref("SenderCatalogItem"))
+    return {
+        "sender-registrations.store": resource(
+            "uuid sender_type sender_mode verification_status"
+        ),
+        "controlled-substance.attestation-gate.store": resource(
+            "accepted:boolean domain_processing_deferred:boolean envelope:any pdmp_metadata:any"
+        ),
+        "drugs.availability.index": array(
+            resource("uuid status source visibility match_type public_quantity:any")
+        ),
+        "drugs.alternatives.index": array(
+            resource("group_type label result_count:integer mappings:array")
+        ),
+        "pharmacies.capabilities.index": array(
+            resource("capability_type label is_fulfillment_mode:boolean")
+        ),
+        "erx.pharmacies.capabilities.show": resource(
+            "uuid environment supported_versions:array epcs_ready:boolean"
+        ),
+        "erx.pharmacies.routing-profile.show": resource(
+            "pharmacy_uuid routing_profile:any"
+        ),
+        "order-drafts.index": array(
+            resource("uuid external_order_id status created_at")
+        ),
+        "order-selection.pharmacy-locations.index": array(
+            resource("uuid display_name city state accepting_orders:boolean")
+        ),
+        "order-selection.drugs.fulfillment-options.index": array(
+            resource("type option:object")
+        ),
+        "fulfillment-requests.preview": resource(
+            "options:array patient_version:integer blocker"
+        ),
+        "orders.amendments.store": ref("SenderAmendment"),
+        "orders.document-references.store": ref("SenderDocument"),
+        "orders.document-references.expire": ref("SenderDocument"),
+        "orders.cancel": resource(
+            "order_uuid order_status cancellation_request_uuid cancellation_status duplicate:boolean"
+        ),
+        "orders.reroute": resource(
+            "applied:boolean allowed:boolean pending_support_approval:boolean reroute_request:any route:any"
+        ),
+        "orders.reroutes.index": array(ref("SenderReroute")),
+        "orders.fulfillment": resource(
+            "order_uuid lifecycle_events:array history:object"
+        ),
+        "orders.fulfillment-eligibility": resource("eligible:boolean options:array"),
+        "orders.prescription-schedule.update": resource("revision:integer starts_on"),
+        "webhook-endpoints.index": array(ref("SenderEndpoint")),
+        "webhook-endpoints.deliveries": array(ref("SenderDelivery")),
+        "webhook-endpoints.test": ref("SenderDelivery"),
+        "webhook-deliveries.replay": ref("SenderDelivery"),
+        "webhook-events.index": array(resource("event_type contract_version")),
+        "integrations.uniemr.webhook.update": resource(
+            "endpoint:object one_time_secret"
+        ),
+    }.get(k)
+
+
 schemes = {"app": {"type": "http", "scheme": "basic"}}
 for k in ("Key", "Timestamp", "Nonce", "Environment", "Signature"):
     schemes[k] = {"type": "apiKey", "in": "header", "name": "X-Uniscript-" + k}
@@ -177,6 +318,7 @@ spec = {
     "components": {"schemas": schemas, "securitySchemes": schemes},
     "webhooks": upstream["webhooks"],
 }
+titles = json.loads((folder / "titles.json").read_text())
 manifest = {}
 for route in routes:
     path = "/" + route["uri"].replace(":uuid}", "}")
@@ -204,6 +346,7 @@ for route in routes:
         source = upstream["paths"][path[4:]]
         op = copy.deepcopy(source.get(method) or source["get"])
         op["operationId"] = key
+        op["summary"] = titles[key]
         op["security"] = (
             [{k: [] for k in schemes if k != "app"}]
             if auth
@@ -218,7 +361,22 @@ for route in routes:
                 p["schema"] = uuid
                 p.pop("example", None)
         restricted = set(
-            ["raw_payload", "raw_pos_payload", "source_metadata", "source_file_path", "original_filename", "private_notes", "review_notes", "private_diagnostics", "hidden_price", "exact_inventory_count", "patient", "prescriber", "license", "pos_payload"]
+            [
+                "raw_payload",
+                "raw_pos_payload",
+                "source_metadata",
+                "source_file_path",
+                "original_filename",
+                "private_notes",
+                "review_notes",
+                "private_diagnostics",
+                "hidden_price",
+                "exact_inventory_count",
+                "patient",
+                "prescriber",
+                "license",
+                "pos_payload",
+            ]
         )
         if "order-selection" in path:
             params[:] = [p for p in params if p["name"] not in restricted]
@@ -260,7 +418,15 @@ for route in routes:
                     k: v
                     for k, v in props.items()
                     if k
-                    in ["url", "name", "event_type", "reason", "overlap_minutes", "expected_updated_at", "confirm_destination_change"]
+                    in [
+                        "url",
+                        "name",
+                        "event_type",
+                        "reason",
+                        "overlap_minutes",
+                        "expected_updated_at",
+                        "confirm_destination_change",
+                    ]
                 }
                 props["subscriptions"] = dict(
                     array(string), minItems=1, uniqueItems=True
@@ -303,7 +469,13 @@ for route in routes:
                 else ["source_order_uuid", "type", "items"]
             ):
                 schema["properties"].pop(field, None)
-        idem = name in ["v1.orders.store", "v1.fulfillment-requests.store"]
+        idem = name in [
+            "v1.orders.store",
+            "v1.fulfillment-requests.store",
+            "v1.orders.cancel",
+            "v1.orders.reroute",
+            "v1.erx.messages.store",
+        ]
         if idem:
             params.append(
                 param("Idempotency-Key", string, "fulfillment" in name, "header")
@@ -320,7 +492,7 @@ for route in routes:
                 op["requestBody"]["content"]["application/x-www-form-urlencoded"] = {
                     "schema": schema
                 }
-        data = {"type": ["object", "array", "null"]}
+        data = response_data(name)
         if name.endswith("offering-catalogs.index"):
             data = array(ref("SenderCatalog"))
         if "offering-entries" in path:
@@ -372,6 +544,7 @@ for route in routes:
                     "one_time_secret": string,
                 }
             )
+        assert data is not None or access == "app", name
         success = envelope(data)
         if access == "app":
             success = (

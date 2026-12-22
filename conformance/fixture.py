@@ -194,18 +194,27 @@ class Fixture:
             return draft
         if k.startswith("orders."):
             if k == "orders.index":
-                return self.page(list(self.orders.values()), v, meta)
+                return self.page(
+                    [dict(x, order_uuid=x["uuid"]) for x in self.orders.values()],
+                    v,
+                    meta,
+                )
             order = self.orders.setdefault(
                 v["order"],
                 dict(uuid=v["order"], status="submitted", external_order_id="demo-001"),
             )
             if k == "orders.show":
-                return order
+                return dict(order, order_uuid=order["uuid"])
             if k == "orders.cancel":
                 if order["status"] == "cancelled":
                     raise Failure(409, "invalid_transition")
                 order["status"] = "cancelled"
-                return order
+                return dict(
+                    order_uuid=order["uuid"],
+                    order_status="cancelled",
+                    cancellation_request_uuid=u,
+                    duplicate=False,
+                )
             if k == "orders.fulfillment-eligibility":
                 return {"eligible": order["status"] != "cancelled"}
             if k == "orders.fulfillment":
@@ -223,6 +232,17 @@ class Fixture:
             row = dict(uuid=u, status="active")
             if k.endswith((".expire", ".expire-access", ".destroy")):
                 row["status"] = "removed" if k.endswith(".destroy") else "expired"
+            if group == "amendments":
+                row.update(amendment_uuid=u, order_uuid=v["order"])
+            if group == "reroute":
+                items.append(
+                    dict(
+                        order_uuid=v["order"],
+                        reroute_request_uuid=u,
+                        reroute_status="applied",
+                    )
+                )
+                return dict(applied=True, allowed=True, reroute_request=items[-1])
             items[:] = [row]
             return row
         if k.startswith("fulfillment-requests."):
@@ -252,19 +272,30 @@ class Fixture:
                 endpoint={"uuid": u, "url": v["url"]}, one_time_secret="fixture-hook"
             )
         if k.startswith("controlled-"):
-            return {"eligible": True, "order_correlation_id": v["order_correlation_id"]}
+            return dict(
+                accepted=True,
+                domain_processing_deferred=True,
+                envelope={},
+                pdmp_metadata={},
+            )
         if k.startswith(("erx.inbound", "erx.messages", "erx.transactions")):
             return dict(message_uuid=u, transaction_uuid=u, status="accepted")
         row = {
             "uuid": u,
             "name": "Fixture pharmacy" if "pharmac" in k else "Fixture item",
         }
-        if k.endswith("capabilities.index") or k.endswith("capabilities.show"):
+        if k in ("pharmacies.index", "pharmacies.show"):
+            row = dict(
+                location_uuid=u, organization_uuid=u, display_name="Fixture pharmacy"
+            )
+        if k == "pharmacies.capabilities.index":
+            return [dict(capability_type="delivery", label="Delivery")]
+        if k.endswith("capabilities.show"):
             return dict(pharmacy_uuid=u, capabilities=[])
         if k.endswith("routing-profile.show"):
             return dict(pharmacy_uuid=u, routing_profile={})
         if k.endswith("availability.index"):
-            return dict(drug_uuid=u, available=True)
+            return [dict(uuid=u, status="available")]
         if k.endswith("fulfillment-options.index"):
             row = dict(
                 type="fulfillment_option",
@@ -303,10 +334,12 @@ class Fixture:
                 option_uuid=uid(i),
                 pharmacy_location_uuid=uid(i),
                 eligible=True,
-                price={"total": price, "currency": "USD"},
+                offering_option_uuid=uid(i),
+                location={"uuid": uid(i), "display_name": "Fixture pharmacy " + str(i)},
+                pricing={"total_cents": price, "currency": "USD", "shipping_cents": 0},
                 tier=i,
             )
-            for i, price in [(1, "24.50"), (2, "19.90")]
+            for i, price in [(1, 2450), (2, 1990)]
         ]
         if dose:
             custom = v.get("dose_amount") not in (None, "2.5")
@@ -332,6 +365,7 @@ class Fixture:
             catalog={"uuid": uid()},
             requested_quantity=str(v.get("quantity", 1)),
             candidates=options,
+            resolution_strategy=strategy,
             selected_option_uuid=selected,
             selected_option=next(
                 (x for x in options if x["option_uuid"] == selected), None

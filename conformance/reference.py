@@ -64,9 +64,7 @@ def call(cmd):
             ).decode()
         )
     elif m["access"] != "public":
-        stamp = datetime.datetime.now(datetime.UTC).isoformat(
-            timespec="seconds"
-        )
+        stamp = datetime.datetime.now(datetime.UTC).isoformat(timespec="seconds")
         nonce = secrets.token_hex(16)
         text = "\n".join(
             [

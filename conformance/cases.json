@@ -241,7 +241,7 @@
       "drug_concept_uuid": "00000000-0000-4000-8000-000000000001",
       "dose_amount": "2.5",
       "dose_unit": "mg",
-      "frequency": "daily",
+      "frequency": "once_daily",
       "days_supply": 30
     },
     "headers": {}
@@ -254,7 +254,7 @@
       "drug_concept_uuid": "00000000-0000-4000-8000-000000000001",
       "dose_amount": "2.5",
       "dose_unit": "mg",
-      "frequency": "daily",
+      "frequency": "once_daily",
       "days_supply": 30
     }
   },
@@ -512,9 +512,15 @@
           "quantity": 30,
           "unit": "tablet",
           "days_supply": 30,
-          "directions": "Synthetic example only"
+          "directions": "Synthetic example only",
+          "line_number": 1,
+          "refills": 0
         }
-      ]
+      ],
+      "order_kind": "new",
+      "clinical_safety": {
+        "allergy_status": "no_known"
+      }
     }
   },
   "v1.pharmacies.capabilities.index": {

@@ -113,7 +113,7 @@
   "v1.erx.messages.store": {
     "access": "signed",
     "handler": "ErxMessageIntakeController@store",
-    "idempotency": "unspecified",
+    "idempotency": "optional",
     "method": "POST",
     "path": "/api/v1/erx/messages",
     "scope": "erx.messages:create",
@@ -482,7 +482,7 @@
   "v1.orders.cancel": {
     "access": "signed",
     "handler": "OrderCancellationController@store",
-    "idempotency": "unspecified",
+    "idempotency": "optional",
     "method": "POST",
     "path": "/api/v1/orders/{order}/cancel",
     "scope": "orders:cancel",
@@ -572,7 +572,7 @@
   "v1.orders.reroute": {
     "access": "signed",
     "handler": "OrderRerouteController@store",
-    "idempotency": "unspecified",
+    "idempotency": "optional",
     "method": "POST",
     "path": "/api/v1/orders/{order}/reroute",
     "scope": "orders:reroute",
