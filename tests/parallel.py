@@ -1,3 +1,4 @@
+import os
 import unittest
 from concurrent.futures import ThreadPoolExecutor
 
@@ -6,9 +7,12 @@ from conformance.runner import LANGUAGES, suite
 
 class Parallel(unittest.TestCase):
     def test_isolation(self):
-        with ThreadPoolExecutor(max_workers=len(LANGUAGES)) as pool:
-            reports = list(pool.map(lambda _: suite(), LANGUAGES))
-        self.assertEqual(len(reports), 7)
-        self.assertEqual(len(reports[0]), 256)
-        for report in reports:
-            self.assertEqual(report, reports[0])
+        native = os.environ.get("SENDER_COMPARE_NATIVE") == "1"
+        drivers = LANGUAGES if native else ["reference"] * len(LANGUAGES)
+        expected = suite()
+        self.assertEqual(len(expected), 256)
+        with ThreadPoolExecutor(max_workers=len(drivers)) as pool:
+            runs = [(sdk, pool.submit(suite, sdk)) for sdk in drivers]
+            for sdk, run in runs:
+                with self.subTest(sdk=sdk):
+                    self.assertEqual(run.result(), expected)

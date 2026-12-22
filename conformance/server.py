@@ -166,6 +166,9 @@ class Handler(BaseHTTPRequestHandler):
         binary = isinstance(value, bytes)
         raw = value if binary else json.dumps(value).encode()
         self.send_response(status)
+        # This HTTP/1.0 fixture handles one request per connection. Pooled clients
+        # must not reuse a socket while the handler is still closing it.
+        self.send_header("Connection", "close")
         self.send_header(
             "Content-Type", "application/pdf" if binary else "application/json"
         )
