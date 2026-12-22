@@ -28,6 +28,24 @@ class PagesTest(unittest.TestCase):
                     for anchor in ("setup", "oauth.authorize", "v1.orders.store"):
                         self.assertIn(f'<article id="{anchor}"', html)
 
+    def test_hosted_language_links(self):
+        with tempfile.TemporaryDirectory() as directory:
+            subprocess.run(
+                [sys.executable, "-m", "docgen", "--sdk", "all", "--hosted",
+                 "--output", directory],
+                check=True,
+                stdout=subprocess.DEVNULL,
+            )
+            root = Path(directory)
+            guides = {root / lang for lang in ["reference", *EXT]}
+            for folder in guides | {root}:
+                html = (folder / "index.html").read_text()
+                options = re.findall(r'<option value="([^"]+)"', html)
+                tabs = re.findall(r'<a href="([^"#]+)#setup"', html)
+                for links in (options, tabs):
+                    self.assertEqual({(folder / link).resolve() for link in links}, guides)
+                    self.assertTrue(all(link.endswith("/") for link in links))
+
     def test_workflow_links_and_method_examples(self):
         from docgen import (
             FLOWS,

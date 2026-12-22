@@ -17,10 +17,11 @@ jobs:
         with:
           name: sender-docs
           path: build/docs/
+      - run: python -m docgen --sdk all --hosted --output build/pages
       - uses: actions/upload-pages-artifact@v3
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         with:
-          path: build/docs
+          path: build/pages
   pages:
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     needs: reference
