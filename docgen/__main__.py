@@ -23,3 +23,10 @@ else:
         (dest / "index.html").write_text(html)
         (dest / "reference.md").write_text(md)
         print(dest)
+
+    if languages:
+        # Pages serves the HTTP reference directly at the project root. Its
+        # language links start one directory higher than the offline guides.
+        root_links = {key: f"{key}/index.html" for key in languages}
+        html, _ = build(languages=root_links)
+        (args.output / "index.html").write_text(html)

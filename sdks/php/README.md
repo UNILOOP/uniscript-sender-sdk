@@ -2,6 +2,8 @@
 
 Use PHP 8.2 or newer with ext-curl and Composer. The library has no runtime package dependencies. It covers 73 operations through typed resources on a single client.
 
+[Browse the SDK reference and examples](https://uniloop.github.io/uniscript-sender-sdk/php/)
+
 ## Install from GitHub Releases
 
 Run alongside composer.json. Keep the extracted directory available for future installs.

@@ -17,6 +17,27 @@ jobs:
         with:
           name: sender-docs
           path: build/docs/
+      - uses: actions/upload-pages-artifact@v3
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        with:
+          path: build/docs
+  pages:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: reference
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    concurrency:
+      group: github-pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publish developer documentation
+        id: deployment
+        uses: actions/deploy-pages@v4
   native:
     runs-on: ubuntu-latest
     strategy:

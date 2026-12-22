@@ -2,6 +2,8 @@
 
 Use Ruby 3.1 or later. The gem uses Net::HTTP and OpenSSL and includes the resource methods and examples for all 73 operations. It runs independently of the contract files and the Python test lab.
 
+[Browse the SDK reference and examples](https://uniloop.github.io/uniscript-sender-sdk/ruby/)
+
 ## Install from GitHub Releases
 
 RubyGems resolves the base64 dependency.

@@ -2,6 +2,8 @@
 
 This synchronous server-side client supports Python 3.11+ with no runtime dependencies. From the repository root, install with `python3 -m pip install ./sdks/python`. Supply the service origin without `/api`. HTTPS is required outside loopback.
 
+[Browse the SDK reference and examples](https://uniloop.github.io/uniscript-sender-sdk/python/)
+
 ## Install from GitHub Releases
 
 Activate your application’s virtual environment first.

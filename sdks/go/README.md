@@ -2,6 +2,8 @@
 
 Go 1.22+ · standard library only · server-side use
 
+[Browse the SDK reference and examples](https://uniloop.github.io/uniscript-sender-sdk/go/)
+
 ## Install from GitHub Releases
 
 Run inside your Go module. Keep the extracted directory alongside go.mod.

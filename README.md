@@ -2,6 +2,10 @@
 
 Choose a server SDK to connect a sender, preview a prescription, submit an order and handle changes through signed webhooks. Each package exposes the same 73 HTTP operations. Each [GitHub release](https://github.com/UNILOOP/uniscript-sender-sdk/releases) includes installable packages and offline documentation.
 
+**[Browse the developer documentation](https://uniloop.github.io/uniscript-sender-sdk/)** · [OAuth setup](https://uniloop.github.io/uniscript-sender-sdk/#oauth.authorize) · [Order creation](https://uniloop.github.io/uniscript-sender-sdk/#v1.orders.store)
+
+Use the language selector to switch between the HTTP reference and any SDK while keeping your place. The site updates from `main`. For documentation pinned to an SDK version, use that release’s docs ZIP.
+
 ## Installation
 
 Choose a language and run its installation block in your application directory. The commands use curl to download a pinned public release. No GitHub login or Uniscript server installation is required. To install a different release, change the `tag` value in the example.
