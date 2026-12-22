@@ -15,8 +15,11 @@ docs:
 	$(PYTHON) -m docgen --sdk $(SDK)
 docs-all:
 	$(PYTHON) -m docgen --sdk all
-verify: contract-check conformance docs
+verify: contract-check conformance docs app-test
 verify-all: test
 	@set -e; for sdk in $(LANGUAGES); do $(MAKE) verify SDK=$$sdk; done
 parallel-test:
 	$(PYTHON) -m unittest discover -s tests -p parallel.py
+.PHONY: app-test
+app-test:
+	SENDER_TEST_SDK=$(SDK) $(PYTHON) -m unittest discover -s tests -p native.py
