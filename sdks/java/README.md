@@ -2,9 +2,21 @@
 
 Use the Java 17+ server SDK to connect a sender, resolve a catalog item, submit orders and verify signed events. One client owns one credential and one service origin. The client and immutable request parameters can be reused concurrently.
 
-## Install and run
+## Install from GitHub Releases
 
-From this directory run `mvn install` to install the package in the local Maven repository. Add the following dependency to the consuming application.
+Sign in with `gh auth login` using an account with repository access. Use the Maven dependency below with the downloaded version. Maven resolves Gson from the supplied POM.
+
+```sh
+repo=UNILOOP/uniscript-sender-sdk
+tag=$(gh release view -R "$repo" --json tagName --jq .tagName)
+v=${tag#v}
+gh release download "$tag" -R "$repo" -p "uniscript-sender-$v.jar" -p "uniscript-sender-$v.pom"
+mvn install:install-file -Dfile="uniscript-sender-$v.jar" -DpomFile="uniscript-sender-$v.pom"
+```
+
+## Maven dependency
+
+Replace `0.1.0` with the value of `$v` for a release. To build from source instead, run `mvn install` from the SDK directory and use the version from pom.xml.
 
 ```xml
 <dependency>

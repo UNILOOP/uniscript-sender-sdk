@@ -1,6 +1,4 @@
-# @uniscript setup | Build and install from sdks/ruby, then configure the service origin.
-# gem build uniscript-sender.gemspec
-# gem install --local uniscript-sender-0.1.0.gem
+# @uniscript setup | After installation, configure a trusted service origin without /api.
 require "uniscript"
 # @uniscript end
 

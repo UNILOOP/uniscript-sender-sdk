@@ -2,8 +2,7 @@
 
 declare(strict_types=1);
 
-// @uniscript setup | Install with Composer from your configured package repository and load its autoloader.
-// composer require uniscript/sender
+// @uniscript setup | After installation, configure a trusted service origin without /api.
 require_once __DIR__ . '/../vendor/autoload.php';
 
 use Uniscript\Sender\{ApiException, Client, Orders, Pagination, Signer, Terms, Webhooks};

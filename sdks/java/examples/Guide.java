@@ -7,7 +7,7 @@ import java.util.*;
 /** Independent cookbook snippets. Method arguments are supplied by the host application. */
 public final class Guide {
     public SenderClient setup() {
-        // @uniscript setup | Install com.uniloop:uniscript-sender:0.1.0 with Maven and import com.uniloop.uniscript.* on Java 17+.
+        // @uniscript setup | After installation, configure a trusted service origin without /api.
         URI origin = URI.create(System.getenv("UNISCRIPT_ORIGIN"));
         SenderClient registration = SenderClient.publicClient(origin);
         // @uniscript end

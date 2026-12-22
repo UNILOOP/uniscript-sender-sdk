@@ -1,0 +1,90 @@
+name: Release sender SDKs
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Stable tag to build for testing only
+        required: true
+        default: v0.1.1
+        type: string
+
+permissions:
+  contents: read
+
+env:
+  TAG: ${{ inputs.version || github.ref_name }}
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.3'
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.22'
+          cache: false
+      - uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: temurin
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+          extensions: curl
+          tools: composer
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - run: python -m pip install -r requirements.txt openapi-spec-validator==0.9.0
+      - run: python -m openapi_spec_validator contract/openapi.json
+      - name: Test and package all SDKs and developer guides
+        run: python scripts/release.py "$TAG"
+      - name: Install the packages in sample consumer projects
+        run: python scripts/check_install.py "$TAG"
+      - name: Verify assets
+        run: |
+          cd "build/release/$TAG"
+          sha256sum --strict -c SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sender-release
+          path: build/release/${{ env.TAG }}/
+          if-no-files-found: error
+          retention-days: 7
+
+  publish:
+    needs: build
+    if: github.event_name == 'push' && github.ref_type == 'tag' && !github.event.deleted
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: sender-release
+          path: assets
+      - name: Publish verified packages and docs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd assets
+          sha256sum --strict -c SHA256SUMS
+          test "$(gh api "repos/$GITHUB_REPOSITORY/commits/$TAG" --jq .sha)" = "$GITHUB_SHA"
+          gh release create "$TAG" ./* --repo "$GITHUB_REPOSITORY" --verify-tag \
+            --title "Uniscript Sender SDKs $TAG" --generate-notes \
+            --notes "See the [installation guides](https://github.com/$GITHUB_REPOSITORY/tree/$TAG#installation). Extract the docs ZIP and open reference/index.html to browse all seven SDKs offline."

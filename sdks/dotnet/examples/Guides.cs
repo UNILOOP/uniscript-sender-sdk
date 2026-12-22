@@ -1,6 +1,6 @@
 using System.Text;
 using System.Text.Json.Nodes;
-// @uniscript setup | Install with dotnet add package Uniscript.Sender --version 0.1.0 and import the client namespace.
+// @uniscript setup | After installation, configure a trusted service origin without /api.
 using Uniscript.Sender;
 // @uniscript end
 

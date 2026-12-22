@@ -14,7 +14,7 @@ import (
 )
 
 func Setup() (*uniscript.Client, error) {
-	// @uniscript setup | Install with go get github.com/uniloop/uniscript-sender-sdk/sdks/go and import as uniscript. Set the trusted sender origin without /api.
+	// @uniscript setup | After installation, configure a trusted service origin without /api.
 	return uniscript.NewClient(uniscript.Config{
 		Origin:        os.Getenv("UNISCRIPT_ORIGIN"),
 		KeyIdentifier: os.Getenv("UNISCRIPT_KEY"),

@@ -2,6 +2,18 @@
 
 A server-side ESM client for Node 22.6+ with TypeScript declarations and no runtime dependencies. It covers all 73 sender operations. The service origin is explicit and excludes `/api`. Use HTTPS, or HTTP on loopback for local tests.
 
+## Install from GitHub Releases
+
+Sign in with `gh auth login` using an account with repository access. Keep the tarball at the same relative path for future npm installs.
+
+```sh
+repo=UNILOOP/uniscript-sender-sdk
+tag=$(gh release view -R "$repo" --json tagName --jq .tagName)
+v=${tag#v}
+gh release download "$tag" -R "$repo" -p "uniscript-sender-$v.tgz"
+npm install "./uniscript-sender-$v.tgz"
+```
+
 ## Install locally
 
 From this directory, run `npm ci && npm pack`. In a consuming project install the resulting archive with `npm install /path/to/uniscript-sender-0.1.0.tgz`. The package name is `@uniscript/sender`. Publication is separate.

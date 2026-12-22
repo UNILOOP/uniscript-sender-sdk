@@ -2,6 +2,18 @@
 
 Use .NET 8 or later. The NuGet package uses the .NET runtime libraries and has no third-party runtime dependencies.
 
+## Install from GitHub Releases
+
+Sign in with `gh auth login` using an account with repository access. Run in your project directory. Keep the package in a local NuGet source for future restores.
+
+```sh
+repo=UNILOOP/uniscript-sender-sdk
+tag=$(gh release view -R "$repo" --json tagName --jq .tagName)
+v=${tag#v}
+gh release download "$tag" -R "$repo" -p "Uniscript.Sender.$v.nupkg"
+dotnet add package Uniscript.Sender --version "$v" --source "$PWD"
+```
+
 ## Install and authenticate
 
 Build a local package from the repository root with `sdks/dotnet/build`. Install into a consumer with `dotnet add package Uniscript.Sender --version 0.1.0 --source /absolute/path/to/sdks/dotnet/artifacts`. No public registry is required.

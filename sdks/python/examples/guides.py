@@ -4,8 +4,7 @@ import json
 import os
 
 
-# @uniscript setup | Install the local package from the repository root and configure a sandbox origin.
-# python3 -m pip install ./sdks/python
+# @uniscript setup | After installation, configure a trusted service origin without /api.
 from uniscript import (
     APIError, Client, build_order, dose_terms, pages, quantity_terms, sign, verify_webhook,
 )

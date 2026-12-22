@@ -1,6 +1,24 @@
 # Uniscript Sender SDKs
 
-Choose a server SDK to connect a sender, preview a prescription, submit an order and handle changes through signed webhooks. Each package exposes the same 73 HTTP operations. See the language guides for local installation, authentication and examples. Registry publication is separate.
+Choose a server SDK to connect a sender, preview a prescription, submit an order and handle changes through signed webhooks. Each package exposes the same 73 HTTP operations. Each [GitHub release](https://github.com/UNILOOP/uniscript-sender-sdk/releases) includes installable packages and offline documentation.
+
+## Installation
+
+Choose a guide and run its install block from your application directory. The commands use GitHub CLI with repository read access and select the latest stable release. To pin a version, replace the `tag=$(...)` line with the desired tag, for example `tag=v1.2.3`. If you prefer the browser, download the matching files from Releases, set `v=1.2.3` to match your download, and run the commands after `gh release download`.
+
+| Installation guide | Runtime | Download |
+|---|---|---|
+| [Ruby](sdks/ruby/README.md#install-from-github-releases) | Ruby 3.1+ | Gem |
+| [Python](sdks/python/README.md#install-from-github-releases) | Python 3.11+ | Wheel |
+| [Go](sdks/go/README.md#install-from-github-releases) | Go 1.22+ | Go module tarball |
+| [Java](sdks/java/README.md#install-from-github-releases) | Java 17+ | JAR and POM for Maven |
+| [Node.js](sdks/node/README.md#install-from-github-releases) | Node 22.6+ | npm tarball |
+| [PHP](sdks/php/README.md#install-from-github-releases) | PHP 8.2+ with curl | Composer ZIP |
+| [.NET](sdks/dotnet/README.md#install-from-github-releases) | .NET 8+ | NuGet package |
+
+For offline help, extract the full docs ZIP and open `reference/index.html`. Use the language selector to switch SDKs. To verify a downloaded asset on Linux, download `SHA256SUMS` alongside it and run `sha256sum --check --ignore-missing SHA256SUMS`.
+
+## Develop from source
 
 | SDK | Build and test from this checkout | Sample app after the build |
 |---|---|---|
@@ -90,3 +108,16 @@ Use actual native calls in independently tested example files. Keep installation
 Use the JSON route listing and controller-augmented API document from an isolated copy of the same upstream revision. The raw Scramble export omits webhook definitions. Do not run export commands in the sibling repository. Run `python contract/import.py routes.json document.json REVISION` here, inspect the generated diff and run `make test`. Titles, method-specific corrections and the signed-route filter are maintained alongside the importer.
 
 The contract is based on local source and generated documentation. Some responses use open envelopes because upstream schemas lack field detail. Preserve additional fields. The offline suite tests interoperability with these fixtures. Live sandbox validation is separate.
+
+## Publish a GitHub release
+
+From the tested commit on main, push a new stable tag in `vMAJOR.MINOR.PATCH` format. For example, to release version 1.2.3, run the following once.
+
+```sh
+git tag -a v1.2.3 -m "Uniscript Sender SDKs v1.2.3"
+git push origin refs/tags/v1.2.3
+```
+
+The [release workflow](https://github.com/UNILOOP/uniscript-sender-sdk/actions/workflows/release.yml) stamps a temporary copy with the tag version, validates the contract, runs all seven native suites and cross-language checks, builds the docs, and installs the packages in fresh projects. Only a successful tag build publishes a GitHub release. The workflow leaves registries untouched. Use a new tag for each release.
+
+To rehearse, select **Run workflow** on the release workflow and enter a stable tag. Manual runs only upload a seven-day Actions artifact. Locally, with the build toolchains installed, run `python3 scripts/release.py v1.2.3` followed by `python3 scripts/check_install.py v1.2.3`. Assets land in `build/release/v1.2.3/`.

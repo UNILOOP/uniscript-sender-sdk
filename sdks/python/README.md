@@ -2,6 +2,18 @@
 
 This synchronous server-side client supports Python 3.11+ with no runtime dependencies. From the repository root, install with `python3 -m pip install ./sdks/python`. Supply the service origin without `/api`. HTTPS is required outside loopback.
 
+## Install from GitHub Releases
+
+Sign in with `gh auth login` using an account with repository access. Activate your application’s virtual environment first.
+
+```sh
+repo=UNILOOP/uniscript-sender-sdk
+tag=$(gh release view -R "$repo" --json tagName --jq .tagName)
+v=${tag#v}
+gh release download "$tag" -R "$repo" -p "uniscript_sender-$v-py3-none-any.whl"
+python3 -m pip install "./uniscript_sender-$v-py3-none-any.whl"
+```
+
 ## First request
 
 ```python

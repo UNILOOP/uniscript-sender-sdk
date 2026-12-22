@@ -1,5 +1,4 @@
-// @uniscript setup | Install the package and configure the service origin.
-// npm install @uniscript/sender
+// @uniscript setup | After installation, configure a trusted service origin without /api.
 import { Uniscript, ApiError, constructEvent, idempotencyKey, paginate, signRequest } from '@uniscript/sender';
 const origin = process.env.UNISCRIPT_ORIGIN ?? 'https://sandbox.example.test';
 export const defaultClient = new Uniscript({ origin, app: {

@@ -2,6 +2,18 @@
 
 Use Ruby 3.1 or later. The gem uses Net::HTTP and OpenSSL and includes the resource methods and examples for all 73 operations. It runs independently of the contract files and the Python test lab.
 
+## Install from GitHub Releases
+
+Sign in with `gh auth login` using an account with repository access. RubyGems resolves the base64 dependency.
+
+```sh
+repo=UNILOOP/uniscript-sender-sdk
+tag=$(gh release view -R "$repo" --json tagName --jq .tagName)
+v=${tag#v}
+gh release download "$tag" -R "$repo" -p "uniscript-sender-$v.gem"
+gem install --no-document "./uniscript-sender-$v.gem"
+```
+
 ## Install locally
 
 From `sdks/ruby`, build and install the local package. Install the `base64` gem first if your Ruby distribution omits it.

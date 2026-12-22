@@ -2,6 +2,22 @@
 
 Use PHP 8.2 or newer with ext-curl and Composer. The library has no runtime package dependencies. It covers 73 operations through typed resources on a single client.
 
+## Install from GitHub Releases
+
+Sign in with `gh auth login` using an account with repository access. Run alongside composer.json. Keep the extracted directory available for future installs.
+
+```sh
+repo=UNILOOP/uniscript-sender-sdk
+tag=$(gh release view -R "$repo" --json tagName --jq .tagName)
+v=${tag#v}
+gh release download "$tag" -R "$repo" -p "uniscript-sender-php-$v.zip"
+dir="third_party/uniscript-$v"
+mkdir -p "$dir"
+unzip -q "uniscript-sender-php-$v.zip" -d "$dir"
+composer config repositories.uniscript path "$dir"
+composer require "uniscript/sender:$v"
+```
+
 ## Install and make a request
 
 For a local application, register this checkout as a Composer path repository in the consuming project. Replace the path with the absolute path to this directory.

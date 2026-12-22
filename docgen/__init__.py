@@ -287,6 +287,18 @@ def build(lang="reference", base=ROOT, languages=None):
         side = []
         if key == "setup":
             prose.append("<p>" + intro + "</p>")
+            if lang != "reference":
+                guide = (ROOT / "sdks" / lang / "README.md").read_text()
+                install = guide.split("## Install from GitHub Releases\n\n", 1)[1]
+                note, commands = install.split("```sh\n", 1)
+                commands = commands.split("```", 1)[0].strip()
+                prose.append("<p>" + escape(note.replace("`", "")) + "</p>")
+                side.append(panel("Install from GitHub Releases", commands))
+                md.extend([note.strip(), "```sh\n" + commands + "\n```"])
+                if lang == "java":
+                    dependency = guide.split("```xml\n", 1)[1].split("```", 1)[0].strip()
+                    side.append(panel("Maven dependency · match the downloaded version", dependency))
+                    md.append("```xml\n" + dependency + "\n```")
         for kind, text in parts:
             if kind in ("steps", "fields"):
                 tag = "ol" if kind == "steps" else "ul"

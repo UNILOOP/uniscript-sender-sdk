@@ -2,6 +2,25 @@
 
 Go 1.22+ · standard library only · server-side use
 
+## Install from GitHub Releases
+
+Sign in with `gh auth login` using an account with repository access. Run inside your Go module. Keep the extracted directory alongside go.mod.
+
+```sh
+repo=UNILOOP/uniscript-sender-sdk
+tag=$(gh release view -R "$repo" --json tagName --jq .tagName)
+v=${tag#v}
+gh release download "$tag" -R "$repo" -p "uniscript-sender-go-$v.tar.gz"
+dir="./third_party/uniscript-$v"
+mkdir -p "$dir"
+tar -xzf "uniscript-sender-go-$v.tar.gz" -C "$dir"
+module=github.com/uniloop/uniscript-sender-sdk/sdks/go
+go mod edit -replace="$module=$dir"
+go mod edit -require="$module@v0.0.0"
+```
+
+## Install from source
+
 From the SDK checkout run `go test ./...`. In a separate application use a local module replacement until the module is published.
 
 ```sh
