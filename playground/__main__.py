@@ -125,7 +125,9 @@ class UI(Handler):
                 auth = command(
                     "v1.auth.test", CASES["v1.auth.test"], origin, "installation"
                 )
-                auth["credentials"] = grant["body"]
+                auth["credentials"] = {
+                    key: grant["body"][key] for key in auth["credentials"]
+                }
                 session["connected"] = driver(auth)["status"] == 200
             return self.redirect("/")
         if url.path == "/docs" or url.path.startswith("/docs/"):
