@@ -485,6 +485,10 @@ func OrdersReroute(ctx context.Context, client *uniscript.Client) (*uniscript.Re
 	return client.Orders.Reroute(ctx, "00000000-0000-4000-8000-000000000001", uniscript.Params{
 		Body: uniscript.Fields{
 			"expected_route_version": 1,
+			"target_pharmacy": uniscript.Fields{
+				"identifier_type": "uniscript_uuid",
+				"identifier":      "00000000-0000-4000-8000-000000000002",
+			},
 		},
 	})
 	// @uniscript end

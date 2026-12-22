@@ -365,7 +365,7 @@ public static class Examples
     public static async Task<SenderResponse> OrdersRerouteAsync(SenderClient client)
     {
         // @uniscript v1.orders.reroute | Reroute an order using synthetic input.
-        return await client.Orders.RerouteAsync("00000000-0000-4000-8000-000000000001", JsonNode.Parse("""{"expected_route_version":1}""")!);
+        return await client.Orders.RerouteAsync("00000000-0000-4000-8000-000000000001", JsonNode.Parse("""{"expected_route_version":1,"target_pharmacy":{"identifier_type":"uniscript_uuid","identifier":"00000000-0000-4000-8000-000000000002"}}""")!);
         // @uniscript end
     }
 

@@ -395,7 +395,7 @@ public final class Operations {
     public static Response ordersReroute(SenderClient client) {
         // @uniscript v1.orders.reroute | Reroute an order.
         Response result = client.orders().reroute("00000000-0000-4000-8000-000000000001", Params.empty()
-                .body(Map.of("expected_route_version", 1)));
+                .body(Map.of("expected_route_version", 1, "target_pharmacy", Map.of("identifier_type", "uniscript_uuid", "identifier", "00000000-0000-4000-8000-000000000002"))));
         // @uniscript end
         return result;
     }
