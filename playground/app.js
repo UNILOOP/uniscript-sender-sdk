@@ -19,7 +19,7 @@ function detail(id) {
     ];
   if (tab === 2) return [id, "Webhook", "HMAC"];
   const keys = id.replace(/^v1\./, "").split(".");
-  return [model.titles[id], words(keys[0]), op.method];
+  return [model.titles[id], keys[0] === "oauth" ? "OAuth" : words(keys[0]), op.method];
 }
 function render() {
   const ids = [
@@ -59,6 +59,8 @@ function choose(id) {
   current = id;
   const [name, category, tag] = detail(id),
     op = model.operations[id];
+  const reference = tab === 1 ? model.flows[id].id : tab === 2 ? "event." + id : id;
+  $("reference").href = "/docs#" + reference;
   safe($("group"), category);
   safe($("title"), name);
   safe(
