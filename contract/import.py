@@ -355,6 +355,15 @@ for route in routes:
             else []
         )
         params = op.setdefault("parameters", [])
+        # Scramble duplicates scalar constraints on the containing list.
+        for parameter in params:
+            container = parameter["schema"]
+            if container.get("type") == "array":
+                for attribute in ("format", "enum"):
+                    if attribute in container and container[attribute] == container.get(
+                        "items", {}
+                    ).get(attribute):
+                        del container[attribute]
         # Laravel model binding uses public UUIDs even when Scramble infers numeric PKs.
         for p in params:
             if p["in"] == "path" and p["name"] not in ("type", "identifier"):

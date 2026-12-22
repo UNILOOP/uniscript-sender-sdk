@@ -3753,29 +3753,6 @@
             "in": "query",
             "name": "capability[]",
             "schema": {
-              "enum": [
-                "weekly_hours",
-                "holiday_closures",
-                "pickup",
-                "delivery",
-                "shipping",
-                "compounding",
-                "controlled_substance_support",
-                "refrigeration",
-                "immunizations",
-                "consultations",
-                "adherence_packaging",
-                "prior_authorization_assistance",
-                "patient_intake_requirements",
-                "language_support",
-                "label_leaflet_printing",
-                "no_pos_manual_fulfillment",
-                "erx_intake",
-                "direct_script_acceptance",
-                "formulary_benefit_readiness",
-                "real_time_benefit_readiness",
-                "service_notes"
-              ],
               "items": {
                 "enum": [
                   "weekly_hours",
@@ -3809,12 +3786,6 @@
             "in": "query",
             "name": "fulfillment[]",
             "schema": {
-              "enum": [
-                "pickup",
-                "delivery",
-                "shipping",
-                "no_pos_manual_fulfillment"
-              ],
               "items": {
                 "enum": [
                   "pickup",
@@ -3981,29 +3952,6 @@
             "in": "query",
             "name": "capability[]",
             "schema": {
-              "enum": [
-                "weekly_hours",
-                "holiday_closures",
-                "pickup",
-                "delivery",
-                "shipping",
-                "compounding",
-                "controlled_substance_support",
-                "refrigeration",
-                "immunizations",
-                "consultations",
-                "adherence_packaging",
-                "prior_authorization_assistance",
-                "patient_intake_requirements",
-                "language_support",
-                "label_leaflet_printing",
-                "no_pos_manual_fulfillment",
-                "erx_intake",
-                "direct_script_acceptance",
-                "formulary_benefit_readiness",
-                "real_time_benefit_readiness",
-                "service_notes"
-              ],
               "items": {
                 "enum": [
                   "weekly_hours",
@@ -4037,12 +3985,6 @@
             "in": "query",
             "name": "fulfillment[]",
             "schema": {
-              "enum": [
-                "pickup",
-                "delivery",
-                "shipping",
-                "no_pos_manual_fulfillment"
-              ],
               "items": {
                 "enum": [
                   "pickup",
@@ -7326,7 +7268,6 @@
             "in": "query",
             "name": "catalog_uuids[]",
             "schema": {
-              "format": "uuid",
               "items": {
                 "format": "uuid",
                 "type": "string"
@@ -8611,22 +8552,6 @@
             "in": "query",
             "name": "status[]",
             "schema": {
-              "enum": [
-                "received",
-                "validation_failed",
-                "validated",
-                "routing_failed",
-                "queued_for_pos",
-                "submitted_to_pos",
-                "accepted",
-                "rejected",
-                "in_progress",
-                "ready",
-                "completed",
-                "cancellation_requested",
-                "cancelled",
-                "failed"
-              ],
               "items": {
                 "enum": [
                   "received",
@@ -14469,29 +14394,6 @@
             "in": "query",
             "name": "capability[]",
             "schema": {
-              "enum": [
-                "weekly_hours",
-                "holiday_closures",
-                "pickup",
-                "delivery",
-                "shipping",
-                "compounding",
-                "controlled_substance_support",
-                "refrigeration",
-                "immunizations",
-                "consultations",
-                "adherence_packaging",
-                "prior_authorization_assistance",
-                "patient_intake_requirements",
-                "language_support",
-                "label_leaflet_printing",
-                "no_pos_manual_fulfillment",
-                "erx_intake",
-                "direct_script_acceptance",
-                "formulary_benefit_readiness",
-                "real_time_benefit_readiness",
-                "service_notes"
-              ],
               "items": {
                 "enum": [
                   "weekly_hours",
@@ -14525,12 +14427,6 @@
             "in": "query",
             "name": "fulfillment[]",
             "schema": {
-              "enum": [
-                "pickup",
-                "delivery",
-                "shipping",
-                "no_pos_manual_fulfillment"
-              ],
               "items": {
                 "enum": [
                   "pickup",
@@ -14673,29 +14569,6 @@
             "in": "query",
             "name": "capability[]",
             "schema": {
-              "enum": [
-                "weekly_hours",
-                "holiday_closures",
-                "pickup",
-                "delivery",
-                "shipping",
-                "compounding",
-                "controlled_substance_support",
-                "refrigeration",
-                "immunizations",
-                "consultations",
-                "adherence_packaging",
-                "prior_authorization_assistance",
-                "patient_intake_requirements",
-                "language_support",
-                "label_leaflet_printing",
-                "no_pos_manual_fulfillment",
-                "erx_intake",
-                "direct_script_acceptance",
-                "formulary_benefit_readiness",
-                "real_time_benefit_readiness",
-                "service_notes"
-              ],
               "items": {
                 "enum": [
                   "weekly_hours",
@@ -14729,12 +14602,6 @@
             "in": "query",
             "name": "fulfillment[]",
             "schema": {
-              "enum": [
-                "pickup",
-                "delivery",
-                "shipping",
-                "no_pos_manual_fulfillment"
-              ],
               "items": {
                 "enum": [
                   "pickup",
@@ -14875,29 +14742,6 @@
             "in": "query",
             "name": "capability[]",
             "schema": {
-              "enum": [
-                "weekly_hours",
-                "holiday_closures",
-                "pickup",
-                "delivery",
-                "shipping",
-                "compounding",
-                "controlled_substance_support",
-                "refrigeration",
-                "immunizations",
-                "consultations",
-                "adherence_packaging",
-                "prior_authorization_assistance",
-                "patient_intake_requirements",
-                "language_support",
-                "label_leaflet_printing",
-                "no_pos_manual_fulfillment",
-                "erx_intake",
-                "direct_script_acceptance",
-                "formulary_benefit_readiness",
-                "real_time_benefit_readiness",
-                "service_notes"
-              ],
               "items": {
                 "enum": [
                   "weekly_hours",
@@ -14931,12 +14775,6 @@
             "in": "query",
             "name": "fulfillment[]",
             "schema": {
-              "enum": [
-                "pickup",
-                "delivery",
-                "shipping",
-                "no_pos_manual_fulfillment"
-              ],
               "items": {
                 "enum": [
                   "pickup",
