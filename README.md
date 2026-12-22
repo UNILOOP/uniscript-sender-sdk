@@ -1,10 +1,33 @@
-# Uniscript sender contract and test lab
+# Uniscript Sender SDKs
+
+Choose a server SDK to connect a sender, preview a prescription, submit an order and handle changes through signed webhooks. Each package exposes the same 73 HTTP operations. See the language guides for local installation, authentication and examples. Registry publication is separate.
+
+| SDK | Build and test from this checkout | Sample app after the build |
+|---|---|---|
+| [Ruby](sdks/ruby/README.md) | `make native SDK=ruby` | `make app SDK=ruby` |
+| [Python](sdks/python/README.md) | `make native SDK=python` | `make app SDK=python` |
+| [Go](sdks/go/README.md) | `make native SDK=go` | `make app SDK=go` |
+| [Java](sdks/java/README.md) | `make native SDK=java` | `make app SDK=java` |
+| [Node.js](sdks/node/README.md) | `make native SDK=node` | `make app SDK=node` |
+| [PHP](sdks/php/README.md) | `make native SDK=php` | `make app SDK=php` |
+| [.NET](sdks/dotnet/README.md) | `make native SDK=dotnet` | `make app SDK=dotnet` |
+
+## Integrate a sender
+
+1. Configure a trusted service origin and a sandbox key identifier and secret on the server, then test the credentials. For a hosted connection, redirect the user to Uniscript through the OAuth helper. Bind state and the PKCE verifier to the browser session, consume the callback once and store the issued credentials securely.
+2. Search the catalog and inspect offering settings. Preview the quantity or dose, review eligible pharmacy options, pricing and blockers, and use the returned identifiers in the order. Uniscript performs the calculations.
+3. Submit the patient, prescriber and medications together. Persist the external order ID and reuse the same idempotency key for retries of the same submission. Follow the draft until the order is available.
+4. Use the order and fulfillment resources for status, documents, reroutes and cancellation. Webhook management requires an active installation. Verify each delivery against its raw bytes before parsing it, deduplicate events and acknowledge promptly.
+
+The public sender contract includes offering settings and price previews. Standalone patient and provider administration, staff catalog editing, pricing requests, bills and settlements are outside this contract.
+
+## Shared contract
 
 The [OpenAPI 3.1 contract](contract/openapi.json) describes sender integration routes and outbound events. [Operation IDs](contract/operations.json) are shared by the SDK drivers, [case inputs](conformance/cases.json), [workflows](contract/workflows.json) and reference generator. Staff portal routes are excluded.
 
-## Run locally
+## Try the sample apps
 
-Use Python 3.11 or newer. No Uniscript checkout, credentials or external API calls are needed to run the tests.
+Each sample app pairs a native SDK driver with the shared local UI. Use Python 3.11 or newer for the UI and test harness. Install the SDK runtime listed in its guide to run a native app. No Uniscript checkout, credentials or external API calls are needed to run the tests.
 
 ```sh
 python3 -m venv .venv
@@ -18,7 +41,11 @@ make app
 
 Open [Sender lab](http://127.0.0.1:8731/) or [the HTTP reference](http://127.0.0.1:8731/docs). Use `PORT=0` for a free port. Use synthetic data only. The consent page is simulated. Each request, workflow and full run starts with its own local fixture. The fixture scripts illustrative outcomes and selected failure modes. It does not implement clinical calculations, all conditional validations or real sender permissions.
 
-`make conformance` runs the reference driver. Use `make conformance SDK=go` or `make app SDK=go PORT=0` with an installed native driver. Run a single operation with `python -m conformance.runner --sdk go --only v1.auth.test`. Use `--json` for machine-readable results. Reports contain case status, never credentials. `make verify SDK=go` also checks the contract and generates the Go reference. `make verify-all` requires every language driver and every documentation example.
+`make conformance` runs the reference driver. Use `make conformance SDK=go` or `make app SDK=go PORT=0` with an installed native driver. Run a single operation with `python -m conformance.runner --sdk go --only v1.auth.test`. Use `--json` for machine-readable results. Reports contain case status, never credentials. `make verify SDK=go` also checks the contract, generates the Go reference and tests the sample app over HTTP. `make verify-all` compares seven prebuilt drivers in parallel with the reference, tests their apps and generates the combined docs. Use `make native-all` to build and run native tests first.
+
+## Build local packages
+
+Run `make packages` with all seven toolchains installed. It runs the native suites, compares the drivers and tests the sample apps before writing the gem, wheel, Go source archive, JAR, npm tarball, Composer ZIP and NuGet package to `build/packages/`. The Java JAR needs Gson on the classpath. For Go, extract the archive into a module directory and use the local replacement described in the Go guide. The packages contain the SDK libraries. Run the sample apps from the repository checkout.
 
 ## Driver interface
 
@@ -48,7 +75,7 @@ client.auth.test()
 
 Use actual native calls in independently tested example files. Keep installation and import instructions in the setup example. `python -m docgen --features` lists every required ID. Each language needs one described block for each guide, workflow and HTTP operation. The generator rejects missing, duplicate, unknown, empty and unterminated blocks. It embeds snippets directly from source, plus shared parameter lists, input examples, response schemas and signed event examples. Event pages share the verifier example. Run native tests to check example behavior. The generator checks coverage and extracts text without executing examples.
 
-`make docs SDK=python` builds one native reference. `make docs-all` requires all seven. CI generates downloadable references for each SDK folder present. Generated output is ignored by Git.
+`make docs SDK=python` builds one native reference. `make docs-all` requires all seven. Use `make docs-archive` to produce `build/sender-docs.zip`. Extract the entire archive and open `reference/index.html` to switch languages while keeping the current operation. CI uploads the combined reference as the sender-docs artifact. Generated output is ignored by Git.
 
 ## Refresh the contract
 

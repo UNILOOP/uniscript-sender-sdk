@@ -5,4 +5,4 @@ cd "$(dirname "$0")"
 "${JAVA_HOME:+$JAVA_HOME/bin/}java" -ea -cp target/tools:target/uniscript-sender-0.1.0.jar:target/gson.jar com.uniloop.uniscript.OAuthSmoke
 cd ../..
 python3 sdks/java/tools/check_examples.py
-make verify SDK=java
+if [ "${1:-}" != "--native-only" ]; then make verify SDK=java; fi
