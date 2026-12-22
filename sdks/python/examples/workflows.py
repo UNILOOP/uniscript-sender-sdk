@@ -68,15 +68,15 @@ def documents(client, order):
     return references
 
 
-def fulfillment(client, order, medication, attachment):
-    # @uniscript flow.fulfillment-and-evidence | Preview a refill, submit once and download existing evidence.
+def fulfillment(client, order, medication, attachment, reshipment):
+    # @uniscript flow.fulfillment-and-evidence | Download evidence from an existing reshipment after previewing a separate refill.
     requests = client.fulfillment_requests
     body = {"source_order_uuid": order, "type": "refill", "external_request_id": "demo-refill",
             "items": [{"order_medication_uuid": medication, "quantity": "30", "unit": "tablet"}]}
     preview = requests.preview(body=body)
     if not preview.data.get("blocker"):
-        created = requests.create(body=body, idempotency_key="demo-refill-key")
-        evidence = requests.evidence(created.data["uuid"], attachment).body
+        requests.create(body=body, idempotency_key="demo-refill-key")
+        evidence = requests.evidence(reshipment, attachment).body
         return evidence
     # @uniscript end
 

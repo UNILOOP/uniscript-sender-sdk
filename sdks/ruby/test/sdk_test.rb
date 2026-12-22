@@ -195,7 +195,7 @@ class SDKTest < Minitest::Test
     assert_equal "/api/v1/orders/o", @client.calls.last.path
     Workflows.documents(@client, "o", "a" * 64)
     @client.respond({ data: {} }).respond({ data: { uuid: "f" } })
-    Workflows.fulfillment(@client, "o", "m", "k", "a")
+    Workflows.fulfillment(@client, "o", "m", "k", "a", "f")
     assert_equal "/api/v1/fulfillment-requests/f/evidence/a", @client.calls.last.path
     @client.respond({}).respond({ data: { one_time_secret: "key", endpoint: { uuid: "e" } } })
     Workflows.webhooks(@client) { |secret| assert_equal "key", secret }

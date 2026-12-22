@@ -197,7 +197,7 @@ class LocalTests(unittest.TestCase):
         self.assertTrue(workflows.direct(client, CASES["sender-registrations.store"]["body"]))
         self.assertTrue(workflows.discovery(client))
         self.assertTrue(workflows.documents(client, uid()))
-        self.assertTrue(workflows.fulfillment(client, uid(), uid(), uid()).startswith(b"%PDF"))
+        self.assertTrue(workflows.fulfillment(client, uid(), uid(), uid(), uid()).startswith(b"%PDF"))
         self.assertTrue(workflows.erx(client))
         secrets = {}
         installation = Client(self.origin, key_identifier="installation", secret="fixture-installation")

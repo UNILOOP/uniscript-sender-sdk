@@ -62,8 +62,8 @@ module Workflows
     # @uniscript end
   end
 
-  def fulfillment(client, order_id, medication_id, key, attachment_id)
-    # @uniscript flow.fulfillment-and-evidence | Preview a refill, submit it with a saved key and download available evidence.
+  def fulfillment(client, order_id, medication_id, key, attachment_id, reshipment_id)
+    # @uniscript flow.fulfillment-and-evidence | Preview a refill, submit it with a saved key and download evidence from a separate reshipment.
     requests = client.fulfillment_requests
     refill = { source_order_uuid: order_id, type: "refill", items: [
       { order_medication_uuid: medication_id, quantity: "30", unit: "tablet" }
@@ -71,9 +71,9 @@ module Workflows
     preview = requests.preview(body: refill)
     return if preview.data["blocker"]
 
-    created = requests.create(body: refill.merge(external_request_id: "fixture-refill"),
+    requests.create(body: refill.merge(external_request_id: "fixture-refill"),
                               idempotency_key: key)
-    requests.evidence(created.data.fetch("uuid"), attachment_id).body
+    requests.evidence(reshipment_id, attachment_id).body
     # @uniscript end
   end
 
